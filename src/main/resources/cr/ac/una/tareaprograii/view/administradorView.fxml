@@ -1,13 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
-
 
 <BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.AdministradorController">
    <center>
       <AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0">
-    
-</AnchorPane>
+         <children>
+            <Button layoutX="149.0" layoutY="171.0" mnemonicParsing="false" prefHeight="60.0" prefWidth="140.0" text="Registrar empresa" />
+            <Button layoutX="307.0" layoutY="171.0" mnemonicParsing="false" prefHeight="60.0" prefWidth="140.0" text="Registrar cliente" />
+         </children></AnchorPane>
    </center>
+   <top>
+      <Label prefHeight="29.0" prefWidth="129.0" text="Sistema de empresas" BorderPane.alignment="CENTER" />
+   </top>
 </BorderPane>
