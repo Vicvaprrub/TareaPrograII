@@ -1,9 +1,4 @@
 package cr.ac.una.tareaprograii;
-/***********************************************************
-*                                                          *
-*                      GENERALES otro                          *
-*                                                          *
-************************************************************/
 import java.io.IOException;
 import javafx.fxml.FXML;
 
