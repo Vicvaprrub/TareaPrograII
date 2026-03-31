@@ -13,7 +13,7 @@ import javafx.fxml.Initializable;
  *
  * @author vicda
  */
-public class PruebaViewController implements Initializable {
+public class PruebaController implements Initializable {
 
     /**
      * Initializes the controller class.
