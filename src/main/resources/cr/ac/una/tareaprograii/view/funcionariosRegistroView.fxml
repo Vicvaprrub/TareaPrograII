@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import io.github.palexdev.materialfx.controls.MFXTextField?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.FuncionariosRegistroController">
+   <children>
+      <VBox alignment="CENTER" layoutX="-1.0" layoutY="-1.0" prefHeight="402.0" prefWidth="600.0" spacing="10.0">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+         <children>
+            <Label alignment="CENTER" prefHeight="18.0" prefWidth="110.0" text="Registro de Clientes" />
+            <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="100.0" prefWidth="208.0">
+               <children>
+                  <VBox prefHeight="149.0" prefWidth="85.0" spacing="40.0">
+                     <children>
+                        <Label text="Cédula">
+                           <VBox.margin>
+                              <Insets />
+                           </VBox.margin>
+                        </Label>
+                        <Label text="Nombre">
+                           <VBox.margin>
+                              <Insets />
+                           </VBox.margin>
+                        </Label>
+                        <Label text="Edad" />
+                        <Label text="Foto" />
+                     </children>
+                  </VBox>
+                  <VBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="158.0" spacing="10.0">
+                     <children>
+                        <MFXTextField maxWidth="1.7976931348623157E308" />
+                        <MFXTextField maxWidth="1.7976931348623157E308" prefHeight="41.0" prefWidth="85.0" />
+                        <MFXTextField maxWidth="1.7976931348623157E308" />
+                        <MFXButton alignment="CENTER" maxWidth="1.7976931348623157E308" text="Seleccionar Foto" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER" prefHeight="74.0" prefWidth="560.0" spacing="15.0">
+               <children>
+                  <MFXButton prefHeight="26.0" prefWidth="137.0" text="Guardar" />
+                  <MFXButton prefHeight="26.0" prefWidth="147.0" text="Limpiar" />
+               </children>
+            </HBox>
+            <TableView>
+              <columns>
+                <TableColumn prefWidth="180.79999160766602" text="Cédula" />
+                <TableColumn prefWidth="209.6000213623047" text="Nombre" />
+                  <TableColumn prefWidth="169.5999755859375" text="Edad" />
+              </columns>
+            </TableView>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>
