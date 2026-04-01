@@ -9,5 +9,6 @@ package cr.ac.una.tareaprograii.model;
  * @author Jothsiel
  */
 public class Tramite {
-    
+    private String nombre;
+    private Boolean activo;
 }
