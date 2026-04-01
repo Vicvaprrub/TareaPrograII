@@ -4,11 +4,14 @@
  */
 package cr.ac.una.tareaprograii.model;
 
+import java.util.List;
+
 /**
  *
  * @author Jothsiel
  */
 public class Tramite {
     private String nombre;
-    private Boolean activo;
+    private boolean preferencial;
+    private List<Tramite> tramites;
 }
