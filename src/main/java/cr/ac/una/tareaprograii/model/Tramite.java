@@ -12,6 +12,5 @@ import java.util.List;
  */
 public class Tramite {
     private String nombre;
-    private boolean preferencial;
-    private List<Tramite> tramites;
+    private boolean activo;
 }
