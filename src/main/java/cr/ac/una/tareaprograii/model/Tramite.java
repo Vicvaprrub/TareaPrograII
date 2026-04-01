@@ -4,7 +4,6 @@
  */
 package cr.ac.una.tareaprograii.model;
 
-import java.util.List;
 
 /**
  *
