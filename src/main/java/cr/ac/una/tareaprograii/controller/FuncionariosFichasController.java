@@ -13,7 +13,7 @@ import javafx.fxml.Initializable;
  *
  * @author User
  */
-public class FuncionariosFichasController implements Initializable {
+public class FuncionariosFichasController extends Controller implements Initializable {
 
     /**
      * Initializes the controller class.
@@ -22,5 +22,10 @@ public class FuncionariosFichasController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     }    
+    
+    @Override
+    public void initialize() {
+      
+    }
     
 }

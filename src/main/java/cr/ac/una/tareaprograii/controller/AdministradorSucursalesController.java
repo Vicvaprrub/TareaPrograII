@@ -13,7 +13,7 @@ import javafx.fxml.Initializable;
  *
  * @author vicda
  */
-public class AdministradorSucursalesController implements Initializable {
+public class AdministradorSucursalesController extends Controller implements Initializable  {
 
     /**
      * Initializes the controller class.
@@ -23,4 +23,8 @@ public class AdministradorSucursalesController implements Initializable {
         // TODO
     }    
     
+     @Override
+    public void initialize() {
+      
+    }
 }

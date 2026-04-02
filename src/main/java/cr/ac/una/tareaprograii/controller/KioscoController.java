@@ -13,7 +13,7 @@ import javafx.fxml.Initializable;
  *
  * @author User
  */
-public class KioskoController implements Initializable {
+public class KioscoController extends Controller implements Initializable {
 
     /**
      * Initializes the controller class.
@@ -23,4 +23,8 @@ public class KioskoController implements Initializable {
         // TODO
     }    
     
+    @Override
+    public void initialize() {
+      
+    }
 }

@@ -16,7 +16,7 @@ import javafx.fxml.Initializable;
  *
  * @author User
  */
-public class AdministradorController implements Initializable {
+public class AdministradorController extends Controller implements Initializable {
 
     /**
      * Initializes the controller class.
@@ -31,4 +31,8 @@ public class AdministradorController implements Initializable {
         FlowController.getInstance().goView("AdninistradorSucursalesView");
     }
     
+    @Override
+    public void initialize() {
+      
+    }
 }

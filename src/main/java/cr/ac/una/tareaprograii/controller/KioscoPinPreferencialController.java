@@ -13,7 +13,7 @@ import javafx.fxml.Initializable;
  *
  * @author Jothsiel
  */
-public class KioscoPinPreferencialController implements Initializable {
+public class KioscoPinPreferencialController extends Controller implements Initializable {
 
     /**
      * Initializes the controller class.
@@ -22,5 +22,8 @@ public class KioscoPinPreferencialController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     }    
-    
+    @Override
+    public void initialize() {
+      
+    }
 }
