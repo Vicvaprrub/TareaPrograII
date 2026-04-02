@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+
+<BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.FuncionariosFichasController">
+   <center>
+      <AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0">
+         <children>
+            <Label layoutX="249.0" layoutY="5.0" text="Tabla de Fichas" />
+            <TableView prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="23.0">
+              <columns>
+                <TableColumn prefWidth="142.39997100830078" text="Número" />
+                <TableColumn prefWidth="156.800048828125" text="Cliente" />
+                  <TableColumn prefWidth="159.19992065429688" text="Trámite" />
+                  <TableColumn prefWidth="144.0" text="Preferencial" />
+              </columns>
+            </TableView>
+         </children>
+      </AnchorPane>
+   </center>
+   <top>
+      <Label text="Estación X" BorderPane.alignment="CENTER" />
+   </top>
+   <left>
+      <VBox alignment="TOP_CENTER" prefHeight="400.0" prefWidth="132.0" spacing="15.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="Trámites" />
+            <VBox alignment="CENTER" prefHeight="56.0" prefWidth="100.0">
+               <children>
+                  <Label text="Nombre X" />
+                  <HBox prefHeight="14.0" prefWidth="100.0" spacing="10.0">
+                     <children>
+                        <Label text="En espera:" />
+                        <Label layoutX="10.0" layoutY="10.0" text="X num" />
+                     </children>
+                     <padding>
+                        <Insets left="10.0" />
+                     </padding>
+                  </HBox>
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" prefHeight="50.0" prefWidth="100.0">
+               <children>
+                  <Label text="Nombre X" />
+                  <HBox prefHeight="26.0" prefWidth="100.0" spacing="10.0">
+                     <children>
+                        <Label text="En Espera:" />
+                        <Label layoutX="10.0" layoutY="10.0" text="X num" />
+                     </children>
+                     <padding>
+                        <Insets left="10.0" />
+                     </padding>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </left>
+   <right>
+      <VBox alignment="TOP_CENTER" prefHeight="400.0" prefWidth="132.0" spacing="15.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="Acciones" />
+            <MFXButton prefHeight="46.0" prefWidth="132.0" text="Llamar Siguiente" />
+            <MFXButton layoutX="33.0" layoutY="43.0" prefHeight="46.0" prefWidth="132.0" text="Repetir Llamada" />
+            <MFXButton layoutX="33.0" layoutY="84.0" prefHeight="42.0" prefWidth="132.0" text="Llamar Preferencial" />
+            <MFXButton layoutX="33.0" layoutY="124.0" prefHeight="46.0" prefWidth="132.0" text="Llamar específica" />
+         </children>
+      </VBox>
+   </right>
+   <bottom>
+      <HBox prefHeight="14.0" prefWidth="864.0" spacing="5.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="Última Ficha Llamada:" />
+            <Label text="X" />
+         </children>
+         <padding>
+            <Insets left="375.0" />
+         </padding>
+      </HBox>
+   </bottom>
+</BorderPane>
