@@ -4,8 +4,10 @@
  */
 package cr.ac.una.tareaprograii.controller;
 
+import io.github.palexdev.materialfx.controls.MFXButton;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 
 /**
@@ -14,6 +16,9 @@ import javafx.fxml.Initializable;
  * @author User
  */
 public class KioscoController extends Controller implements Initializable {
+
+    @FXML
+    private MFXButton btnImprimir;
 
     /**
      * Initializes the controller class.
