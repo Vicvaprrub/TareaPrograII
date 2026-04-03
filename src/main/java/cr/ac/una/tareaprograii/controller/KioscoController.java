@@ -4,12 +4,13 @@
  */
 package cr.ac.una.tareaprograii.controller;
 
+import cr.ac.una.tareaprograii.util.FlowController;
 import io.github.palexdev.materialfx.controls.MFXButton;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-
+import javafx.event.ActionEvent;
 /**
  * FXML Controller class
  *
@@ -19,6 +20,8 @@ public class KioscoController extends Controller implements Initializable {
 
     @FXML
     private MFXButton btnImprimir;
+    @FXML
+    private MFXButton btnPreferencial;
 
     /**
      * Initializes the controller class.
@@ -27,6 +30,11 @@ public class KioscoController extends Controller implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     }    
+    
+    @FXML
+    public void onActionBtnPreferencial(ActionEvent event){
+        FlowController.getInstance().goViewInWindow("KioscoPinPreferencialView");
+    }
     
     @Override
     public void initialize() {

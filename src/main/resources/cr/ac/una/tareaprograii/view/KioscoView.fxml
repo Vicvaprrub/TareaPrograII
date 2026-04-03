@@ -57,7 +57,7 @@
             </HBox>
             <HBox layoutX="300.0" layoutY="536.0" prefHeight="100.0" prefWidth="300.0" spacing="10.0">
                <children>
-                  <MFXButton layoutX="10.0" layoutY="10.0" prefHeight="70.0" prefWidth="150.0" text="Preferencial">
+                  <MFXButton fx:id="btnPreferencial" layoutX="10.0" layoutY="10.0" onAction="#onActionBtnPreferencial" prefHeight="70.0" prefWidth="150.0" text="Preferencial">
                      <HBox.margin>
                         <Insets left="100.0" />
                      </HBox.margin>
