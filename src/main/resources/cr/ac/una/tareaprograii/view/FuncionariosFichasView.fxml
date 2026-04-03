@@ -10,6 +10,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
+
 <BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.FuncionariosFichasController">
    <center>
       <AnchorPane id="AnchorPane" maxWidth="1.7976931348623157E308" prefHeight="400.0" prefWidth="600.0" BorderPane.alignment="CENTER">
@@ -39,7 +40,7 @@
       <Label text="Estación X" BorderPane.alignment="CENTER" />
    </top>
    <left>
-      <VBox alignment="TOP_CENTER" prefHeight="400.0" prefWidth="132.0" spacing="15.0" BorderPane.alignment="CENTER">
+      <VBox alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" prefHeight="400.0" prefWidth="132.0" spacing="15.0" BorderPane.alignment="CENTER">
          <children>
             <Label text="Trámites" />
             <VBox alignment="CENTER" prefHeight="56.0" prefWidth="100.0">
@@ -77,7 +78,7 @@
       </VBox>
    </left>
    <right>
-      <VBox alignment="TOP_CENTER" prefHeight="400.0" prefWidth="132.0" spacing="15.0" BorderPane.alignment="CENTER">
+      <VBox alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" prefHeight="400.0" prefWidth="132.0" spacing="15.0" BorderPane.alignment="CENTER">
          <children>
             <Label text="Acciones" />
             <MFXButton prefHeight="46.0" prefWidth="132.0" text="Llamar Siguiente" />
