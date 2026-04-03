@@ -12,14 +12,14 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.KioscoController">
+<BorderPane fx:id="root" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.KioscoController">
    <center>
       <AnchorPane id="AnchorPane" prefHeight="650.0" prefWidth="600.0">
          <children>
             <ImageView fitHeight="125.0" fitWidth="150.0" layoutY="7.0" pickOnBounds="true" preserveRatio="true" />
             <VBox layoutY="125.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="136.0" prefWidth="600.0" spacing="10.0" AnchorPane.bottomAnchor="389.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="125.0">
                <children>
-                  <MFXTextField floatingText="Cedula" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="80.0" prefWidth="600.0">
+                  <MFXTextField fx:id="txfCedula" floatingText="Cedula" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="80.0" prefWidth="600.0">
                      <VBox.margin>
                         <Insets />
                      </VBox.margin>

@@ -6,11 +6,13 @@ package cr.ac.una.tareaprograii.controller;
 
 import cr.ac.una.tareaprograii.util.FlowController;
 import io.github.palexdev.materialfx.controls.MFXButton;
+import io.github.palexdev.materialfx.controls.MFXTextField;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.event.ActionEvent;
+import javafx.scene.layout.BorderPane;
 /**
  * FXML Controller class
  *
@@ -22,6 +24,10 @@ public class KioscoController extends Controller implements Initializable {
     private MFXButton btnImprimir;
     @FXML
     private MFXButton btnPreferencial;
+    @FXML
+    private BorderPane root;
+    @FXML
+    private MFXTextField txfCedula;
 
     /**
      * Initializes the controller class.

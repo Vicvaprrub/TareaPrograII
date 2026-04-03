@@ -6,11 +6,13 @@ package cr.ac.una.tareaprograii.controller;
 
 import cr.ac.una.tareaprograii.util.FlowController;
 import io.github.palexdev.materialfx.controls.MFXButton;
+import io.github.palexdev.materialfx.controls.MFXPasswordField;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
 /**
@@ -22,6 +24,10 @@ public class KioscoPinPreferencialController extends Controller implements Initi
 
     @FXML
     private MFXButton btnConfirmar;
+    @FXML
+    private AnchorPane root;
+    @FXML
+    private MFXPasswordField pswClaveFuncionario;
 
     /**
      * Initializes the controller class.
