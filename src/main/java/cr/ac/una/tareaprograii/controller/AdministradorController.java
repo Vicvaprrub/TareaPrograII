@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package cr.ac.una.tareaprograii.controller;
 
 import cr.ac.una.tareaprograii.util.FlowController;
@@ -28,11 +24,16 @@ public class AdministradorController extends Controller implements Initializable
 
     @FXML
     private void onActionBtnSucursales(ActionEvent event) {
-        FlowController.getInstance().goView("AdninistradorSucursalesView");
+        FlowController.getInstance().goView("AdministradorSucursalesView");
     }
     
     @Override
     public void initialize() {
       
+    }
+
+    @FXML
+    private void onActionBtnSalir(ActionEvent event) {
+        FlowController.getInstance().salir();
     }
 }

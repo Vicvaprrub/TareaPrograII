@@ -1,5 +1,6 @@
 package cr.ac.una.tareaprograii;
 
+import cr.ac.una.tareaprograii.util.FlowController;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -17,9 +18,11 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("primary"), 640, 480);
+        FlowController.getInstance().InitializeFlow(stage, null);
+        FlowController.getInstance().goMain();
+        /*scene = new Scene(loadFXML("primary"), 640, 480);
         stage.setScene(scene);
-        stage.show();
+        stage.show();*/
     }
 
     static void setRoot(String fxml) throws IOException {
@@ -34,5 +37,4 @@ public class App extends Application {
     public static void main(String[] args) {
         launch();
     }
-
 }

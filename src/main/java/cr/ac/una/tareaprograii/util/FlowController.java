@@ -79,7 +79,7 @@ public class FlowController {
 
     public void goMain() {
         try {
-            this.mainStage.setScene(new Scene(FXMLLoader.load(App.class.getResource("view/PrincipalView.fxml"), this.idioma)));
+            this.mainStage.setScene(new Scene(FXMLLoader.load(App.class.getResource("view/AdministradorView.fxml"), this.idioma)));
             MFXThemeManager.addOn(this.mainStage.getScene(), Themes.DEFAULT, Themes.LEGACY);
             this.mainStage.show();
         } catch (IOException ex) {
@@ -109,9 +109,9 @@ public class FlowController {
             case "Center":
                 
                 BorderPane borderPane = (BorderPane) stage.getScene().getRoot();
-                VBox vBox = (VBox)borderPane.getCenter();
-                vBox.getChildren().clear();
-                vBox.getChildren().add(loader.getRoot());
+                Pane pane = (Pane)borderPane.getCenter();
+                pane.getChildren().clear();
+                pane.getChildren().add(loader.getRoot());
                         
                 /*VBox vBox = ((VBox) ((BorderPane) stage.getScene().getRoot()).getCenter());
                 vBox.getChildren().clear();
@@ -148,7 +148,7 @@ public class FlowController {
         Controller controller = loader.getController();
         controller.initialize();
         Stage stage = new Stage();
-        stage.getIcons().add(new Image("cr/ac/una/unaplanilla/resource/LogoUNArojo.png"));
+        /*stage.getIcons().add(new Image("cr/ac/una/unaplanilla/resource/LogoUNArojo.png"));*/
         stage.setTitle(controller.getNombreVista());
         stage.setOnHidden((WindowEvent event) -> {
             controller.getStage().getScene().setRoot(new Pane());
@@ -168,7 +168,7 @@ public class FlowController {
         Controller controller = loader.getController();
         controller.initialize();
         Stage stage = new Stage();
-        stage.getIcons().add(new Image("cr/ac/una/unaplanilla/resource/LogoUNArojo.png"));
+        /*stage.getIcons().add(new Image("cr/ac/una/unaplanilla/resource/LogoUNArojo.png"));*/
         stage.setTitle(controller.getNombreVista());
         stage.setResizable(resizable);
         stage.setOnHidden((WindowEvent event) -> {

@@ -4,8 +4,11 @@
  */
 package cr.ac.una.tareaprograii.controller;
 
+import cr.ac.una.tareaprograii.util.FlowController;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 
 /**
@@ -26,5 +29,11 @@ public class AdministradorSucursalesController extends Controller implements Ini
      @Override
     public void initialize() {
       
+    }
+
+    @FXML
+    private void onActionBtnMantenimientoEstaciones(ActionEvent event) {
+        FlowController.getInstance().goView("SucursalesEstacionesView");
+                
     }
 }
