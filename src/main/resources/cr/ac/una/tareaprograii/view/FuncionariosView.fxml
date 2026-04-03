@@ -9,9 +9,9 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.FuncionariosController">
+<BorderPane prefHeight="500.0" prefWidth="1050.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.FuncionariosController">
    <center>
-      <AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" />
+      <AnchorPane id="AnchorPane" maxWidth="1.7976931348623157E308" prefHeight="400.0" prefWidth="600.0" />
    </center>
    <left>
       <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
@@ -21,12 +21,12 @@
                   <ImageView fitHeight="138.0" fitWidth="134.0" pickOnBounds="true" preserveRatio="true" />
                </children>
             </StackPane>
-            <MFXButton maxWidth="1.7976931348623157E308" text="Registro clientes">
+            <MFXButton fx:id="btnRegistroClientes" maxWidth="1.7976931348623157E308" onAction="#onActionBtnRegistroClientes" text="Registro clientes">
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin></MFXButton>
-            <MFXButton maxWidth="1.7976931348623157E308" text="Gestión de fichas" />
-            <MFXButton maxWidth="1.7976931348623157E308" text="Salir">
+            <MFXButton fx:id="btnGestionDefichas" maxWidth="1.7976931348623157E308" onAction="#onActionBtnGestionDeFichas" text="Gestión de fichas" />
+            <MFXButton fx:id="btnSalirfuncionario" maxWidth="1.7976931348623157E308" onAction="#onActionBtnSalirFuncionario" text="Salir">
                <VBox.margin>
                   <Insets top="170.0" />
                </VBox.margin>

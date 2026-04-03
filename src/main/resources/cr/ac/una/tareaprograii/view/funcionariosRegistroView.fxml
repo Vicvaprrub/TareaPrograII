@@ -10,10 +10,9 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.FuncionariosRegistroController">
+<AnchorPane id="AnchorPane" maxWidth="1.7976931348623157E308" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.FuncionariosRegistroController">
    <children>
-      <VBox alignment="CENTER" layoutX="-1.0" layoutY="-1.0" prefHeight="402.0" prefWidth="600.0" spacing="10.0">
+      <VBox alignment="CENTER" layoutX="-1.0" layoutY="-1.0" maxWidth="1.7976931348623157E308" prefHeight="402.0" prefWidth="600.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <padding>
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
          </padding>
@@ -37,7 +36,7 @@
                         <Label text="Foto" />
                      </children>
                   </VBox>
-                  <VBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="158.0" spacing="10.0">
+                  <VBox alignment="CENTER_LEFT" prefHeight="206.0" prefWidth="212.0" spacing="10.0">
                      <children>
                         <MFXTextField maxWidth="1.7976931348623157E308" />
                         <MFXTextField maxWidth="1.7976931348623157E308" prefHeight="41.0" prefWidth="85.0" />
