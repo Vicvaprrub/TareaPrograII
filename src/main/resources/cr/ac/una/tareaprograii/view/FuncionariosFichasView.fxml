@@ -10,21 +10,29 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
 <BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.FuncionariosFichasController">
    <center>
-      <AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0">
+      <AnchorPane id="AnchorPane" maxWidth="1.7976931348623157E308" prefHeight="400.0" prefWidth="600.0" BorderPane.alignment="CENTER">
          <children>
             <Label layoutX="249.0" layoutY="5.0" text="Tabla de Fichas" />
-            <TableView prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="23.0">
+            <TableView maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="23.0">
               <columns>
-                <TableColumn prefWidth="142.39997100830078" text="Número" />
-                <TableColumn prefWidth="156.800048828125" text="Cliente" />
-                  <TableColumn prefWidth="159.19992065429688" text="Trámite" />
-                  <TableColumn prefWidth="144.0" text="Preferencial" />
+                <TableColumn maxWidth="1.7976931348623157E308" prefWidth="150.0" text="Número" />
+                <TableColumn maxWidth="1.7976931348623157E308" prefWidth="150.0" text="Cliente" />
+                  <TableColumn maxWidth="1.7976931348623157E308" prefWidth="150.0" text="Trámite" />
+                  <TableColumn maxWidth="1.7976931348623157E308" prefWidth="150.0" text="Preferencial" />
               </columns>
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
             </TableView>
          </children>
+         <BorderPane.margin>
+            <Insets />
+         </BorderPane.margin>
+         <padding>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </padding>
       </AnchorPane>
    </center>
    <top>
@@ -63,6 +71,9 @@
                </children>
             </VBox>
          </children>
+         <padding>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </padding>
       </VBox>
    </left>
    <right>
@@ -74,6 +85,9 @@
             <MFXButton layoutX="33.0" layoutY="84.0" prefHeight="42.0" prefWidth="132.0" text="Llamar Preferencial" />
             <MFXButton layoutX="33.0" layoutY="124.0" prefHeight="46.0" prefWidth="132.0" text="Llamar específica" />
          </children>
+         <padding>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </padding>
       </VBox>
    </right>
    <bottom>
@@ -87,4 +101,7 @@
          </padding>
       </HBox>
    </bottom>
+   <padding>
+      <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+   </padding>
 </BorderPane>

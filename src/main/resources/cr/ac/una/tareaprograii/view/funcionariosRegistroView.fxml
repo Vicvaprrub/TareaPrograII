@@ -18,7 +18,7 @@
          </padding>
          <children>
             <Label alignment="CENTER" prefHeight="18.0" prefWidth="110.0" text="Registro de Clientes" />
-            <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="100.0" prefWidth="208.0">
+            <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="250.0" prefWidth="560.0">
                <children>
                   <VBox prefHeight="149.0" prefWidth="85.0" spacing="40.0">
                      <children>
@@ -62,4 +62,7 @@
          </children>
       </VBox>
    </children>
+   <padding>
+      <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+   </padding>
 </AnchorPane>
