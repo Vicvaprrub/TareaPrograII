@@ -11,6 +11,7 @@ import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Label;
 
 /**
  * FXML Controller class
@@ -25,6 +26,8 @@ public class FuncionariosController extends Controller implements Initializable 
     private MFXButton btnGestionDefichas;
     @FXML
     private MFXButton btnSalirfuncionario;
+    @FXML
+    private Label lblNombreFuncionario;
 
     /**
      * Initializes the controller class.
