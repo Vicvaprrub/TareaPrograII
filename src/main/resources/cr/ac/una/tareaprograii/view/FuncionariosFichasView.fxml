@@ -10,18 +10,17 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
 <BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.FuncionariosFichasController">
    <center>
       <AnchorPane id="AnchorPane" maxWidth="1.7976931348623157E308" prefHeight="400.0" prefWidth="600.0" BorderPane.alignment="CENTER">
          <children>
             <Label layoutX="249.0" layoutY="5.0" text="Tabla de Fichas" />
-            <TableView maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="23.0">
+            <TableView fx:id="tvFichas" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="23.0">
               <columns>
-                <TableColumn maxWidth="1.7976931348623157E308" prefWidth="150.0" text="Número" />
-                <TableColumn maxWidth="1.7976931348623157E308" prefWidth="150.0" text="Cliente" />
-                  <TableColumn maxWidth="1.7976931348623157E308" prefWidth="150.0" text="Trámite" />
-                  <TableColumn maxWidth="1.7976931348623157E308" prefWidth="150.0" text="Preferencial" />
+                <TableColumn fx:id="tvColumnaNumero" maxWidth="1.7976931348623157E308" prefWidth="150.0" text="Número" />
+                <TableColumn fx:id="tvColumnaCliente" maxWidth="1.7976931348623157E308" prefWidth="150.0" text="Cliente" />
+                  <TableColumn fx:id="tvColumnaTramite" maxWidth="1.7976931348623157E308" prefWidth="150.0" text="Trámite" />
+                  <TableColumn fx:id="tvColumnaPrferencial" maxWidth="1.7976931348623157E308" prefWidth="150.0" text="Preferencial" />
               </columns>
                <padding>
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
@@ -37,7 +36,7 @@
       </AnchorPane>
    </center>
    <top>
-      <Label text="Estación X" BorderPane.alignment="CENTER" />
+      <Label fx:id="lblNombreEstación" text="Estación X" BorderPane.alignment="CENTER" />
    </top>
    <left>
       <VBox alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" prefHeight="400.0" prefWidth="132.0" spacing="15.0" BorderPane.alignment="CENTER">
@@ -81,10 +80,10 @@
       <VBox alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" prefHeight="400.0" prefWidth="132.0" spacing="15.0" BorderPane.alignment="CENTER">
          <children>
             <Label text="Acciones" />
-            <MFXButton prefHeight="46.0" prefWidth="132.0" text="Llamar Siguiente" />
-            <MFXButton layoutX="33.0" layoutY="43.0" prefHeight="46.0" prefWidth="132.0" text="Repetir Llamada" />
-            <MFXButton layoutX="33.0" layoutY="84.0" prefHeight="42.0" prefWidth="132.0" text="Llamar Preferencial" />
-            <MFXButton layoutX="33.0" layoutY="124.0" prefHeight="46.0" prefWidth="132.0" text="Llamar específica" />
+            <MFXButton fx:id="btnLlamar" prefHeight="46.0" prefWidth="132.0" text="Llamar Siguiente" />
+            <MFXButton fx:id="btnRepetir" layoutX="33.0" layoutY="43.0" prefHeight="46.0" prefWidth="132.0" text="Repetir Llamada" />
+            <MFXButton fx:id="btnLlamarPreferencial" layoutX="33.0" layoutY="84.0" prefHeight="42.0" prefWidth="132.0" text="Llamar Preferencial" />
+            <MFXButton fx:id="btnLlamarEspecifico" layoutX="33.0" layoutY="124.0" prefHeight="46.0" prefWidth="132.0" text="Llamar específica" />
          </children>
          <padding>
             <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
@@ -95,7 +94,7 @@
       <HBox prefHeight="14.0" prefWidth="864.0" spacing="5.0" BorderPane.alignment="CENTER">
          <children>
             <Label text="Última Ficha Llamada:" />
-            <Label text="X" />
+            <Label fx:id="lblUltimaFicha" text="X" />
          </children>
          <padding>
             <Insets left="375.0" />
