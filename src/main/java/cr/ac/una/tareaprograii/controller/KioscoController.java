@@ -28,6 +28,8 @@ public class KioscoController extends Controller implements Initializable {
     private BorderPane root;
     @FXML
     private MFXTextField txfCedula;
+    @FXML
+    private MFXButton btnRegistroKiosco;
 
     /**
      * Initializes the controller class.
@@ -45,5 +47,9 @@ public class KioscoController extends Controller implements Initializable {
     @Override
     public void initialize() {
       
+    }
+
+    @FXML
+    private void onActionBtnRegistroKiosco(ActionEvent event) {
     }
 }
