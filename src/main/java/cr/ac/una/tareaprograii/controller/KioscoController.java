@@ -12,7 +12,9 @@ import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.event.ActionEvent;
+import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
+import javafx.stage.Stage;
 /**
  * FXML Controller class
  *
@@ -30,6 +32,8 @@ public class KioscoController extends Controller implements Initializable {
     private MFXTextField txfCedula;
     @FXML
     private MFXButton btnRegistroKiosco;
+    @FXML
+    private Button btnRegresar;
 
     /**
      * Initializes the controller class.
@@ -52,5 +56,11 @@ public class KioscoController extends Controller implements Initializable {
     @FXML
     private void onActionBtnRegistroKiosco(ActionEvent event) {
          FlowController.getInstance().goViewInWindow("funcionariosRegistroView");
+    }
+
+    @FXML
+    private void onActionBtnRegresar(ActionEvent event) {
+        FlowController.getInstance().goMain();
+        ((Stage)btnRegresar.getScene().getWindow()).close();
     }
 }

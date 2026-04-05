@@ -2,6 +2,7 @@
 
 <?import io.github.palexdev.materialfx.controls.MFXButton?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -30,11 +31,8 @@
                   <Insets bottom="10.0" />
                </VBox.margin></MFXButton>
             <MFXButton fx:id="btnGestionDefichas" maxWidth="1.7976931348623157E308" onAction="#onActionBtnGestionDeFichas" text="Gestión de fichas" />
-            <MFXButton fx:id="btnSalirfuncionario" maxWidth="1.7976931348623157E308" onAction="#onActionBtnSalirFuncionario" text="Salir">
-               <VBox.margin>
-                  <Insets top="170.0" />
-               </VBox.margin>
-            </MFXButton>
+            <VBox prefHeight="200.0" prefWidth="100.0" />
+            <Button fx:id="btnRegresar" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onActionBtnRegresar" text="Regresar" />
          </children>
          <BorderPane.margin>
             <Insets />

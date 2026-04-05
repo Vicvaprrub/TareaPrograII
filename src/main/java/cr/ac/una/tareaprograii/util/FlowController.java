@@ -79,7 +79,7 @@ public class FlowController {
 
     public void goMain() {
         try {
-            this.mainStage.setScene(new Scene(FXMLLoader.load(App.class.getResource("view/AdministradorView.fxml"), this.idioma)));
+            this.mainStage.setScene(new Scene(FXMLLoader.load(App.class.getResource("view/MenuPrincipalView.fxml"), this.idioma)));
             MFXThemeManager.addOn(this.mainStage.getScene(), Themes.DEFAULT, Themes.LEGACY);
             this.mainStage.show();
         } catch (IOException ex) {
@@ -95,23 +95,31 @@ public class FlowController {
         goView(viewName, "Center", accion);
     }
 
+    public void goView(String viewName, Stage stage) {
+        goView(viewName, "Center", null, stage);
+    }
+
     public void goView(String viewName, String location, String accion) {
+        goView(viewName, location, accion, null);
+    }
+
+    public void goView(String viewName, String location, String accion, Stage customStage) {
         FXMLLoader loader = getLoader(viewName);
         Controller controller = loader.getController();
         //controller.setAccion(accion);
         controller.initialize();
         Stage stage = controller.getStage();
         if (stage == null) {
-            stage = this.mainStage;
+            stage = customStage != null ? customStage : this.mainStage;
             controller.setStage(stage);
         }
         switch (location) {
             case "Center":
                 
                 BorderPane borderPane = (BorderPane) stage.getScene().getRoot();
-                Pane pane = (Pane)borderPane.getCenter();
-                pane.getChildren().clear();
-                pane.getChildren().add(loader.getRoot());
+                VBox vbox = (VBox)borderPane.getCenter();
+                vbox.getChildren().clear();
+                vbox.getChildren().add(loader.getRoot());
                         
                 /*VBox vBox = ((VBox) ((BorderPane) stage.getScene().getRoot()).getCenter());
                 vBox.getChildren().clear();
@@ -138,7 +146,13 @@ public class FlowController {
         FXMLLoader loader = getLoader(viewName);
         Controller controller = loader.getController();
         controller.setStage(stage);
-        stage.getScene().setRoot(loader.getRoot());
+        controller.initialize();
+        if(stage.getScene() == null){
+            stage.setScene(new Scene(loader.getRoot()));
+        }
+        else{
+            stage.getScene().setRoot(loader.getRoot());
+        }
         MFXThemeManager.addOn(stage.getScene(), Themes.DEFAULT, Themes.LEGACY);
         
     }

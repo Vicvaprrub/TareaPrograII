@@ -4,9 +4,14 @@
  */
 package cr.ac.una.tareaprograii.controller;
 
+import cr.ac.una.tareaprograii.util.FlowController;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
+import javafx.stage.Stage;
 
 /**
  * FXML Controller class
@@ -14,6 +19,9 @@ import javafx.fxml.Initializable;
  * @author User
  */
 public class ProyeccionController extends Controller implements Initializable {
+
+    @FXML
+    private Button btnRegresar;
 
     /**
      * Initializes the controller class.
@@ -26,5 +34,11 @@ public class ProyeccionController extends Controller implements Initializable {
     @Override
     public void initialize() {
       
+    }
+
+    @FXML
+    private void onActionBtnRegresar(ActionEvent event) {
+        FlowController.getInstance().goMain();
+        ((Stage)btnRegresar.getScene().getWindow()).close();
     }
 }

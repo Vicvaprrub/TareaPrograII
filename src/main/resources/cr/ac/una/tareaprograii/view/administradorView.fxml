@@ -13,7 +13,7 @@
          <children>
             <VBox alignment="CENTER_LEFT" prefHeight="30.0" prefWidth="370.0">
                <children>
-                  <Button mnemonicParsing="false" onAction="#onActionBtnSalir" text="Salir" />
+                  <Button fx:id="btnRegresar" mnemonicParsing="false" onAction="#onActionBtnRegresar" text="Regresar" />
                </children>
             </VBox>
             <Label prefHeight="30.0" prefWidth="130.0" text="Sistema de empresas" />

@@ -3,6 +3,7 @@
 <?import io.github.palexdev.materialfx.controls.MFXButton?>
 <?import io.github.palexdev.materialfx.controls.MFXTextField?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
@@ -68,6 +69,7 @@
                </padding>
             </HBox>
             <MFXButton fx:id="btnRegistroKiosco" layoutX="225.0" layoutY="438.0" onAction="#onActionBtnRegistroKiosco" prefHeight="70.0" prefWidth="150.0" text="Registro" />
+            <Button fx:id="btnRegresar" layoutX="14.0" layoutY="19.0" mnemonicParsing="false" onAction="#onActionBtnRegresar" text="Regresar" />
          </children>
          <padding>
             <Insets top="10.0" />
