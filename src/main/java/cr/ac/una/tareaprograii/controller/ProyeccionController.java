@@ -7,11 +7,14 @@ package cr.ac.una.tareaprograii.controller;
 import cr.ac.una.tareaprograii.util.FlowController;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 /**
  * FXML Controller class
@@ -22,6 +25,8 @@ public class ProyeccionController extends Controller implements Initializable {
 
     @FXML
     private Button btnRegresar;
+    @FXML
+    private Label textoMovil;
 
     /**
      * Initializes the controller class.
@@ -33,7 +38,12 @@ public class ProyeccionController extends Controller implements Initializable {
 
     @Override
     public void initialize() {
-      
+     TranslateTransition animacion = new TranslateTransition(Duration.seconds(15), textoMovil);
+     animacion.setFromX(600);
+     animacion.setToX(-600);
+     
+     animacion.setCycleCount(TranslateTransition.INDEFINITE);
+     animacion.play();
     }
 
     @FXML

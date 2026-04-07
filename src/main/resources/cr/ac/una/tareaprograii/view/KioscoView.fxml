@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane fx:id="root" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.KioscoController">
+<BorderPane fx:id="root" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.KioscoController">
    <center>
       <AnchorPane id="AnchorPane" prefHeight="650.0" prefWidth="600.0">
          <children>
@@ -30,7 +30,7 @@
                   <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                </padding>
             </VBox>
-            <Label alignment="TOP_CENTER" layoutX="225.0" layoutY="22.0" prefWidth="150.0" text="Kiosco" />
+            <Label alignment="TOP_CENTER" layoutX="225.0" layoutY="22.0" prefWidth="150.0" styleClass="text-fill" text="Kiosco" />
             <VBox layoutY="287.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="142.0" prefWidth="614.0" spacing="10.0" AnchorPane.bottomAnchor="247.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
                <padding>
                   <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
