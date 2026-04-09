@@ -8,10 +8,12 @@ import cr.ac.una.tareaprograii.App;
 import cr.ac.una.tareaprograii.util.FlowController;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
+import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 
 /**
@@ -25,6 +27,8 @@ public class AdministradorTramitesController extends Controller implements Initi
     private VBox vboxCenter;
     @FXML
     private VBox vboxMiddle;
+    @FXML
+    private Button btnAgregarTramite;
 
     /**
      * Initializes the controller class.
@@ -48,6 +52,11 @@ public class AdministradorTramitesController extends Controller implements Initi
         } catch (Exception ex) {
             java.util.logging.Logger.getLogger(AdministradorTramitesController.class.getName()).log(java.util.logging.Level.SEVERE, "Error cargando vista previa de Tramites", ex);
         }
+    }
+
+    @FXML
+    private void onActionBtnAgregarTramite(ActionEvent event) {
+        FlowController.getInstance().goViewInWindow("AdministradorAgregarTramite");
     }
     
 }
