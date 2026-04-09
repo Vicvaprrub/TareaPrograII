@@ -48,12 +48,16 @@ public class FuncionariosController extends Controller implements Initializable 
     @FXML
     private void onActionBtnRegistroClientes(ActionEvent event) {
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
+        // Limpiar el loader anterior antes de cargar el nuevo
+        FlowController.getInstance().limpiarLoader("FuncionariosFichasView");
         FlowController.getInstance().goView("FuncionariosRegistroView", stage);
     }
 
     @FXML
     private void onActionBtnGestionDeFichas(ActionEvent event) {
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
+        // Limpiar el loader anterior antes de cargar el nuevo
+        FlowController.getInstance().limpiarLoader("FuncionariosRegistroView");
         FlowController.getInstance().goView("FuncionariosFichasView", stage);
     }
 

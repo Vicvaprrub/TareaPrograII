@@ -19,6 +19,16 @@ public class AdministradorController extends Controller implements Initializable
 
     @FXML
     private Button btnRegresar;
+    @FXML
+    private Button btnRClientes;
+    @FXML
+    private Button btnPEmpresa;
+    @FXML
+    private Button btnTramites;
+    @FXML
+    private Button btnSucursales;
+    @FXML
+    private Button btnIndicadores;
 
     /**
      * Initializes the controller class.
@@ -31,6 +41,8 @@ public class AdministradorController extends Controller implements Initializable
     @FXML
     private void onActionBtnSucursales(ActionEvent event) {
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
+        // Limpiar loaders anteriores para evitar conflictos de nodos
+        FlowController.getInstance().limpiarLoader("AdministradorTramitesView");
         FlowController.getInstance().goView("AdministradorSucursalesView", stage);
     }
     
@@ -43,5 +55,27 @@ public class AdministradorController extends Controller implements Initializable
     private void onActionBtnRegresar(ActionEvent event) {
         FlowController.getInstance().goMain();
         ((Stage)btnRegresar.getScene().getWindow()).close();
+    }
+
+    @FXML
+    private void onActionBtnRClientes(ActionEvent event) {
+        Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
+        FlowController.getInstance().goViewInWindow("funcionariosRegistroView");
+    }
+
+    @FXML
+    private void onActionBtnEmpresa(ActionEvent event) {
+    }
+
+    @FXML
+    private void onActionBtnTramites(ActionEvent event) {
+        Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
+        // Limpiar loaders anteriores para evitar conflictos de nodos
+        FlowController.getInstance().limpiarLoader("AdministradorSucursalesView");
+        FlowController.getInstance().goView("AdministradorTramitesView", stage);
+    }
+
+    @FXML
+    private void onActionBtnIndicadores(ActionEvent event) {
     }
 }

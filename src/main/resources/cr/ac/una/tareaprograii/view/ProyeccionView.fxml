@@ -8,6 +8,6 @@
    <children>
       <Button fx:id="btnRegresar" layoutX="38.0" layoutY="33.0" mnemonicParsing="false" onAction="#onActionBtnRegresar" text="Regresar" />
       <Label layoutX="267.0" layoutY="14.0" styleClass="text-fill" text="Proyeccion" />
-      <Label fx:id="textoMovil" layoutX="119.0" layoutY="367.0" styleClass="text-fill" text="Texto de proyecion equis de equis de equis de de de de de de" />
+      <Label fx:id="textoMovil" alignment="CENTER" contentDisplay="CENTER" layoutX="119.0" layoutY="367.0" maxWidth="1.7976931348623157E308" styleClass="text-fill" text="Texto de proyecion equis de equis de equis de de de de de de" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
    </children>
 </AnchorPane>

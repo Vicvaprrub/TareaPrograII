@@ -79,6 +79,18 @@ public class FlowController {
 
     public void goMain() {
         try {
+            // Limpiar todos los loaders cacheados de las subvistas para evitar corrupción de estado
+            limpiarLoader("FuncionariosView");
+            limpiarLoader("FuncionariosRegistroView");
+            limpiarLoader("FuncionariosFichasView");
+            limpiarLoader("AdministradorView");
+            limpiarLoader("AdministradorSucursalesView");
+            limpiarLoader("AdministradorTramitesView");
+            limpiarLoader("SucursalesEstacionesView");
+            limpiarLoader("KioscoView");
+            limpiarLoader("KioscoPinPreferencialView");
+            limpiarLoader("ProyeccionView");
+            
             this.mainStage.setScene(new Scene(FXMLLoader.load(App.class.getResource("view/MenuPrincipalView.fxml"), this.idioma)));
             MFXThemeManager.addOn(this.mainStage.getScene(), Themes.DEFAULT, Themes.LEGACY);
             this.mainStage.show();
@@ -211,6 +223,10 @@ public class FlowController {
 
     public static void setIdioma(ResourceBundle idioma) {
         FlowController.idioma = idioma;
+    }
+    
+    public ResourceBundle getIdioma() {
+        return this.idioma;
     }
     
     public void initialize() {

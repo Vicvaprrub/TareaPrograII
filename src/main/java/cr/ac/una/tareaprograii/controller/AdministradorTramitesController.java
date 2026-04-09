@@ -1,0 +1,53 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
+ */
+package cr.ac.una.tareaprograii.controller;
+
+import cr.ac.una.tareaprograii.App;
+import cr.ac.una.tareaprograii.util.FlowController;
+import java.net.URL;
+import java.util.ResourceBundle;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.scene.Node;
+import javafx.scene.layout.VBox;
+
+/**
+ * FXML Controller class
+ *
+ * @author vicda
+ */
+public class AdministradorTramitesController extends Controller implements Initializable {
+
+    @FXML
+    private VBox vboxCenter;
+    @FXML
+    private VBox vboxMiddle;
+
+    /**
+     * Initializes the controller class.
+     */
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        // TODO
+    }    
+
+    @Override
+    public void initialize() {
+        try {
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("view/TramitesResultadosBusquedaView.fxml"), FlowController.getInstance().getIdioma());
+            Node tramitesView = loader.load();
+            vboxMiddle.getChildren().clear();
+            vboxMiddle.getChildren().add(tramitesView);
+            FXMLLoader loader1 = new FXMLLoader(App.class.getResource("view/TramitesVistaPreviaView.fxml"), FlowController.getInstance().getIdioma());
+            Node tramitesView1 = loader1.load();
+            vboxCenter.getChildren().clear();
+            vboxCenter.getChildren().add(tramitesView1);
+        } catch (Exception ex) {
+            java.util.logging.Logger.getLogger(AdministradorTramitesController.class.getName()).log(java.util.logging.Level.SEVERE, "Error cargando vista previa de Tramites", ex);
+        }
+    }
+    
+}
