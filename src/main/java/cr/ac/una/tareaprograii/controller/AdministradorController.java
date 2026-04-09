@@ -65,6 +65,8 @@ public class AdministradorController extends Controller implements Initializable
 
     @FXML
     private void onActionBtnEmpresa(ActionEvent event) {
+        Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
+        FlowController.getInstance().goViewInWindow("AdministradorParametrosView");
     }
 
     @FXML
@@ -78,4 +80,5 @@ public class AdministradorController extends Controller implements Initializable
     @FXML
     private void onActionBtnIndicadores(ActionEvent event) {
     }
+    
 }

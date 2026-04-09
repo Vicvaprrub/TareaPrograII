@@ -9,7 +9,7 @@ package cr.ac.una.tareaprograii.model;
  * @author User
  */
 public class ParametrosEmpresa {
-    private String Nombre;
+    public String Nombre;
 
     public String getNombre() {
         return Nombre;
