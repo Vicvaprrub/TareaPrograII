@@ -31,8 +31,6 @@ public class KioscoController extends Controller implements Initializable {
     @FXML
     private MFXTextField txfCedula;
     @FXML
-    private MFXButton btnRegistroKiosco;
-    @FXML
     private Button btnRegresar;
 
     /**
@@ -51,11 +49,6 @@ public class KioscoController extends Controller implements Initializable {
     @Override
     public void initialize() {
       
-    }
-
-    @FXML
-    private void onActionBtnRegistroKiosco(ActionEvent event) {
-         FlowController.getInstance().goViewInWindow("funcionariosRegistroView");
     }
 
     @FXML
