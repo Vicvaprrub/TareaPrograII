@@ -3,6 +3,8 @@
 <?import io.github.palexdev.materialfx.controls.MFXTextField?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -56,6 +58,15 @@
       </VBox>
    </left>
    <center>
-      <VBox fx:id="vboxCenter" alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="440.0" prefWidth="480.0" style="-fx-background-color: cyan;" BorderPane.alignment="CENTER" />
+      <VBox fx:id="vboxCenter" alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="440.0" prefWidth="480.0" style="-fx-background-color: cyan;" BorderPane.alignment="CENTER">
+         <children>
+            <Button mnemonicParsing="false" text="Button" />
+            <TableView fx:id="tablaTramites" prefHeight="201.0" prefWidth="249.0">
+              <columns>
+                <TableColumn id="activo" prefWidth="93.33332824707031" text="Disponible" />
+                <TableColumn id="nombre" prefWidth="377.9999694824219" text="Tramites" />
+              </columns>
+            </TableView>
+         </children></VBox>
    </center>
 </BorderPane>

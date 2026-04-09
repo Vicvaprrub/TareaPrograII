@@ -7,6 +7,7 @@ package cr.ac.una.tareaprograii.controller;
 import com.google.gson.Gson;
 import cr.ac.una.tareaprograii.model.ListaTramites;
 import cr.ac.una.tareaprograii.model.Tramite;
+import cr.ac.una.tareaprograii.util.Mensaje;
 import io.github.palexdev.materialfx.controls.MFXTextField;
 import java.io.IOException;
 import java.net.URL;
@@ -18,7 +19,9 @@ import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.stage.Stage;
 
 /**
  * FXML Controller class
@@ -67,7 +70,8 @@ public class AdministradorAgregarTramiteController extends Controller implements
         try{
             Gson data = new Gson();
             java.nio.file.Files.writeString(Paths.get("tramites.json"), data.toJson(ObjTramite));
-        
+         new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(), "El Tramite se guardó correctamente.");
+         ((Stage)btnAgregar.getScene().getWindow()).close();
         }catch (IOException e){
             e.printStackTrace();
         }

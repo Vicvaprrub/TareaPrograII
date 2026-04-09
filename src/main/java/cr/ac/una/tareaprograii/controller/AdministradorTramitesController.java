@@ -4,9 +4,14 @@
  */
 package cr.ac.una.tareaprograii.controller;
 
+import com.google.gson.Gson;
 import cr.ac.una.tareaprograii.App;
+import cr.ac.una.tareaprograii.model.ListaTramites;
+import cr.ac.una.tareaprograii.model.Tramite;
 import cr.ac.una.tareaprograii.util.FlowController;
 import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -14,6 +19,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.control.TableView;
 import javafx.scene.layout.VBox;
 
 /**
@@ -29,6 +35,10 @@ public class AdministradorTramitesController extends Controller implements Initi
     private VBox vboxMiddle;
     @FXML
     private Button btnAgregarTramite;
+    @FXML
+    private TableView<?> tablaTramites;
+    
+    private ListaTramites ObjTramite;
 
     /**
      * Initializes the controller class.
@@ -49,6 +59,20 @@ public class AdministradorTramitesController extends Controller implements Initi
             Node tramitesView1 = loader1.load();
             vboxCenter.getChildren().clear();
             vboxCenter.getChildren().add(tramitesView1);
+            
+            
+            
+            String content = Files.readString(Path.of("tramites.json"));
+            Gson data = new Gson();
+            ObjTramite = data.fromJson(content,ListaTramites.class);
+            
+//            for(int i=0; i<ObjTramite.ListaTramites.size(); i++){
+//                
+//                tablaTramites.getItems().add(ObjTramite.ListaTramites.get(i));
+//            }
+            
+            
+            
         } catch (Exception ex) {
             java.util.logging.Logger.getLogger(AdministradorTramitesController.class.getName()).log(java.util.logging.Level.SEVERE, "Error cargando vista previa de Tramites", ex);
         }
