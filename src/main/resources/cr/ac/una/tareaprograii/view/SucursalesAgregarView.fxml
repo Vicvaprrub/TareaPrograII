@@ -15,13 +15,13 @@
          <content>
             <VBox prefHeight="400.0" prefWidth="600.0" spacing="10.0">
                <children>
-                  <MFXTextField floatingText="Nombre de la sucursal" prefHeight="55.0" prefWidth="360.0" />
+                  <MFXTextField fx:id="txfNombreSucursal" floatingText="Nombre de la sucursal" prefHeight="55.0" prefWidth="360.0" />
                   <MFXTextField floatingText="Ubicacion" prefHeight="55.0" prefWidth="360.0" />
-                  <MFXTextField floatingText="Cantidad de estaciones" prefHeight="55.0" prefWidth="360.0" />
+                  <MFXTextField fx:id="txfCantidadEstaciones" floatingText="Cantidad de estaciones" prefHeight="55.0" prefWidth="360.0" />
                   <MFXTextField floatingText="Texto de relleno" prefWidth="360.0" />
                   <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
                      <children>
-                        <Button mnemonicParsing="false" text="Guardar" />
+                        <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#onActionBtnGuardar" text="Guardar" />
                         <Button mnemonicParsing="false" text="Cancelar" />
                      </children>
                      <padding>

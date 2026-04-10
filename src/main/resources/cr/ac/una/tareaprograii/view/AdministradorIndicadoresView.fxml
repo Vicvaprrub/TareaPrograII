@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+
+
+<AnchorPane id="AnchorPane" prefHeight="445.0" prefWidth="700.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25" fx:controller="cr.ac.una.tareaprograii.controller.AdministradorIndicadoresController">
+   <children>
+      <Label layoutX="298.0" layoutY="213.0" text="Graficazos xdxdd" />
+   </children>
+</AnchorPane>

@@ -4,6 +4,7 @@
  */
 package cr.ac.una.tareaprograii.controller;
 
+import com.google.gson.Gson;
 import cr.ac.una.tareaprograii.util.FlowController;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -16,6 +17,11 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import cr.ac.una.tareaprograii.App;
+import cr.ac.una.tareaprograii.model.ListaSucursales;
+import cr.ac.una.tareaprograii.model.Sucursal;
+import cr.ac.una.tareaprograii.util.AppContext;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 /**
  * FXML Controller class
@@ -32,6 +38,10 @@ public class AdministradorSucursalesController extends Controller implements Ini
     private Button btnEditar;
     @FXML
     private VBox vboxCenter;
+    @FXML
+    private VBox vboxSucursales;
+    
+    private ListaSucursales ObjSucursales;
 
     /**
      * Initializes the controller class.
@@ -43,6 +53,11 @@ public class AdministradorSucursalesController extends Controller implements Ini
     
      @Override
     public void initialize() {
+        //Guardar referencia de este controller
+        AppContext.getInstance().set("AdministradorSucursalesController", this);
+        
+        cargarSucursales();
+        
         // Cargar la vista previa de Sucursales en el center por defecto
         try {
             FXMLLoader loader = new FXMLLoader(App.class.getResource("view/SucursalesVistaPreviaView.fxml"), FlowController.getInstance().getIdioma());
@@ -74,5 +89,34 @@ public class AdministradorSucursalesController extends Controller implements Ini
 
     @FXML
     private void onActionBtnEditar(ActionEvent event) {
+    }
+    
+    private void cargarSucursales(){
+        try{
+        String content = Files.readString(Path.of("sucursales.json"));
+            Gson data = new Gson();
+            ObjSucursales = data.fromJson(content,ListaSucursales.class);
+            
+            vboxSucursales.getChildren().clear();
+            if(ObjSucursales != null && ObjSucursales.ListaSucursales != null){
+                for(Sucursal sucursal : ObjSucursales.ListaSucursales){
+                    agregarSucursalAlVBox(sucursal);
+                }
+            }
+        }
+        catch(Exception ex){
+            java.util.logging.Logger.getLogger(AdministradorSucursalesController.class.getName()).log(java.util.logging.Level.SEVERE, "Error cargando Sucursales", ex);
+
+        }
+    }
+    
+    public void agregarSucursalAlVBox(Sucursal sucursal){
+        Button btnSucursal = new Button (sucursal.getNombre());
+        btnSucursal.setId("btn"+sucursal.getNombre());
+        btnSucursal.setUserData(sucursal);
+        btnSucursal.setOnAction(e->{
+           System.out.println("Sucursal seleccionada: "+sucursal.getNombre());
+        });
+        vboxSucursales.getChildren().add(btnSucursal);
     }
 }

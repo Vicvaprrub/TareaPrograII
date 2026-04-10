@@ -8,6 +8,7 @@ import com.google.gson.Gson;
 import cr.ac.una.tareaprograii.App;
 import cr.ac.una.tareaprograii.model.ListaTramites;
 import cr.ac.una.tareaprograii.model.Tramite;
+import cr.ac.una.tareaprograii.util.AppContext;
 import cr.ac.una.tareaprograii.util.FlowController;
 import java.net.URL;
 import java.nio.file.Files;
@@ -21,6 +22,7 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 /**
  * FXML Controller class
@@ -38,7 +40,7 @@ public class AdministradorTramitesController extends Controller implements Initi
     @FXML
     private TableView<?> tablaTramites;
     
-    private ListaTramites ObjTramite;
+    
 
     /**
      * Initializes the controller class.
@@ -57,22 +59,10 @@ public class AdministradorTramitesController extends Controller implements Initi
             vboxMiddle.getChildren().add(tramitesView);
             FXMLLoader loader1 = new FXMLLoader(App.class.getResource("view/TramitesVistaPreviaView.fxml"), FlowController.getInstance().getIdioma());
             Node tramitesView1 = loader1.load();
+            TramitesVistaPreviaController controller = loader1.getController();
+            AppContext.getInstance().set("TramitesVistaPreviaController", controller);
             vboxCenter.getChildren().clear();
             vboxCenter.getChildren().add(tramitesView1);
-            
-            
-            
-            String content = Files.readString(Path.of("tramites.json"));
-            Gson data = new Gson();
-            ObjTramite = data.fromJson(content,ListaTramites.class);
-            
-//            for(int i=0; i<ObjTramite.ListaTramites.size(); i++){
-//                
-//                tablaTramites.getItems().add(ObjTramite.ListaTramites.get(i));
-//            }
-            
-            
-            
         } catch (Exception ex) {
             java.util.logging.Logger.getLogger(AdministradorTramitesController.class.getName()).log(java.util.logging.Level.SEVERE, "Error cargando vista previa de Tramites", ex);
         }
@@ -80,7 +70,12 @@ public class AdministradorTramitesController extends Controller implements Initi
 
     @FXML
     private void onActionBtnAgregarTramite(ActionEvent event) {
-        FlowController.getInstance().goViewInWindow("AdministradorAgregarTramite");
+        Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
+        FlowController.getInstance().goViewInWindowModal("AdministradorAgregarTramite", stage, Boolean.FALSE);
+        TramitesVistaPreviaController controller = (TramitesVistaPreviaController) AppContext.getInstance().get("TramitesVistaPreviaController");
+            if(controller!= null){
+                controller.recargarTramites();
+            }
     }
     
 }

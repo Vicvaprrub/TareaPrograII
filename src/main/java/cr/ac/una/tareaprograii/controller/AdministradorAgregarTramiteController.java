@@ -7,6 +7,7 @@ package cr.ac.una.tareaprograii.controller;
 import com.google.gson.Gson;
 import cr.ac.una.tareaprograii.model.ListaTramites;
 import cr.ac.una.tareaprograii.model.Tramite;
+import cr.ac.una.tareaprograii.util.AppContext;
 import cr.ac.una.tareaprograii.util.Mensaje;
 import io.github.palexdev.materialfx.controls.MFXTextField;
 import java.io.IOException;
@@ -45,9 +46,6 @@ public class AdministradorAgregarTramiteController extends Controller implements
         // TODO
     }    
      public void initialize(){
-     
-     
-     
      try {
             String content = Files.readString(Path.of("tramites.json"));
             Gson data = new Gson();
@@ -55,10 +53,6 @@ public class AdministradorAgregarTramiteController extends Controller implements
         } catch (IOException e){
             e.printStackTrace();
         }
-      
-     
-     
-     
      }
 
     @FXML
@@ -70,6 +64,10 @@ public class AdministradorAgregarTramiteController extends Controller implements
         try{
             Gson data = new Gson();
             java.nio.file.Files.writeString(Paths.get("tramites.json"), data.toJson(ObjTramite));
+            TramitesVistaPreviaController controller = (TramitesVistaPreviaController) AppContext.getInstance().get("TramitesVistaPreviaController");
+            if(controller!= null){
+                controller.recargarTramites();
+            }
          new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(), "El Tramite se guardó correctamente.");
          ((Stage)btnAgregar.getScene().getWindow()).close();
         }catch (IOException e){

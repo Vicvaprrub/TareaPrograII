@@ -1,11 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
 <?import javafx.scene.layout.AnchorPane?>
 
-
-<AnchorPane id="AnchorPane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="440.0" prefWidth="480.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25" fx:controller="cr.ac.una.tareaprograii.controller.TramitesVistaPreviaController">
+<AnchorPane id="AnchorPane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="440.0" prefWidth="480.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.TramitesVistaPreviaController">
    <children>
-      <Label layoutX="108.0" layoutY="211.0" text="Aqui van los tramites que se vayan haciendo" AnchorPane.bottomAnchor="210.0" AnchorPane.leftAnchor="108.0" AnchorPane.rightAnchor="108.0" AnchorPane.topAnchor="210.0" />
+      <TableView fx:id="tablaTramites" prefHeight="440.0" prefWidth="480.0">
+        <columns>
+          <TableColumn prefWidth="75.0" text="Disponible">
+          <cellValueFactory>
+              <PropertyValueFactory property="activo" />
+          </cellValueFactory>
+          </TableColumn>
+          <TableColumn prefWidth="75.0" text="Tramites">
+          <cellValueFactory>
+              <PropertyValueFactory property="nombre" />
+          </cellValueFactory>
+          </TableColumn>
+        </columns>
+      </TableView>
    </children>
 </AnchorPane>

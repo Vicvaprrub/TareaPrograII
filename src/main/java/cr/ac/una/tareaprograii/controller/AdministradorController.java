@@ -60,13 +60,14 @@ public class AdministradorController extends Controller implements Initializable
     @FXML
     private void onActionBtnRClientes(ActionEvent event) {
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
-        FlowController.getInstance().goViewInWindow("funcionariosRegistroView");
+        FlowController.getInstance().goViewInWindowModal("funcionariosRegistroView", stage, Boolean.FALSE);
     }
 
     @FXML
     private void onActionBtnEmpresa(ActionEvent event) {
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
-        FlowController.getInstance().goViewInWindow("AdministradorParametrosView");
+        FlowController.getInstance().limpiarLoader("AdministradorView");
+        FlowController.getInstance().goView("AdministradorParametrosView", stage);
     }
 
     @FXML
@@ -79,6 +80,9 @@ public class AdministradorController extends Controller implements Initializable
 
     @FXML
     private void onActionBtnIndicadores(ActionEvent event) {
+        Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
+        FlowController.getInstance().limpiarLoader("AdministradorView");
+        FlowController.getInstance().goView("AdministradorIndicadoresView", stage);
     }
     
 }
