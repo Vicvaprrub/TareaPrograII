@@ -43,15 +43,15 @@
                               <MFXTextField fx:id="txfCedula" maxWidth="1.7976931348623157E308" />
                               <MFXTextField fx:id="txfNombre" maxWidth="1.7976931348623157E308" prefHeight="41.0" prefWidth="85.0" />
                               <MFXTextField fx:id="txfEdad" maxWidth="1.7976931348623157E308" />
-                              <MFXButton fx:id="btnSeleccionarFoto" alignment="CENTER" maxWidth="1.7976931348623157E308" text="Seleccionar Foto" />
+                              <MFXButton fx:id="btnSeleccionarFoto" alignment="CENTER" maxWidth="1.7976931348623157E308" onAction="#onActionBtnSeleccionarFoto" text="Seleccionar Foto" />
                            </children>
                         </VBox>
                      </children>
                   </HBox>
                   <HBox alignment="CENTER" prefHeight="74.0" prefWidth="560.0" spacing="15.0">
                      <children>
-                        <MFXButton fx:id="btnGuardarRegistro" prefHeight="26.0" prefWidth="137.0" text="Guardar" />
-                        <MFXButton fx:id="btnLimpiarRegistro" prefHeight="26.0" prefWidth="147.0" text="Limpiar" />
+                        <MFXButton fx:id="btnGuardarRegistro" onAction="#onActionBtnGuardar" prefHeight="26.0" prefWidth="137.0" text="Guardar" />
+                        <MFXButton fx:id="btnLimpiarRegistro" onAction="#onActionBtnLimpiar" prefHeight="26.0" prefWidth="147.0" text="Limpiar" />
                      </children>
                   </HBox>
                   <TableView fx:id="tvInformacionRegistro" maxWidth="1.7976931348623157E308" prefWidth="558.0">

@@ -11,14 +11,14 @@ package cr.ac.una.tareaprograii.model;
 public class Cliente {
     private String cedula;
     private String nombre;
-    private int edad;
-    private String foto;
+    private String edad;
+    //public String foto;
 
-    public Cliente(String cedula, String nombre, int edad, String foto) {
+    public Cliente(String cedula, String nombre, String edad) {
         this.cedula = cedula;
         this.nombre = nombre;
         this.edad = edad;
-        this.foto = foto;
+        //this.foto = foto;
     }
 
     public void setCedula(String cedula) {
@@ -29,13 +29,13 @@ public class Cliente {
         this.nombre = nombre;
     }
 
-    public void setEdad(int edad) {
+    public void setEdad(String edad) {
         this.edad = edad;
     }
 
-    public void setFoto(String foto) {
-        this.foto = foto;
-    }
+    //public void setFoto(String foto) {
+       // this.foto = foto;
+    //}
 
     public String getCedula() {
         return cedula;
@@ -45,13 +45,13 @@ public class Cliente {
         return nombre;
     }
 
-    public int getEdad() {
+    public String getEdad() {
         return edad;
     }
 
-    public String getFoto() {
-        return foto;
-    }
+    //public String getFoto() {
+        //return foto;
+    //}
     
     
 }
