@@ -13,12 +13,22 @@ import java.util.List;
 public class Sucursal {
     private String nombre;
     private List<Estacion> estaciones;
+    private int id;
 
     public Sucursal(String nombre, List<Estacion> estaciones) {
         this.nombre = nombre;
         this.estaciones = estaciones;
+//        this.id = id;
     }
 
+//    public int getId() {
+//        return id;
+//    }
+//
+//    public void setId(int id) {
+//        this.id = id;
+//    }
+  
     public String getNombre() {
         return nombre;
     }

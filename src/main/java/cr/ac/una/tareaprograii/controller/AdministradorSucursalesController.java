@@ -101,6 +101,12 @@ public class AdministradorSucursalesController extends Controller implements Ini
             if(ObjSucursales != null && ObjSucursales.ListaSucursales != null){
                 for(Sucursal sucursal : ObjSucursales.ListaSucursales){
                     agregarSucursalAlVBox(sucursal);
+                    
+                    
+                    
+                    
+                    
+                    
                 }
             }
         }
@@ -115,6 +121,7 @@ public class AdministradorSucursalesController extends Controller implements Ini
         btnSucursal.setId("btn"+sucursal.getNombre());
         btnSucursal.setUserData(sucursal);
         btnSucursal.setOnAction(e->{
+            FlowController.getInstance().goViewInWindow("SucursalesEstacionesView");
            System.out.println("Sucursal seleccionada: "+sucursal.getNombre());
         });
         vboxSucursales.getChildren().add(btnSucursal);

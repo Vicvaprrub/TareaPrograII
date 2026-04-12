@@ -4,9 +4,20 @@
  */
 package cr.ac.una.tareaprograii.controller;
 
+import com.google.gson.Gson;
+import cr.ac.una.tareaprograii.model.ListaSucursales;
+import cr.ac.una.tareaprograii.model.Sucursal;
+import io.github.palexdev.materialfx.controls.MFXButton;
 import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 /**
  * FXML Controller class
@@ -15,16 +26,86 @@ import javafx.fxml.Initializable;
  */
 public class SucursalesVistaPreviaController extends Controller implements Initializable {
 
+    @FXML
+    public TableView<Sucursal> tvSucursales;
+
+    private ListaSucursales ObjSucursales;
+    @FXML
+    private TableColumn<Sucursal, String> colNombreSucursal;
+    @FXML
+    private MFXButton btnEliminarSucursal;
+
+    
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+       colNombreSucursal.setCellValueFactory(new PropertyValueFactory<Sucursal, String>("nombre"));
+        
+        
+        
+        
+        cargarSucursales();
+        
+        
+        
+        
+        
+        
     }    
 
     @Override
     public void initialize() {
+        
+         cargarSucursales();
+        
+        
+        
+        
+        
+    }
+    
+    private void cargarSucursales(){
+         
+        try{
+        String content = Files.readString(Path.of("sucursales.json"));
+            Gson data = new Gson();
+            ObjSucursales = data.fromJson(content,ListaSucursales.class);
+            
+            
+            if(ObjSucursales != null && ObjSucursales.ListaSucursales != null){
+                for(Sucursal sucursal : ObjSucursales.ListaSucursales){
+                  tvSucursales.getItems().add(sucursal );
+                    
+                    
+                    
+                    
+                    
+                    
+                }
+            }
+        }
+        catch(Exception ex){
+            java.util.logging.Logger.getLogger(AdministradorSucursalesController.class.getName()).log(java.util.logging.Level.SEVERE, "Error cargando Sucursales", ex);
+
+        }
+        
+    }
+
+    @FXML
+    private void onActionBtnEliminarSucursal(ActionEvent event) {
+        
+        int selectedID = tvSucursales.getSelectionModel().getSelectedIndex();
+        
+        
+        
+        
+        tvSucursales.getItems().remove(selectedID);
+        
+        
+        
+        
         
     }
     
