@@ -8,9 +8,11 @@ import com.google.gson.Gson;
 import cr.ac.una.tareaprograii.model.ListaSucursales;
 import cr.ac.una.tareaprograii.model.Sucursal;
 import io.github.palexdev.materialfx.controls.MFXButton;
+import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -96,17 +98,29 @@ public class SucursalesVistaPreviaController extends Controller implements Initi
     @FXML
     private void onActionBtnEliminarSucursal(ActionEvent event) {
         
-        int selectedID = tvSucursales.getSelectionModel().getSelectedIndex();
         
-        
-        
-        
-        tvSucursales.getItems().remove(selectedID);
-        
-        
-        
-        
-        
+
+    Sucursal seleccionada = tvSucursales.getSelectionModel().getSelectedItem();
+
+    if (seleccionada != null) {
+
+       
+        ObjSucursales.ListaSucursales.removeIf(s -> s.getId() == seleccionada.getId());
+
+        try {
+           
+            Gson data = new Gson();
+            Files.writeString(Paths.get("sucursales.json"), data.toJson(ObjSucursales));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+      
+        tvSucursales.getItems().setAll(ObjSucursales.ListaSucursales);
     }
+}
+        
+        
+ 
     
 }

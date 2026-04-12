@@ -15,19 +15,19 @@ public class Sucursal {
     private List<Estacion> estaciones;
     private int id;
 
-    public Sucursal(String nombre, List<Estacion> estaciones) {
+    public Sucursal(String nombre, List<Estacion> estaciones, int id) {
         this.nombre = nombre;
         this.estaciones = estaciones;
-//        this.id = id;
+        this.id = id;
     }
 
-//    public int getId() {
-//        return id;
-//    }
-//
-//    public void setId(int id) {
-//        this.id = id;
-//    }
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
   
     public String getNombre() {
         return nombre;

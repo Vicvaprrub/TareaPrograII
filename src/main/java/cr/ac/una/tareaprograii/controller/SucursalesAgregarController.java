@@ -63,32 +63,55 @@ public class SucursalesAgregarController extends Controller implements Initializ
     }
 
     @FXML
-    private void onActionBtnGuardar(ActionEvent event) {
-        try{
-            int cantidadEstaciones = Integer.parseInt(txfCantidadEstaciones.getText());
-            List<Estacion> estaciones = new ArrayList<>();
-            for(int i=0; i<cantidadEstaciones; i++){
-                Estacion estacion = new Estacion("Estacion" + (i+1), false, new ArrayList<>());
-                estaciones.add(estacion);
-            }
-            
-            Sucursal nuevaSucursal = new Sucursal( txfNombreSucursal.getText(), new ArrayList<>());
-            ObjSucursales.ListaSucursales.add(nuevaSucursal);
-        
-        
-            Gson data = new Gson();
-            java.nio.file.Files.writeString(Paths.get("sucursales.json"), data.toJson(ObjSucursales));
-            AdministradorSucursalesController controller = (AdministradorSucursalesController) AppContext.getInstance().get("AdministradorSucursalesController");
-            if(controller!= null){
-                controller.agregarSucursalAlVBox(nuevaSucursal);
-            }
-         new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(), "La Sucursal se guardó correctamente.");
-         ((Stage)btnGuardar.getScene().getWindow()).close();
-        }catch(NumberFormatException e){
-            new Mensaje().showModal(Alert.AlertType.ERROR, "", getStage(), "Ingresa un numero valido en cantidad de estaciones.");
-        }catch (IOException e){
-            e.printStackTrace();
+   private void onActionBtnGuardar(ActionEvent event) {
+    try {
+        int cantidadEstaciones = Integer.parseInt(txfCantidadEstaciones.getText());
+
+        List<Estacion> estaciones = new ArrayList<>();
+        for (int i = 0; i < cantidadEstaciones; i++) {
+            Estacion estacion = new Estacion("Estacion" + (i + 1), false, new ArrayList<>());
+            estaciones.add(estacion);
         }
+
+        
+        int nuevoId = 1;
+
+        if (ObjSucursales != null && ObjSucursales.ListaSucursales != null && !ObjSucursales.ListaSucursales.isEmpty()) {
+            for (Sucursal s : ObjSucursales.ListaSucursales) {
+                if (s.getId() >= nuevoId) {
+                    nuevoId = s.getId() + 1;
+                }
+            }
+        }
+
+        
+        Sucursal nuevaSucursal = new Sucursal( txfNombreSucursal.getText(), estaciones, nuevoId);
+
+        ObjSucursales.ListaSucursales.add(nuevaSucursal);
+
+       
+        Gson data = new Gson();
+        java.nio.file.Files.writeString(Paths.get("sucursales.json"), data.toJson(ObjSucursales));
+
+        
+        AdministradorSucursalesController controller =
+                (AdministradorSucursalesController) AppContext.getInstance().get("AdministradorSucursalesController");
+
+        if (controller != null) {
+            controller.agregarSucursalAlVBox(nuevaSucursal);
+        }
+
+        new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(),
+                "La Sucursal se guardó correctamente.");
+
+        ((Stage) btnGuardar.getScene().getWindow()).close();
+
+    } catch (NumberFormatException e) {
+        new Mensaje().showModal(Alert.AlertType.ERROR, "", getStage(),
+                "Ingresa un numero valido en cantidad de estaciones.");
+    } catch (IOException e) {
+        e.printStackTrace();
     }
+}
     
 }
