@@ -22,6 +22,8 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 /**
@@ -37,6 +39,16 @@ public class AdministradorAgregarTramiteController extends Controller implements
     private ListaTramites ObjTramite;
     @FXML
     private MFXTextField txfNombreTramite;
+    @FXML
+    private Button btnCancelarCrTr; //CrTr = Crear Tramite, la pestaña se llama asi
+    @FXML
+    private VBox vboxTramite;
+    @FXML
+    private GridPane gridEstaciones;
+    @FXML
+    private Button btnGuardarAsTr;//AsTr = Asignar Tramite, la pestaña se llama asi
+    @FXML
+    private Button btnCancelarAsTr;
 
     /**
      * Initializes the controller class.
@@ -76,6 +88,18 @@ public class AdministradorAgregarTramiteController extends Controller implements
         
         
         
+    }
+
+    @FXML
+    private void onActionBtnCancelarCrTr(ActionEvent event) {
+    }
+
+    @FXML
+    private void onActionBtnGuardarAsTr(ActionEvent event) {
+    }
+
+    @FXML
+    private void onActionBtnCancelarAsTr(ActionEvent event) {
     }
 }
     

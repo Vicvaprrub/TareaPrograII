@@ -25,6 +25,8 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 /**
@@ -42,6 +44,20 @@ public class SucursalesAgregarController extends Controller implements Initializ
     private ListaSucursales ObjSucursales;
     @FXML
     private MFXTextField txfCantidadEstaciones;
+    @FXML
+    private VBox vboxTramites;
+    @FXML
+    private GridPane gridEstaciones;
+    @FXML
+    private Button btnCancelar;
+    @FXML
+    private Button btnGuardarEst;//Est = Estaciones, nombre de la pestaña
+    @FXML
+    private Button btnCancelarEst;
+    @FXML
+    private Button btnCancelarTr;//Tr = Tramites, nombre de la pestaña
+    @FXML
+    private Button btnGuardarTr;
 
     /**
      * Initializes the controller class.
@@ -113,5 +129,25 @@ public class SucursalesAgregarController extends Controller implements Initializ
         e.printStackTrace();
     }
 }
+
+    @FXML
+    private void onActionBtnCancelar(ActionEvent event) {
+    }
+
+    @FXML
+    private void onActionBtnGuardarEst(ActionEvent event) {
+    }
+
+    @FXML
+    private void onActionBtnCancelarEst(ActionEvent event) {
+    }
+
+    @FXML
+    private void onActionBtnGuardarTr(ActionEvent event) {
+    }
+
+    @FXML
+    private void onActionBtnCancelarTr(ActionEvent event) {
+    }
     
 }

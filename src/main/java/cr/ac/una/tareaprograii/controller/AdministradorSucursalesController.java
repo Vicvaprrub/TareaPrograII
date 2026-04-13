@@ -89,6 +89,9 @@ public class AdministradorSucursalesController extends Controller implements Ini
 
     @FXML
     private void onActionBtnEditar(ActionEvent event) {
+        Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
+        FlowController.getInstance().limpiarLoader("SucursalesView");
+        FlowController.getInstance().goViewInWindowModal("SucursalesAgregarView", stage, Boolean.FALSE);
     }
     
     private void cargarSucursales(){

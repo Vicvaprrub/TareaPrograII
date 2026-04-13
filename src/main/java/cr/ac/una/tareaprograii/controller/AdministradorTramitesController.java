@@ -39,6 +39,10 @@ public class AdministradorTramitesController extends Controller implements Initi
     private Button btnAgregarTramite;
     @FXML
     private TableView<?> tablaTramites;
+    @FXML
+    private Button btnEliminar;
+    @FXML
+    private Button btnEditar;
     
     
 
@@ -70,6 +74,20 @@ public class AdministradorTramitesController extends Controller implements Initi
 
     @FXML
     private void onActionBtnAgregarTramite(ActionEvent event) {
+        Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
+        FlowController.getInstance().goViewInWindowModal("AdministradorAgregarTramite", stage, Boolean.FALSE);
+        TramitesVistaPreviaController controller = (TramitesVistaPreviaController) AppContext.getInstance().get("TramitesVistaPreviaController");
+            if(controller!= null){
+                controller.recargarTramites();
+            }
+    }
+
+    @FXML
+    private void onActionBtnEliminar(ActionEvent event) {
+    }
+
+    @FXML
+    private void onActionBtnEditar(ActionEvent event) {
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
         FlowController.getInstance().goViewInWindowModal("AdministradorAgregarTramite", stage, Boolean.FALSE);
         TramitesVistaPreviaController controller = (TramitesVistaPreviaController) AppContext.getInstance().get("TramitesVistaPreviaController");

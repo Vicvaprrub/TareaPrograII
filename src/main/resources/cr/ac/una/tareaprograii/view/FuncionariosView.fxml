@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="450.0" prefWidth="1050.0" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.FuncionariosController">
+<BorderPane prefHeight="300.0" prefWidth="600.0" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.FuncionariosController">
    <center>
       <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308">
          <children>
@@ -19,20 +19,20 @@
       </VBox>
    </center>
    <left>
-      <VBox prefHeight="200.0" prefWidth="100.0" spacing="5.0" BorderPane.alignment="CENTER">
+      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="5.0" BorderPane.alignment="CENTER">
          <children>
             <StackPane prefHeight="95.0" prefWidth="118.0">
                <children>
-                  <ImageView fitHeight="138.0" fitWidth="134.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fitHeight="95.0" fitWidth="126.0" pickOnBounds="true" preserveRatio="true" />
                </children>
             </StackPane>
-            <MFXButton fx:id="btnRegistroClientes" maxWidth="1.7976931348623157E308" onAction="#onActionBtnRegistroClientes" text="Registro clientes">
+            <MFXButton fx:id="btnRegistroClientes" maxWidth="1.7976931348623157E308" onAction="#onActionBtnRegistroClientes" prefHeight="46.0" prefWidth="134.0" text="Registro clientes">
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin></MFXButton>
-            <MFXButton fx:id="btnGestionDefichas" maxWidth="1.7976931348623157E308" onAction="#onActionBtnGestionDeFichas" text="Gestión de fichas" />
-            <VBox prefHeight="200.0" prefWidth="100.0" />
-            <Button fx:id="btnRegresar" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onActionBtnRegresar" text="Regresar" />
+            <MFXButton fx:id="btnGestionDefichas" maxWidth="1.7976931348623157E308" onAction="#onActionBtnGestionDeFichas" prefHeight="50.0" prefWidth="134.0" text="Gestión de fichas" />
+            <VBox prefHeight="200.0" prefWidth="100.0" VBox.vgrow="ALWAYS" />
+            <Button fx:id="btnRegresar" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onActionBtnRegresar" prefHeight="42.0" prefWidth="134.0" text="Regresar" />
          </children>
          <BorderPane.margin>
             <Insets />
