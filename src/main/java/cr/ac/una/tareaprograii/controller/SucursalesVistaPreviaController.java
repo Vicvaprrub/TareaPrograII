@@ -7,6 +7,7 @@ package cr.ac.una.tareaprograii.controller;
 import com.google.gson.Gson;
 import cr.ac.una.tareaprograii.model.ListaSucursales;
 import cr.ac.una.tareaprograii.model.Sucursal;
+import cr.ac.una.tareaprograii.util.Mensaje;
 import io.github.palexdev.materialfx.controls.MFXButton;
 import java.io.IOException;
 import java.net.URL;
@@ -97,26 +98,32 @@ public class SucursalesVistaPreviaController extends Controller implements Initi
 
     @FXML
     private void onActionBtnEliminarSucursal(ActionEvent event) {
-        
-        
 
     Sucursal seleccionada = tvSucursales.getSelectionModel().getSelectedItem();
 
     if (seleccionada != null) {
 
+     
+        boolean confirmar = new Mensaje().showConfirmation(
+                "Eliminar Sucursal",
+                getStage(),
+                "¿Seguro que deseas eliminar la sucursal: " + seleccionada.getNombre() + "?"
+        );
+
        
-        ObjSucursales.ListaSucursales.removeIf(s -> s.getId() == seleccionada.getId());
+        if (confirmar) {
 
-        try {
-           
-            Gson data = new Gson();
-            Files.writeString(Paths.get("sucursales.json"), data.toJson(ObjSucursales));
-        } catch (IOException e) {
-            e.printStackTrace();
+            ObjSucursales.ListaSucursales.removeIf(s -> s.getId() == seleccionada.getId());
+
+            try {
+                Gson data = new Gson();
+                Files.writeString(Paths.get("sucursales.json"), data.toJson(ObjSucursales));
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+
+            tvSucursales.getItems().setAll(ObjSucursales.ListaSucursales);
         }
-
-      
-        tvSucursales.getItems().setAll(ObjSucursales.ListaSucursales);
     }
 }
         
