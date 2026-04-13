@@ -12,13 +12,13 @@ public class Cliente {
     private String cedula;
     private String nombre;
     private String edad;
-    //public String foto;
+    public String foto;
 
-    public Cliente(String cedula, String nombre, String edad) {
+    public Cliente(String cedula, String nombre, String edad, String foto) {
         this.cedula = cedula;
         this.nombre = nombre;
         this.edad = edad;
-        //this.foto = foto;
+        this.foto = foto;
     }
 
     public void setCedula(String cedula) {
@@ -33,9 +33,9 @@ public class Cliente {
         this.edad = edad;
     }
 
-    //public void setFoto(String foto) {
-       // this.foto = foto;
-    //}
+    public void setFoto(String foto) {
+       this.foto = foto;
+    }
 
     public String getCedula() {
         return cedula;
@@ -49,9 +49,9 @@ public class Cliente {
         return edad;
     }
 
-    //public String getFoto() {
-        //return foto;
-    //}
+    public String getFoto() {
+        return foto;
+    }
     
     
 }

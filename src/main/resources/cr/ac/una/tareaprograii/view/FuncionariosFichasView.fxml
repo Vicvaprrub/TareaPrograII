@@ -15,12 +15,12 @@
       <AnchorPane id="AnchorPane" maxWidth="1.7976931348623157E308" prefHeight="362.0" prefWidth="482.0" BorderPane.alignment="CENTER">
          <children>
             <Label layoutX="198.0" text="Tabla de Fichas" />
-            <TableView fx:id="tvFichas" layoutX="24.8" layoutY="47.199999999999996" maxWidth="1.7976931348623157E308" prefHeight="339.0" prefWidth="448.0" AnchorPane.bottomAnchor="19.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="42.0">
+            <TableView fx:id="tvFichas" layoutX="40.0" layoutY="61.599999999999994" maxWidth="1.7976931348623157E308" prefHeight="310.0" prefWidth="496.0" AnchorPane.bottomAnchor="33.0" AnchorPane.leftAnchor="35.0" AnchorPane.rightAnchor="38.0" AnchorPane.topAnchor="57.0">
               <columns>
                 <TableColumn fx:id="tvColumnaNumero" maxWidth="1.7976931348623157E308" prefWidth="56.79995423555374" text="Número" />
                 <TableColumn fx:id="tvColumnaCliente" maxWidth="1.7976931348623157E308" prefWidth="184.80004501342773" text="Cliente" />
                   <TableColumn fx:id="tvColumnaTramite" maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="116.00001525878906" text="Trámite" />
-                  <TableColumn fx:id="tvColumnaPrferencial" maxWidth="1.7976931348623157E308" prefWidth="76.0" text="Preferencial" />
+                  <TableColumn fx:id="tvColumnaPrferencial" maxWidth="1.7976931348623157E308" prefWidth="112.800048828125" text="Preferencial" />
               </columns>
                <padding>
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
@@ -77,7 +77,7 @@
       </VBox>
    </left>
    <right>
-      <VBox alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" prefHeight="400.0" prefWidth="247.0" spacing="15.0" BorderPane.alignment="CENTER">
+      <VBox alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" prefHeight="400.0" prefWidth="163.0" spacing="15.0" BorderPane.alignment="CENTER">
          <children>
             <Label text="Acciones" />
             <MFXButton fx:id="btnLlamar" prefHeight="46.0" prefWidth="132.0" text="Llamar Siguiente" />
