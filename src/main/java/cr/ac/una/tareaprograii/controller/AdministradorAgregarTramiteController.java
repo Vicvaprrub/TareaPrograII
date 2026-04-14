@@ -76,7 +76,7 @@ public class AdministradorAgregarTramiteController extends Controller implements
         try{
             Gson data = new Gson();
             java.nio.file.Files.writeString(Paths.get("tramites.json"), data.toJson(ObjTramite));
-            TramitesVistaPreviaController controller = (TramitesVistaPreviaController) AppContext.getInstance().get("TramitesVistaPreviaController");
+            AdministradorTramitesController controller = (AdministradorTramitesController) AppContext.getInstance().get("AdministradorTramitesController");
             if(controller!= null){
                 controller.recargarTramites();
             }

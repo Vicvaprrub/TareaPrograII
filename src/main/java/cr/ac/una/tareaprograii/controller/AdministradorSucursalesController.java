@@ -20,8 +20,16 @@ import cr.ac.una.tareaprograii.App;
 import cr.ac.una.tareaprograii.model.ListaSucursales;
 import cr.ac.una.tareaprograii.model.Sucursal;
 import cr.ac.una.tareaprograii.util.AppContext;
+import cr.ac.una.tareaprograii.util.Mensaje;
+import io.github.palexdev.materialfx.controls.MFXButton;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 /**
  * FXML Controller class
@@ -42,31 +50,52 @@ public class AdministradorSucursalesController extends Controller implements Ini
     private VBox vboxSucursales;
     
     private ListaSucursales ObjSucursales;
+    @FXML
+    private TableView<Sucursal> tvSucursales;
+    @FXML
+    private TableColumn<Sucursal, String> colNombreSucursal;
+    @FXML
+    private TableColumn<Sucursal, Void> colEstacionesSucur;
 
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
+        colNombreSucursal.setCellValueFactory(new PropertyValueFactory<>("nombre"));
+
+    // columna de botones
+    colEstacionesSucur.setCellFactory(param -> new TableCell<Sucursal, Void>() {
+
+        private MFXButton btn = new MFXButton("Estaciones");
+
+        {
+            btn.setOnAction(event -> {
+
+                Sucursal sucursal = getTableView().getItems().get(getIndex());
+
+                FlowController.getInstance().goViewInWindowParaSucursal("SucursalesEstacionesView",sucursal.getId());
+            });
+        }
+
+        @Override
+        protected void updateItem(Void item, boolean empty) {
+            super.updateItem(item, empty);
+
+            if (empty) {
+                setGraphic(null);
+            } else {
+                setGraphic(btn);
+            }
+        }
+    });
+
+    cargarSucursales();
+    }
     
      @Override
     public void initialize() {
-        //Guardar referencia de este controller
-        AppContext.getInstance().set("AdministradorSucursalesController", this);
-        
         cargarSucursales();
-        
-        // Cargar la vista previa de Sucursales en el center por defecto
-        try {
-            FXMLLoader loader = new FXMLLoader(App.class.getResource("view/SucursalesVistaPreviaView.fxml"), FlowController.getInstance().getIdioma());
-            Node sucursalesView = loader.load();
-            vboxCenter.getChildren().clear();
-            vboxCenter.getChildren().add(sucursalesView);
-        } catch (Exception ex) {
-            java.util.logging.Logger.getLogger(AdministradorSucursalesController.class.getName()).log(java.util.logging.Level.SEVERE, "Error cargando vista previa de Sucursales", ex);
-        }
     }
 
     private void onActionBtnMantenimientoEstaciones(ActionEvent event) {
@@ -81,19 +110,12 @@ public class AdministradorSucursalesController extends Controller implements Ini
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
         FlowController.getInstance().limpiarLoader("SucursalesView");
         FlowController.getInstance().goViewInWindowModal("SucursalesAgregarView", stage, Boolean.FALSE);
+        cargarSucursales();
     }
 
     @FXML
     private void onActionBtnEliminar(ActionEvent event) {
-        
-        
-        SucursalesVistaPreviaController controller = (SucursalesVistaPreviaController) AppContext.getInstance().get("SucursalesVistaPreviaController");
-            if(controller!= null){
-                controller.eliminarSucursal();
-            } 
-        
-        
-       
+        eliminarSucursal();
     }
 
     @FXML
@@ -101,6 +123,7 @@ public class AdministradorSucursalesController extends Controller implements Ini
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
         FlowController.getInstance().limpiarLoader("SucursalesView");
         FlowController.getInstance().goViewInWindowModal("SucursalesAgregarView", stage, Boolean.FALSE);
+        cargarSucursales();
     }
     
     private void cargarSucursales(){
@@ -109,16 +132,10 @@ public class AdministradorSucursalesController extends Controller implements Ini
             Gson data = new Gson();
             ObjSucursales = data.fromJson(content,ListaSucursales.class);
             
-            vboxSucursales.getChildren().clear();
+            tvSucursales.getItems().clear();
             if(ObjSucursales != null && ObjSucursales.ListaSucursales != null){
                 for(Sucursal sucursal : ObjSucursales.ListaSucursales){
-                    agregarSucursalAlVBox(sucursal);
-                    
-                    
-                    
-                    
-                    
-                    
+                  tvSucursales.getItems().add(sucursal );
                 }
             }
         }
@@ -138,4 +155,36 @@ public class AdministradorSucursalesController extends Controller implements Ini
         });
         vboxSucursales.getChildren().add(btnSucursal);
     }
+    
+    public void eliminarSucursal(){
+        
+        
+         Sucursal seleccionada = tvSucursales.getSelectionModel().getSelectedItem();
+
+    if (seleccionada != null) {
+
+     
+        boolean confirmar = new Mensaje().showConfirmation(
+                "Eliminar Sucursal",
+                getStage(),
+                "¿Seguro que deseas eliminar la sucursal: " + seleccionada.getNombre() + "?"
+        );
+
+       
+        if (confirmar) {
+
+            ObjSucursales.ListaSucursales.removeIf(s -> s.getId() == seleccionada.getId());
+
+            try {
+                Gson data = new Gson();
+                Files.writeString(Paths.get("sucursales.json"), data.toJson(ObjSucursales));
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+
+            cargarSucursales();
+        }
+    }
+        
+    } 
 }
