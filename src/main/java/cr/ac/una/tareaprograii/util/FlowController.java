@@ -16,6 +16,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import cr.ac.una.tareaprograii.controller.Controller;
+import cr.ac.una.tareaprograii.controller.SucursalesEstacionesViewController;
 import io.github.palexdev.materialfx.css.themes.MFXThemeManager;
 import io.github.palexdev.materialfx.css.themes.Themes;
 import javafx.scene.layout.HBox;
@@ -189,6 +190,27 @@ public class FlowController {
         stage.show();
     }
 
+    public void goViewInWindowParaSucursal(String viewName, int id) {
+        FXMLLoader loader = getLoader(viewName);
+        SucursalesEstacionesViewController controller = loader.getController();
+        controller.initialize();
+        controller.LoadData(id);
+        Stage stage = new Stage();
+        //stage.getIcons().add(new Image("cr/ac/una/unaplanilla/resource/LogoUNArojo.png"));/
+        stage.setTitle(controller.getNombreVista());
+        stage.setOnHidden((WindowEvent event) -> {
+            controller.getStage().getScene().setRoot(new Pane());
+            controller.setStage(null);
+        });
+        controller.setStage(stage);
+        Parent root = loader.getRoot();
+        Scene scene = new Scene(root);
+        MFXThemeManager.addOn(scene, Themes.DEFAULT, Themes.LEGACY);
+        stage.setScene(scene);
+        stage.centerOnScreen();
+        stage.show();
+    }
+    
     public void goViewInWindowModal(String viewName, Stage parentStage, Boolean resizable) {
         FXMLLoader loader = getLoader(viewName);
         Controller controller = loader.getController();

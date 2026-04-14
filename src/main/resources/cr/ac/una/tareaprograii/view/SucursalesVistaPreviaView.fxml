@@ -16,7 +16,8 @@
       <Label layoutX="216.0" layoutY="101.0" text="Tal vez" />
       <TableView fx:id="tvSucursales" layoutX="26.0" layoutY="146.0" prefHeight="200.0" prefWidth="301.0">
          <columns>
-            <TableColumn fx:id="colNombreSucursal" prefWidth="75.0" text="Nombre" />
+            <TableColumn fx:id="colNombreSucursal" prefWidth="147.0" text="Nombre" />
+            <TableColumn fx:id="colEstacionesSucur" prefWidth="153.0" text="Estaciones" />
          </columns>
       </TableView>
       <MFXButton fx:id="btnEliminarSucursal" layoutX="367.0" layoutY="310.0" onAction="#onActionBtnEliminarSucursal" text="Eliminar" />

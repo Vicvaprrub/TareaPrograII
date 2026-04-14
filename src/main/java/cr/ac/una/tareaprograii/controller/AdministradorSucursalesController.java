@@ -85,6 +85,15 @@ public class AdministradorSucursalesController extends Controller implements Ini
 
     @FXML
     private void onActionBtnEliminar(ActionEvent event) {
+        
+        
+        SucursalesVistaPreviaController controller = (SucursalesVistaPreviaController) AppContext.getInstance().get("SucursalesVistaPreviaController");
+            if(controller!= null){
+                controller.eliminarSucursal();
+            } 
+        
+        
+       
     }
 
     @FXML

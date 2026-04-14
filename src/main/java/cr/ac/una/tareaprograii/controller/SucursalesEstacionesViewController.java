@@ -1,8 +1,15 @@
 package cr.ac.una.tareaprograii.controller;
 
+import com.google.gson.Gson;
 import cr.ac.una.tareaprograii.model.Estacion;
+import cr.ac.una.tareaprograii.model.ListaSucursales;
+import cr.ac.una.tareaprograii.model.ListaTramites;
+import cr.ac.una.tareaprograii.model.Sucursal;
 import cr.ac.una.tareaprograii.model.Tramite;
+import java.io.IOException;
 import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -24,12 +31,19 @@ public class SucursalesEstacionesViewController extends Controller implements In
     
     private Tramite tramiteArrastrado;
     
-    private List<Tramite> listaTramites= new ArrayList<>();
-    private List<Estacion> listaEstaciones= new ArrayList<>();
+    
     @FXML
     private VBox boxTramites;
     @FXML
     private HBox boxEstacion;
+    
+    private int sucursalId;
+    
+    public void setSucursalId(int pSucursalId){
+        
+        this.sucursalId = pSucursalId;
+        
+    }
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -38,47 +52,78 @@ public class SucursalesEstacionesViewController extends Controller implements In
 
     @Override
     public void initialize() {
-        cargarDatosEjemplo();
+        
+    }
+    
+    public void LoadData(int pSucursalId){
+        this.sucursalId = pSucursalId;
+        
         pintarTramites();
         pintarEstaciones();
     }
     
     //PRUEBA DRAG AND DROP!!!!
     
-    private void cargarDatosEjemplo(){
-        listaTramites.add(new Tramite("Deposito", true));
-        listaTramites.add(new Tramite("Retiro", true));
-        listaTramites.add(new Tramite("Pago", true));
-        
-        listaEstaciones.add(new Estacion("Caja 1", false, new ArrayList<>()));
-        listaEstaciones.add(new Estacion("Caja 2", true, new ArrayList<>()));
-    }
-    
     private void pintarTramites(){
         boxTramites.getChildren().clear();
-        for(Tramite t: listaTramites){
-            Label label = new Label(t.getNombre());
-            label.setStyle("-fx-border-color: black; -fx-padding: 5;");
-            
-            hacerDraggable(label,t);
-            boxTramites.getChildren().add(label);
+        ListaTramites ObjTramite = null;
+        
+        try {
+            String content = Files.readString(Path.of("tramites.json"));
+            Gson data = new Gson();
+            ObjTramite = data.fromJson(content,ListaTramites.class);
+        } catch (IOException e){
+            e.printStackTrace();
+        }
+        
+        if(ObjTramite != null){
+        
+            for(Tramite t: ObjTramite.ListaTramites){
+                
+                if(t.isActivo()){
+                    Label label = new Label(t.getNombre());
+                    label.setStyle("-fx-border-color: black; -fx-padding: 5;");
+
+                    hacerDraggable(label,t);
+                    boxTramites.getChildren().add(label);
+                }
+            }
         }
     }
     
     private void pintarEstaciones(){
+        
         boxEstacion.getChildren().clear();
         
-        for(Estacion e : listaEstaciones){
-            VBox caja = new VBox();
-            caja.setPrefSize(150,200);
-            caja.setStyle("-fx-border-color: blue; -fx-padding: 10;");
+        ListaSucursales ObjSucursales = null;
+        try{
+        String content = Files.readString(Path.of("sucursales.json"));
+            Gson data = new Gson();
+            ObjSucursales = data.fromJson(content,ListaSucursales.class);
             
-            Label titulo = new Label(e.getNombre());
-            caja.getChildren().add(titulo);
+        }
+        catch(Exception ex){
+            java.util.logging.Logger.getLogger(AdministradorSucursalesController.class.getName()).log(java.util.logging.Level.SEVERE, "Error cargando Sucursales", ex);
+
+        }
+        
+        for(Sucursal s : ObjSucursales.ListaSucursales){
             
-            hacerDroppable(caja, e);
-            
-            boxEstacion.getChildren().add(caja);
+            if(s.getId() == this.sucursalId){
+                
+                for(Estacion e : s.estaciones){
+                    VBox caja = new VBox();
+                    caja.setPrefSize(150,200);
+                    caja.setStyle("-fx-border-color: blue; -fx-padding: 10;");
+
+                    Label titulo = new Label(e.getNombre());
+                    caja.getChildren().add(titulo);
+
+                    hacerDroppable(caja, e);
+
+                    boxEstacion.getChildren().add(caja);
+                }
+            }
         }
     }
     

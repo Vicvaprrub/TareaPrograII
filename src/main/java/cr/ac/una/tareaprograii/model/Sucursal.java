@@ -12,7 +12,7 @@ import java.util.List;
  */
 public class Sucursal {
     private String nombre;
-    private List<Estacion> estaciones;
+    public List<Estacion> estaciones;
     private int id;
 
     public Sucursal(String nombre, List<Estacion> estaciones, int id) {
