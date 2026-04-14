@@ -45,7 +45,12 @@
                               <MFXTextField fx:id="txfCedula" maxWidth="1.7976931348623157E308" />
                               <MFXTextField fx:id="txfNombre" maxWidth="1.7976931348623157E308" prefHeight="41.0" prefWidth="85.0" />
                               <MFXTextField fx:id="txfEdad" maxWidth="1.7976931348623157E308" />
-                              <MFXButton fx:id="btnSeleccionarFoto" alignment="CENTER" maxWidth="1.7976931348623157E308" onAction="#onActionBtnSeleccionarFoto" text="Seleccionar Foto" />
+                              <HBox alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+                                 <children>
+                                    <MFXButton fx:id="btnSeleccionarFoto" alignment="CENTER" maxWidth="1.7976931348623157E308" onAction="#onActionBtnSeleccionarFoto" prefHeight="26.0" prefWidth="356.0" text="Seleccionar Foto" />
+                                    <MFXButton fx:id="btnTomarFoto" maxWidth="1.7976931348623157E308" onAction="#onActionBtnTomarFoto" prefHeight="26.0" prefWidth="370.0" text="Tomar Foto" />
+                                 </children>
+                              </HBox>
                            </children>
                         </VBox>
                      </children>

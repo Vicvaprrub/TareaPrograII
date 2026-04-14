@@ -31,6 +31,9 @@ import javafx.scene.image.ImageView;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
+import com.github.sarxos.webcam.Webcam;
+import java.awt.image.BufferedImage;
+import javax.imageio.ImageIO;
 /**
  * FXML Controller class
  *
@@ -64,6 +67,8 @@ public class FuncionariosRegistroController extends Controller implements Initia
     private String rutaFotoSeleccionada;
     @FXML
     private ImageView imgFoto;
+    @FXML
+    private MFXButton btnTomarFoto;
     
 
     /**
@@ -84,23 +89,68 @@ public class FuncionariosRegistroController extends Controller implements Initia
       
     }
 
+    private String tomarFotoCamara() {
+    try {
+        Webcam webcam = Webcam.getDefault();
+        webcam.open();
 
+        BufferedImage image = webcam.getImage();
+
+        File carpeta = new File("fotos");
+        if (!carpeta.exists()) {
+        carpeta.mkdirs();
+        }
+
+        String nombreArchivo = "foto_" + System.currentTimeMillis() + ".png";
+        File archivo = new File(carpeta, nombreArchivo);
+
+        ImageIO.write(image, "PNG", archivo);
+
+        webcam.close();
+        return "fotos/" + nombreArchivo;
+
+    } catch (Exception e) {
+        e.printStackTrace();
+        return null;
+    }
+}
+    
     @FXML
     private void onActionBtnSeleccionarFoto(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Seleccionar Foto");
 
-        fileChooser.getExtensionFilters().addAll(
-        new FileChooser.ExtensionFilter("Imágenes", "*.png", "*.jpg", "*.jpeg")
+        fileChooser.getExtensionFilters().addAll(new FileChooser.ExtensionFilter("Imágenes", "*.png", "*.jpg", "*.jpeg")
     );
+        
+        File archivo = fileChooser.showOpenDialog(getStage());
+        
+        if (archivo != null) {
+            try {
+                // Crear carpeta si no existe
+                File carpeta = new File("fotos");
+                if (!carpeta.exists()) {
+                    carpeta.mkdirs();
+                }
 
-    File archivo = fileChooser.showOpenDialog(getStage());
+                // Crear nombre único
+                String nombreArchivo = "foto_" + System.currentTimeMillis() + ".png";
+                File destino = new File(carpeta, nombreArchivo);
 
-    if (archivo != null) {
-        rutaFotoSeleccionada = archivo.getAbsolutePath();
-        new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(), "Foto seleccionada correctamente.");
-        imgFoto.setImage(new Image(archivo.toURI().toString()));
-    }
+                // Copiar imagen
+                Files.copy(archivo.toPath(),destino.toPath(),java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+
+                // Guardar ruta RELATIVA
+                rutaFotoSeleccionada = "fotos/" + nombreArchivo;
+
+                new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(), "Foto seleccionada correctamente.");
+
+                imgFoto.setImage(new Image(destino.toURI().toString()));
+
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
     }
 
     @FXML
@@ -116,9 +166,13 @@ public class FuncionariosRegistroController extends Controller implements Initia
             Gson data = new Gson();
             java.nio.file.Files.writeString(Paths.get("clientes.json"), data.toJson(ObjCliente));
             new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(), "El Cliente se guardó correctamente.");
+            
+            tvInformacionRegistro.getItems().clear();
             txfCedula.clear();
             txfNombre.clear();
             txfEdad.clear();
+            imgFoto.setImage(null);
+            rutaFotoSeleccionada = null;
         
             tvColumnaCedula.setCellValueFactory(new PropertyValueFactory<Cliente, String>("cedula"));
             tvColumnaNombre.setCellValueFactory(new PropertyValueFactory<Cliente, String>("nombre"));
@@ -145,5 +199,18 @@ public class FuncionariosRegistroController extends Controller implements Initia
     private void onActionBtnLimpiar(ActionEvent event) {
         int selectedID = tvInformacionRegistro.getSelectionModel().getSelectedIndex();
         tvInformacionRegistro.getItems().remove(selectedID);
+    }
+
+    @FXML
+    private void onActionBtnTomarFoto(ActionEvent event) {
+        String ruta = tomarFotoCamara();
+        
+        if (ruta != null) {
+            rutaFotoSeleccionada = ruta;
+
+            new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(), "Foto tomada correctamente.");
+
+            imgFoto.setImage(new Image(new File(ruta).toURI().toString()));
+        }
     }
 }
