@@ -4,8 +4,11 @@
  */
 package cr.ac.una.tareaprograii.controller;
 
+import io.github.palexdev.materialfx.controls.MFXButton;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 
 /**
@@ -14,6 +17,9 @@ import javafx.fxml.Initializable;
  * @author vicda
  */
 public class AdministradorIndicadoresController extends Controller implements Initializable {
+
+    @FXML
+    private MFXButton btnFiltrar;
 
     /**
      * Initializes the controller class.
@@ -26,6 +32,10 @@ public class AdministradorIndicadoresController extends Controller implements In
     @Override
     public void initialize() {
         
+    }
+
+    @FXML
+    private void onActionBtnFiltrar(ActionEvent event) {
     }
     
 }
