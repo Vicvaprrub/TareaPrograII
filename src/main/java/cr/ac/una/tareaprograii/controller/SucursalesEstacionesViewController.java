@@ -6,6 +6,7 @@ import cr.ac.una.tareaprograii.model.ListaSucursales;
 import cr.ac.una.tareaprograii.model.ListaTramites;
 import cr.ac.una.tareaprograii.model.Sucursal;
 import cr.ac.una.tareaprograii.model.Tramite;
+import cr.ac.una.tareaprograii.util.Mensaje;
 import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Files;
@@ -13,12 +14,16 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
@@ -30,14 +35,16 @@ import javafx.scene.layout.VBox;
 public class SucursalesEstacionesViewController extends Controller implements Initializable {
     
     private Tramite tramiteArrastrado;
-    
+    private ListaSucursales ObjSucursales;
     
     @FXML
     private VBox boxTramites;
-    @FXML
-    private HBox boxEstacion;
     
     private int sucursalId;
+    @FXML
+    private GridPane gpEstaciones;
+    @FXML
+    private Button btnGuardarTramiteEstacion;
     
     public void setSucursalId(int pSucursalId){
         
@@ -93,9 +100,9 @@ public class SucursalesEstacionesViewController extends Controller implements In
     
     private void pintarEstaciones(){
         
-        boxEstacion.getChildren().clear();
+        gpEstaciones.getChildren().clear();
         
-        ListaSucursales ObjSucursales = null;
+        
         try{
         String content = Files.readString(Path.of("sucursales.json"));
             Gson data = new Gson();
@@ -106,6 +113,8 @@ public class SucursalesEstacionesViewController extends Controller implements In
             java.util.logging.Logger.getLogger(AdministradorSucursalesController.class.getName()).log(java.util.logging.Level.SEVERE, "Error cargando Sucursales", ex);
 
         }
+        
+        int gpx = 0,gpy = 0;
         
         for(Sucursal s : ObjSucursales.ListaSucursales){
             
@@ -120,8 +129,14 @@ public class SucursalesEstacionesViewController extends Controller implements In
                     caja.getChildren().add(titulo);
 
                     hacerDroppable(caja, e);
-
-                    boxEstacion.getChildren().add(caja);
+                    
+                    gpEstaciones.add(caja, gpy, gpx);
+                    
+                    gpy++;
+                    if(gpy > 3){
+                        gpx++;
+                        gpy =0;
+                    }
                 }
             }
         }
@@ -162,5 +177,19 @@ public class SucursalesEstacionesViewController extends Controller implements In
             event.setDropCompleted(success);
             event.consume();
         });
+    }
+
+    @FXML
+    private void onActionBtnGuardarTramiteEstacion(ActionEvent event) {
+        
+        if(ObjSucursales.guardarJason()){
+            
+            new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(),
+                "Los trámites se guardaron correctamente en estaciones.");
+            
+        }else{
+            new Mensaje().showModal(Alert.AlertType.ERROR, "", getStage(),
+                "Error al guardar trámites en estaciones.");
+        }
     }
 }
