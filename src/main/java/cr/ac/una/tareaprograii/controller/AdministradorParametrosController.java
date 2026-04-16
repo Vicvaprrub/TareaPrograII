@@ -10,6 +10,7 @@ import cr.ac.una.tareaprograii.util.FlowController;
 import cr.ac.una.tareaprograii.util.Mensaje;
 import io.github.palexdev.materialfx.controls.MFXButton;
 import io.github.palexdev.materialfx.controls.MFXTextField;
+import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Files;
@@ -20,6 +21,11 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
+import javafx.scene.control.TextArea;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 /**
@@ -34,37 +40,133 @@ public class AdministradorParametrosController extends Controller implements Ini
     @FXML
     private MFXButton btnGuardarNombre;
     private ParametrosEmpresa ObjParametro;
+    private String rutaLogoSeleccionado;
+    @FXML
+    private TextArea taFunciones;
+    @FXML
+    private HBox logoContainerPanel;
+    @FXML
+    private ImageView imgLogo;
+    @FXML
+    private MFXButton btnSeleccionarLogo;
+    @FXML
+    private MFXTextField txfPin;
+    @FXML
+    private MFXButton btnCancelar;
 
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        cargarParametros();
+    }    
+
+    private void cargarParametros(){
         try {
             String content = Files.readString(Path.of("parametros.json"));
             Gson data = new Gson();
             ObjParametro = data.fromJson(content,ParametrosEmpresa.class);
-            txfNombreEmpresa.setText(ObjParametro.Nombre);
+            
+            if(ObjParametro != null){
+            txfNombreEmpresa.setText(ObjParametro.getNombre() != null ? ObjParametro.getNombre() : "");
+            taFunciones.setText(ObjParametro.getFunciones() != null ? ObjParametro.getFunciones() : "");
+            txfPin.setText(ObjParametro.getPinAdministrador() != null ? ObjParametro.getPinAdministrador() : "");
+            rutaLogoSeleccionado = ObjParametro.getRutaLogo();
+            if(rutaLogoSeleccionado != null && !rutaLogoSeleccionado.isEmpty()){
+                File archivoLogo = new File(rutaLogoSeleccionado);
+                if(archivoLogo.exists()){
+                    imgLogo.setImage(new Image(archivoLogo.toURI().toString()));
+                }
+            }
+
+            }
             
         } catch (Exception e) {
+            ObjParametro = new ParametrosEmpresa("","","","");
+            e.printStackTrace();
         }
-    }    
-
+    }
+    
     @FXML
     private void onActionGuardarNombre(ActionEvent event) {
-        ObjParametro.setNombre(txfNombreEmpresa.getText());
-        
-        try{
+        if(txfNombreEmpresa.getText().isEmpty()){
+            new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), "El nombre de la empresa es obligatorio.");
+            return;
+        }
+        if(taFunciones.getText().isEmpty()){
+            new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), "Las principales funciones son obligatorias.");
+            return;
+        }
+        if(rutaLogoSeleccionado == null || rutaLogoSeleccionado.isEmpty()){
+            new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), "Debe seleccionar un logo.");
+            return;
+        }
+        String pin = txfPin.getText().trim();
+        if(pin.isEmpty()){
+            new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), "El PIN de administrador es obligatorio.");
+            return;
+        }
+        if(!pin.matches("^[0-9]+$")){
+            new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), "El PIN debe contener solo digitos.");
+            return;
+        }
+        if(pin.length()>6){
+            new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), "El PIN no puede exceder los 6 digitos.");
+            return;
+        }
+        try {
+            ObjParametro.setNombre(txfNombreEmpresa.getText());
+            ObjParametro.setFunciones(taFunciones.getText());
+            ObjParametro.setRutaLogo(rutaLogoSeleccionado);
+            ObjParametro.setPinAdministrador(pin);
+            
             Gson data = new Gson();
-            java.nio.file.Files.writeString(Paths.get("parametros.json"), data.toJson(ObjParametro));
-            new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(), "El nombre se guardó correctamente.");
-            ((Stage)btnGuardarNombre.getScene().getWindow()).close();
-        }catch (IOException e){
+            Files.writeString(Paths.get("parametros.json"), data.toJson(ObjParametro));
+            new Mensaje().showModal(Alert.AlertType.INFORMATION, "Error", getStage(), "Los parametros se guardaron correctamente.");
+        } catch (Exception e) {
+            new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), "Error al guardar los parametros.");
             e.printStackTrace();
         }
     }
     
     public void initialize(){
         
+    }
+
+    @FXML
+    private void onActionSeleccionarLogo(ActionEvent event) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Selecccionar Logo");
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Imagenes", "*.png", "*.jpg", "*.gif", "*.bmp")
+        );
+        
+        File archivo = fileChooser.showOpenDialog(getStage());
+        
+        if(archivo != null){
+            try {
+                File carpeta = new File("fotos");
+                if(!carpeta.exists()){
+                    carpeta.mkdirs();
+                }
+                String nombreArchivo ="logo_" + System.currentTimeMillis() + ".png";
+                File destino = new File(carpeta, nombreArchivo);
+                
+                Files.copy(archivo.toPath(), destino.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                
+                rutaLogoSeleccionado = "fotos/" + nombreArchivo;
+                new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(), "Logo seleccionado correctamente.");
+                imgLogo.setImage(new Image(destino.toURI().toString()));
+            } catch (Exception e) {
+                new Mensaje().showModal(Alert.AlertType.ERROR, "", getStage(), "Error al seleccionar el logo.");
+                e.printStackTrace();
+            }
+        }
+    }
+
+    @FXML
+    private void onActionBtnCancelar(ActionEvent event) {
+        ((Stage)btnCancelar.getScene().getWindow()).close();
     }
 }

@@ -91,6 +91,8 @@ public class FlowController {
             limpiarLoader("KioscoView");
             limpiarLoader("KioscoPinPreferencialView");
             limpiarLoader("ProyeccionView");
+            limpiarLoader("AdministradorParametrosView");
+            limpiarLoader("AdministradorIndicadoresView");
             
             this.mainStage.setScene(new Scene(FXMLLoader.load(App.class.getResource("view/MenuPrincipalView.fxml"), this.idioma)));
             MFXThemeManager.addOn(this.mainStage.getScene(), Themes.DEFAULT, Themes.LEGACY);

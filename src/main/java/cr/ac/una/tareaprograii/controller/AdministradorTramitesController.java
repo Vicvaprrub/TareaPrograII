@@ -10,9 +10,12 @@ import cr.ac.una.tareaprograii.model.ListaTramites;
 import cr.ac.una.tareaprograii.model.Tramite;
 import cr.ac.una.tareaprograii.util.AppContext;
 import cr.ac.una.tareaprograii.util.FlowController;
+import cr.ac.una.tareaprograii.util.Mensaje;
+import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -38,12 +41,13 @@ public class AdministradorTramitesController extends Controller implements Initi
     @FXML
     private Button btnAgregarTramite;
     @FXML
-    private TableView<?> tablaTramites;
+    private TableView<Tramite> tablaTramites;
     @FXML
     private Button btnEliminar;
     @FXML
     private Button btnEditar;
     
+    private ListaTramites ObjTramite;
     
 
     /**
@@ -56,19 +60,20 @@ public class AdministradorTramitesController extends Controller implements Initi
 
     @Override
     public void initialize() {
+        recargarTramites();
+    }
+    
+    public void recargarTramites(){
         try {
-            FXMLLoader loader = new FXMLLoader(App.class.getResource("view/TramitesResultadosBusquedaView.fxml"), FlowController.getInstance().getIdioma());
-            Node tramitesView = loader.load();
-            vboxMiddle.getChildren().clear();
-            vboxMiddle.getChildren().add(tramitesView);
-            FXMLLoader loader1 = new FXMLLoader(App.class.getResource("view/TramitesVistaPreviaView.fxml"), FlowController.getInstance().getIdioma());
-            Node tramitesView1 = loader1.load();
-            TramitesVistaPreviaController controller = loader1.getController();
-            AppContext.getInstance().set("TramitesVistaPreviaController", controller);
-            vboxCenter.getChildren().clear();
-            vboxCenter.getChildren().add(tramitesView1);
+            String content = Files.readString(Path.of("tramites.json"));
+            Gson data = new Gson();
+            ObjTramite = data.fromJson(content, ListaTramites.class);
+            tablaTramites.getItems().clear();
+            for(int i =0; i< ObjTramite.ListaTramites.size(); i++){
+            tablaTramites.getItems().add(ObjTramite.ListaTramites.get(i));
+            }
         } catch (Exception ex) {
-            java.util.logging.Logger.getLogger(AdministradorTramitesController.class.getName()).log(java.util.logging.Level.SEVERE, "Error cargando vista previa de Tramites", ex);
+            java.util.logging.Logger.getLogger(AdministradorTramitesController.class.getName()).log(java.util.logging.Level.SEVERE, "Error recargando Tramites", ex);
         }
     }
 
@@ -76,24 +81,43 @@ public class AdministradorTramitesController extends Controller implements Initi
     private void onActionBtnAgregarTramite(ActionEvent event) {
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
         FlowController.getInstance().goViewInWindowModal("AdministradorAgregarTramite", stage, Boolean.FALSE);
-        TramitesVistaPreviaController controller = (TramitesVistaPreviaController) AppContext.getInstance().get("TramitesVistaPreviaController");
-            if(controller!= null){
-                controller.recargarTramites();
-            }
+        recargarTramites();
     }
 
     @FXML
     private void onActionBtnEliminar(ActionEvent event) {
+            Tramite seleccionado = tablaTramites.getSelectionModel().getSelectedItem();
+
+    if (seleccionado != null) {
+
+     
+        boolean confirmar = new Mensaje().showConfirmation(
+                "Eliminar Estacion",
+                getStage(),
+                "¿Seguro que deseas eliminar el trámite: " + seleccionado.getNombre() + "?"
+        );
+
+       
+        if (confirmar) {
+
+            ObjTramite.ListaTramites.removeIf(s -> s.getNombre() == seleccionado.getNombre());
+
+            try {
+                Gson data = new Gson();
+                Files.writeString(Paths.get("tramites.json"), data.toJson(ObjTramite));
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+
+            recargarTramites();
+        }
+    }
     }
 
     @FXML
     private void onActionBtnEditar(ActionEvent event) {
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
         FlowController.getInstance().goViewInWindowModal("AdministradorAgregarTramite", stage, Boolean.FALSE);
-        TramitesVistaPreviaController controller = (TramitesVistaPreviaController) AppContext.getInstance().get("TramitesVistaPreviaController");
-            if(controller!= null){
-                controller.recargarTramites();
-            }
+        recargarTramites();
     }
-    
 }

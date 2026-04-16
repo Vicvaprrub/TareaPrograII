@@ -10,16 +10,47 @@ package cr.ac.una.tareaprograii.model;
  */
 public class ParametrosEmpresa {
     public String Nombre;
+    public String Funciones;
+    public String RutaLogo;
+    public String PinAdministrador;
+    
+    public ParametrosEmpresa(){}
 
+    public ParametrosEmpresa(String Nombre, String Funciones, String RutaLogo, String PinAdministrador){
+        this.Nombre=Nombre;
+        this.Funciones=Funciones;
+        this.RutaLogo=RutaLogo;
+        this.PinAdministrador=PinAdministrador;
+    }
+
+    public String getFunciones() {
+        return Funciones;
+    }
+
+    public void setFunciones(String Funciones) {
+        this.Funciones = Funciones;
+    }
+
+    public String getRutaLogo() {
+        return RutaLogo;
+    }
+
+    public void setRutaLogo(String RutaLogo) {
+        this.RutaLogo = RutaLogo;
+    }
+
+    public String getPinAdministrador() {
+        return PinAdministrador;
+    }
+
+    public void setPinAdministrador(String PinAdministrador) {
+        this.PinAdministrador = PinAdministrador;
+    }
     public String getNombre() {
         return Nombre;
     }
 
     public void setNombre(String Nombre) {
-        this.Nombre = Nombre;
-    }
-
-    public ParametrosEmpresa(String Nombre) {
         this.Nombre = Nombre;
     }
 }
