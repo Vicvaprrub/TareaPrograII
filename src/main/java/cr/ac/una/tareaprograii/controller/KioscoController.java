@@ -1,20 +1,24 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package cr.ac.una.tareaprograii.controller;
+
 
 import cr.ac.una.tareaprograii.model.Estacion;
 import cr.ac.una.tareaprograii.model.ListaSucursales;
 import cr.ac.una.tareaprograii.model.Sucursal;
 import cr.ac.una.tareaprograii.model.Tramite;
 import cr.ac.una.tareaprograii.util.FlowController;
+import com.google.gson.Gson;
+import cr.ac.una.tareaprograii.model.Cliente;
+import cr.ac.una.tareaprograii.model.ListaClientes;
+import cr.ac.una.tareaprograii.util.FlowController;
+import cr.ac.una.tareaprograii.util.GeneradorPDFs;
 import cr.ac.una.tareaprograii.util.Mensaje;
 import io.github.palexdev.materialfx.controls.MFXButton;
 import io.github.palexdev.materialfx.controls.MFXTextField;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -47,22 +51,56 @@ public class KioscoController extends Controller implements Initializable {
     
     private ListaSucursales objSucursales;
 
+    private String tramiteSeleccionado = null;
+    private String nombreClienteActual = null;
+    private boolean esPreferencial = false;
+    private Cliente clienteActual= null;
+    
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        txfCedula.textProperty().addListener((obs, oldVal, newVal)->{
+            if(!newVal.trim().isEmpty()){
+                validarClientePorCedula(newVal.trim());
+            }
+        });
+        cargarTramites();
     }    
+    
+    private void validarClientePorCedula(String cedula){
+        try {
+            String content = Files.readString(Path.of("clientes.json"));
+            Gson gson = new Gson();
+            ListaClientes listaClientes = gson.fromJson(content, ListaClientes.class);
+            if(listaClientes != null && listaClientes.ListaClientes != null){
+                Cliente clienteEncontrado = listaClientes.ListaClientes.stream().filter(c-> c.getCedula() != null && c.getCedula().equals(cedula)).findFirst().orElse(null);
+                if(clienteEncontrado != null){
+                    clienteActual = clienteEncontrado;
+                    nombreClienteActual = clienteEncontrado.getNombre();
+                    new Mensaje().showModal(Alert.AlertType.INFORMATION, "Bienvenido", getStage(), "Bienvenido de vuelta, " + clienteEncontrado.getNombre() + "!");
+                }
+                else{
+                    clienteActual = null;
+                    nombreClienteActual = null;
+                    new Mensaje().showModal(Alert.AlertType.INFORMATION, "Bienvenido", getStage(), "Bienvenido! Por favor complete el formulario de registro");
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Error al validad cliente: " + e.getMessage());
+            clienteActual = null;
+            nombreClienteActual = null;
+        }
+    }
     
     @FXML
     public void onActionBtnPreferencial(ActionEvent event){
         FlowController.getInstance().goViewInWindow("KioscoPinPreferencialView");
+        esPreferencial = true;
     }
     
-    @Override
-    public void initialize() {
-      
+    private void cargarTramites(){
         objSucursales = ListaSucursales.leerJason();
         List<Tramite> lTramites = new ArrayList<Tramite>();
         
@@ -76,8 +114,6 @@ public class KioscoController extends Controller implements Initializable {
                             lTramites.add(t);
                         }
                     }
-                    
-                    
                 }
             }
         }
@@ -88,8 +124,8 @@ public class KioscoController extends Controller implements Initializable {
             
             MFXButton b = new MFXButton(t.getNombre());
             b.setOnAction(e->{
-                new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(),
-                t.getNombre() +"!");
+                tramiteSeleccionado = t.getNombre();
+                new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(), "Tramite seleccionado: "+ t.getNombre());
             });
             
             gpKioskoTramites.add(b, gpy, gpx);
@@ -100,10 +136,54 @@ public class KioscoController extends Controller implements Initializable {
             }
         }
     }
+    
+    @Override
+    public void initialize() {
+        
+    }
 
     @FXML
     private void onActionBtnRegresar(ActionEvent event) {
         FlowController.getInstance().goMain();
         ((Stage)btnRegresar.getScene().getWindow()).close();
+    }
+
+    @FXML
+    private void onActionBtnImprimir(ActionEvent event) {
+        String cedula = txfCedula.getText().trim();
+        if(tramiteSeleccionado == null || tramiteSeleccionado.isEmpty()){
+            new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), "Debe seleccionar un tramite para continuar");
+            return;
+        }
+        try {
+            String cedulaFinal = cedula.isEmpty() ? "S-N" : cedula;
+            String nombreFinal = nombreClienteActual != null ? nombreClienteActual : "Cliente";
+            GeneradorPDFs.generarFichaPreferencial(cedulaFinal, nombreFinal, tramiteSeleccionado, esPreferencial);
+            new Mensaje().showModal(Alert.AlertType.INFORMATION, "Exito", getStage(), "Ficha generada y abierta correctamente");
+            txfCedula.clear();
+            tramiteSeleccionado = null;
+            nombreClienteActual = null;
+            clienteActual = null;
+            esPreferencial = false;
+        } catch (Exception e) {
+            new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), "Error al generar la ficha: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+    
+    public void setTramiteSeleccionado(String nombreTramite){
+        this.tramiteSeleccionado = nombreTramite;
+    }
+    
+    public void setNombreClienteActual(String nombre){
+        this.nombreClienteActual = nombre;
+    }
+    
+    public boolean isEsPreferencial(){
+        return esPreferencial;
+    }
+    
+    public void setEsPreferencial(boolean preferencial){
+        this.esPreferencial = preferencial;
     }
 }

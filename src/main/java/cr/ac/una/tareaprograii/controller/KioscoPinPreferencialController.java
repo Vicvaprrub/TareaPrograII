@@ -4,14 +4,20 @@
  */
 package cr.ac.una.tareaprograii.controller;
 
+import com.google.gson.Gson;
+import cr.ac.una.tareaprograii.model.ParametrosEmpresa;
 import cr.ac.una.tareaprograii.util.FlowController;
+import cr.ac.una.tareaprograii.util.Mensaje;
 import io.github.palexdev.materialfx.controls.MFXButton;
 import io.github.palexdev.materialfx.controls.MFXPasswordField;
 import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
@@ -43,6 +49,32 @@ public class KioscoPinPreferencialController extends Controller implements Initi
 
     @FXML
     private void onActionBtnConfirmar (ActionEvent event) {
-       ((Stage)btnConfirmar.getScene().getWindow()).close();
+        String pinIngresado = pswClaveFuncionario.getText().trim();
+        if(pinIngresado.isEmpty()){
+            new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), "Debe ingresar el pin de administrador");
+            return;
+        }
+        
+        try {
+            String content = Files.readString(Path.of("parametros.json"));
+            Gson gson = new Gson();
+            ParametrosEmpresa parametros = gson.fromJson(content, ParametrosEmpresa.class);
+            if(parametros ==  null || parametros.getPinAdministrador() == null){
+                new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), "No hay pin configurado en parametros");
+                return;
+            }
+            if(pinIngresado.equals(parametros.getPinAdministrador())){
+                new Mensaje().showModal(Alert.AlertType.INFORMATION, "Exito", getStage(), "Acceso preferencial concedido. La ficha es preferencial");
+                ((Stage)btnConfirmar.getScene().getWindow()).close();
+            }
+            else{
+                new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), "Pin incorrecto. Acceso denegado");
+                pswClaveFuncionario.clear();
+            }
+        } catch (Exception e) {
+            new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), "Error al cargar los parametros");
+            e.printStackTrace();
+        }
+       
     }
 }

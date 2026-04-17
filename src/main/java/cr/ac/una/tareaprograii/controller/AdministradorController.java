@@ -60,7 +60,8 @@ public class AdministradorController extends Controller implements Initializable
     @FXML
     private void onActionBtnRClientes(ActionEvent event) {
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
-        FlowController.getInstance().goViewInWindowModal("funcionariosRegistroView", stage, Boolean.FALSE);
+        FlowController.getInstance().limpiarLoader("AdministradorParametrosView");
+        FlowController.getInstance().goView("funcionariosRegistroView", stage);
     }
 
     @FXML

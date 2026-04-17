@@ -82,7 +82,7 @@ public class FlowController {
         try {
             // Limpiar todos los loaders cacheados de las subvistas para evitar corrupción de estado
             limpiarLoader("FuncionariosView");
-            limpiarLoader("FuncionariosRegistroView");
+            limpiarLoader("funcionariosRegistroView");
             limpiarLoader("FuncionariosFichasView");
             limpiarLoader("AdministradorView");
             limpiarLoader("AdministradorSucursalesView");

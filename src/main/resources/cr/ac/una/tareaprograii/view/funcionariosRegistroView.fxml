@@ -7,73 +7,65 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
 <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.FuncionariosRegistroController">
    <children>
       <ImageView fx:id="imgFoto" fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
-      <AnchorPane id="AnchorPane" maxWidth="1.7976931348623157E308">
-         <children>
-            <VBox alignment="CENTER" layoutX="-1.0" layoutY="-1.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="402.0" prefWidth="600.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-               <padding>
-                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-               </padding>
-               <children>
-                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="110.0" text="Registro de Clientes" />
-                  <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" prefHeight="250.0" prefWidth="560.0" VBox.vgrow="ALWAYS">
-                     <children>
-                        <VBox alignment="CENTER" prefHeight="149.0" prefWidth="85.0" spacing="40.0">
-                           <children>
-                              <Label text="Cédula">
-                                 <VBox.margin>
-                                    <Insets />
-                                 </VBox.margin>
-                              </Label>
-                              <Label text="Nombre">
-                                 <VBox.margin>
-                                    <Insets />
-                                 </VBox.margin>
-                              </Label>
-                              <Label text="Edad" />
-                              <Label text="Foto" />
-                           </children>
-                        </VBox>
-                        <VBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" prefHeight="206.0" prefWidth="471.0" spacing="10.0" HBox.hgrow="ALWAYS">
-                           <children>
-                              <MFXTextField fx:id="txfCedula" maxWidth="1.7976931348623157E308" />
-                              <MFXTextField fx:id="txfNombre" maxWidth="1.7976931348623157E308" prefHeight="41.0" prefWidth="85.0" />
-                              <MFXTextField fx:id="txfEdad" maxWidth="1.7976931348623157E308" />
-                              <HBox alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
-                                 <children>
-                                    <MFXButton fx:id="btnSeleccionarFoto" alignment="CENTER" maxWidth="1.7976931348623157E308" onAction="#onActionBtnSeleccionarFoto" prefHeight="26.0" prefWidth="356.0" text="Seleccionar Foto" />
-                                    <MFXButton fx:id="btnTomarFoto" maxWidth="1.7976931348623157E308" onAction="#onActionBtnTomarFoto" prefHeight="26.0" prefWidth="370.0" text="Tomar Foto" />
-                                 </children>
-                              </HBox>
-                           </children>
-                        </VBox>
-                     </children>
-                  </HBox>
-                  <HBox alignment="CENTER" prefHeight="74.0" prefWidth="560.0" spacing="15.0">
-                     <children>
-                        <MFXButton fx:id="btnGuardarRegistro" onAction="#onActionBtnGuardar" prefHeight="26.0" prefWidth="137.0" text="Guardar" />
-                        <MFXButton fx:id="btnLimpiarRegistro" onAction="#onActionBtnLimpiar" prefHeight="26.0" prefWidth="147.0" text="Limpiar" />
-                     </children>
-                  </HBox>
-                  <TableView fx:id="tvInformacionRegistro" maxWidth="1.7976931348623157E308" prefWidth="558.0">
-                    <columns>
-                      <TableColumn fx:id="tvColumnaCedula" maxWidth="1.7976931348623157E308" prefWidth="180.79999160766602" text="Cédula" />
-                      <TableColumn fx:id="tvColumnaNombre" maxWidth="1.7976931348623157E308" prefWidth="209.6000213623047" text="Nombre" />
-                        <TableColumn fx:id="tvColumnaEdad" maxWidth="1.7976931348623157E308" prefWidth="169.5999755859375" text="Edad" />
-                    </columns>
-                  </TableView>
-               </children>
-            </VBox>
-         </children>
+      <VBox alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="402.0" prefWidth="600.0" spacing="10.0" VBox.vgrow="ALWAYS">
          <padding>
-            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
          </padding>
-      </AnchorPane>
+         <children>
+            <Label alignment="CENTER" prefHeight="18.0" prefWidth="110.0" text="Registro de Clientes" />
+            <HBox alignment="CENTER_LEFT" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="250.0" prefWidth="560.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <VBox alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="149.0" prefWidth="85.0" spacing="40.0">
+                     <children>
+                        <Label text="Cédula">
+                           <VBox.margin>
+                              <Insets />
+                           </VBox.margin>
+                        </Label>
+                        <Label text="Nombre">
+                           <VBox.margin>
+                              <Insets />
+                           </VBox.margin>
+                        </Label>
+                        <Label text="Edad" />
+                        <Label text="Foto" />
+                     </children>
+                  </VBox>
+                  <VBox alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="206.0" prefWidth="471.0" spacing="10.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <MFXTextField fx:id="txfCedula" maxWidth="1.7976931348623157E308" />
+                        <MFXTextField fx:id="txfNombre" maxWidth="1.7976931348623157E308" prefHeight="41.0" prefWidth="85.0" />
+                        <MFXTextField fx:id="txfEdad" maxWidth="1.7976931348623157E308" />
+                        <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+                           <children>
+                              <MFXButton fx:id="btnSeleccionarFoto" alignment="CENTER" maxWidth="1.7976931348623157E308" onAction="#onActionBtnSeleccionarFoto" prefHeight="26.0" prefWidth="356.0" text="Seleccionar Foto" />
+                              <MFXButton fx:id="btnTomarFoto" maxWidth="1.7976931348623157E308" onAction="#onActionBtnTomarFoto" prefHeight="26.0" prefWidth="370.0" text="Tomar Foto" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER" prefHeight="74.0" prefWidth="560.0" spacing="15.0">
+               <children>
+                  <MFXButton fx:id="btnGuardarRegistro" onAction="#onActionBtnGuardar" prefHeight="26.0" prefWidth="137.0" text="Guardar" />
+                  <MFXButton fx:id="btnLimpiarRegistro" onAction="#onActionBtnLimpiar" prefHeight="26.0" prefWidth="147.0" text="Limpiar" />
+               </children>
+            </HBox>
+            <TableView fx:id="tvInformacionRegistro" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="124.0" prefWidth="560.0" VBox.vgrow="ALWAYS">
+              <columns>
+                <TableColumn fx:id="tvColumnaCedula" maxWidth="1.7976931348623157E308" prefWidth="180.79999160766602" text="Cédula" />
+                <TableColumn fx:id="tvColumnaNombre" maxWidth="1.7976931348623157E308" prefWidth="209.6000213623047" text="Nombre" />
+                  <TableColumn fx:id="tvColumnaEdad" maxWidth="1.7976931348623157E308" prefWidth="169.5999755859375" text="Edad" />
+              </columns>
+            </TableView>
+         </children>
+      </VBox>
    </children>
 </VBox>

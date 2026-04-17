@@ -50,7 +50,7 @@ public class FuncionariosController extends Controller implements Initializable 
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
         // Limpiar el loader anterior antes de cargar el nuevo
         FlowController.getInstance().limpiarLoader("FuncionariosFichasView");
-        FlowController.getInstance().goView("FuncionariosRegistroView", stage);
+        FlowController.getInstance().goViewInWindowModal("FuncionariosRegistroView", stage, Boolean.FALSE);
     }
 
     @FXML

@@ -59,7 +59,7 @@
                   </VBox>
                   <HBox layoutY="550.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" spacing="1.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="550.0">
                      <children>
-                        <MFXButton fx:id="btnImprimir" prefHeight="70.0" prefWidth="150.0" text="IMPRIMIR PFD" />
+                        <MFXButton fx:id="btnImprimir" onAction="#onActionBtnImprimir" prefHeight="70.0" prefWidth="150.0" text="IMPRIMIR FICHA" />
                         <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="80.0" prefWidth="281.0" />
                         <MFXButton fx:id="btnPreferencial" onAction="#onActionBtnPreferencial" prefHeight="70.0" prefWidth="150.0" text="Preferencial" />
                      </children>
