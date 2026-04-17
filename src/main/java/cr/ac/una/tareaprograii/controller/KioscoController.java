@@ -56,17 +56,31 @@ public class KioscoController extends Controller implements Initializable {
     private boolean esPreferencial = false;
     private Cliente clienteActual= null;
     
+    
+    private boolean tecladoAbierto = false;
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        txfCedula.textProperty().addListener((obs, oldVal, newVal)->{
-            if(!newVal.trim().isEmpty()){
-                validarClientePorCedula(newVal.trim());
-            }
-        });
+       txfCedula.textProperty().addListener((obs, oldVal, newVal)->{
+    String cedula = newVal.trim();
+
+    if (cedula.length() == 9) {
+        validarClientePorCedula(cedula);
+    }
+});
         cargarTramites();
+        
+        txfCedula.setOnMouseClicked(e -> {
+    try {
+        new ProcessBuilder("cmd", "/c", "start osk").start();
+    } catch (Exception ex) {
+        System.out.println("No se pudo abrir el teclado: " + ex.getMessage());
+    }
+});
+        
+        
     }    
     
     private void validarClientePorCedula(String cedula){
