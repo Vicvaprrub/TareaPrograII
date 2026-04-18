@@ -33,6 +33,7 @@ import javafx.stage.Stage;
 
 import com.github.sarxos.webcam.Webcam;
 import java.awt.image.BufferedImage;
+import javafx.scene.control.TableCell;
 import javax.imageio.ImageIO;
 /**
  * FXML Controller class
@@ -52,8 +53,6 @@ public class FuncionariosRegistroController extends Controller implements Initia
     @FXML
     private MFXButton btnGuardarRegistro;
     @FXML
-    private MFXButton btnLimpiarRegistro;
-    @FXML
     private TableView<Cliente> tvInformacionRegistro;
     @FXML
     private TableColumn<Cliente, String> tvColumnaCedula;
@@ -69,6 +68,14 @@ public class FuncionariosRegistroController extends Controller implements Initia
     private ImageView imgFoto;
     @FXML
     private MFXButton btnTomarFoto;
+    @FXML
+    private TableColumn<Cliente, String> tvColumnaFoto;
+    @FXML
+    private MFXButton btnEditarRegistro;
+    @FXML
+    private MFXButton btnEliminarRegistro;
+    
+    private Cliente clienteEditando = null;
     
 
     /**
@@ -76,6 +83,26 @@ public class FuncionariosRegistroController extends Controller implements Initia
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        //Código para que las fotos se vean en el table view
+            
+        tvColumnaFoto.setCellFactory(col -> new TableCell<Cliente, String>() {
+            private final ImageView imageView = new ImageView();
+
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setGraphic(null);
+                } else {
+                    File file = new File(item);
+                    imageView.setImage(new Image(file.toURI().toString()));
+                    imageView.setFitHeight(50);
+                    imageView.setFitWidth(50);
+                    setGraphic(imageView);
+                }
+            }
+        });
+
         try {
             String content = Files.readString(Path.of("clientes.json"));
             Gson data = new Gson();
@@ -177,28 +204,29 @@ public class FuncionariosRegistroController extends Controller implements Initia
             tvColumnaCedula.setCellValueFactory(new PropertyValueFactory<Cliente, String>("cedula"));
             tvColumnaNombre.setCellValueFactory(new PropertyValueFactory<Cliente, String>("nombre"));
             tvColumnaEdad.setCellValueFactory(new PropertyValueFactory<Cliente, String>("edad"));
+            tvColumnaFoto.setCellValueFactory(new PropertyValueFactory<Cliente, String>("foto"));
             
             if(ObjCliente != null && ObjCliente.ListaClientes != null){
                 for(Cliente cliente : ObjCliente.ListaClientes){
-                  tvInformacionRegistro.getItems().add(cliente );
-                    
-                    
-                    
-                    
-                    
-                    
+                    if (clienteEditando != null) {
+                        clienteEditando.setCedula(txfCedula.getText());
+                        clienteEditando.setNombre(txfNombre.getText());
+                        clienteEditando.setEdad(txfEdad.getText());
+                        clienteEditando.setFoto(rutaFotoSeleccionada);
+                        clienteEditando = null;
+                    } else {
+                        tvInformacionRegistro.getItems().add(cliente );
+                    }
+                }
+                tvInformacionRegistro.getItems().clear();
+                for(int i =0; i< ObjCliente.ListaClientes.size(); i++){
+                    tvInformacionRegistro.getItems().add(ObjCliente.ListaClientes.get(i));
                 }
             }
             
         }catch (IOException e){
             e.printStackTrace();
         }
-    }
-
-    @FXML
-    private void onActionBtnLimpiar(ActionEvent event) {
-        int selectedID = tvInformacionRegistro.getSelectionModel().getSelectedIndex();
-        tvInformacionRegistro.getItems().remove(selectedID);
     }
 
     @FXML
@@ -211,6 +239,49 @@ public class FuncionariosRegistroController extends Controller implements Initia
             new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(), "Foto tomada correctamente.");
 
             imgFoto.setImage(new Image(new File(ruta).toURI().toString()));
+        }
+    }
+
+    @FXML
+    private void onActionBtnEditar(ActionEvent event) {
+        Cliente cliente = tvInformacionRegistro.getSelectionModel().getSelectedItem();
+    
+        if (cliente != null) {
+            txfCedula.setText(cliente.getCedula());
+            txfNombre.setText(cliente.getNombre());
+            txfEdad.setText(cliente.getEdad());
+            rutaFotoSeleccionada = cliente.getFoto();
+
+            imgFoto.setImage(new Image(new File(cliente.getFoto()).toURI().toString()));
+        }
+        
+        clienteEditando = cliente;
+        ObjCliente.ListaClientes.remove(cliente);
+    }
+
+    @FXML
+    private void onActionBtnEliminar(ActionEvent event) {
+        Cliente seleccionado = tvInformacionRegistro.getSelectionModel().getSelectedItem();
+        
+        if (seleccionado != null) {
+            boolean confirmar = new Mensaje().showConfirmation("Eliminar Cliente",getStage(),"¿Seguro que deseas eliminar el cliente seleccionado: " + seleccionado.getNombre() + "?");
+
+            if (confirmar) {
+
+                ObjCliente.ListaClientes.remove(seleccionado);
+
+                try {
+                    Gson data = new Gson();
+                    Files.writeString(Paths.get("clientes.json"), data.toJson(ObjCliente));
+                } catch (IOException e) {
+                     e.printStackTrace();
+                }
+            }
+            //Al eliminar limpia y carga la tabla
+            tvInformacionRegistro.getItems().clear();
+            for(int i =0; i< ObjCliente.ListaClientes.size(); i++){
+                tvInformacionRegistro.getItems().add(ObjCliente.ListaClientes.get(i));
+            }
         }
     }
 }

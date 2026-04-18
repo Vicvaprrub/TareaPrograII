@@ -11,44 +11,6 @@
    <top>
       <Label fx:id="lblNombreEstación" text="Estación X" BorderPane.alignment="CENTER" />
    </top>
-   <left>
-      <VBox alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" prefHeight="400.0" prefWidth="132.0" spacing="15.0" BorderPane.alignment="CENTER">
-         <children>
-            <Label text="Trámites" />
-            <VBox alignment="CENTER" prefHeight="56.0" prefWidth="100.0">
-               <children>
-                  <Label text="Nombre X" />
-                  <HBox prefHeight="14.0" prefWidth="100.0" spacing="10.0">
-                     <children>
-                        <Label text="En espera:" />
-                        <Label layoutX="10.0" layoutY="10.0" text="X num" />
-                     </children>
-                     <padding>
-                        <Insets left="10.0" />
-                     </padding>
-                  </HBox>
-               </children>
-            </VBox>
-            <VBox alignment="CENTER" prefHeight="50.0" prefWidth="100.0">
-               <children>
-                  <Label text="Nombre X" />
-                  <HBox prefHeight="26.0" prefWidth="100.0" spacing="10.0">
-                     <children>
-                        <Label text="En Espera:" />
-                        <Label layoutX="10.0" layoutY="10.0" text="X num" />
-                     </children>
-                     <padding>
-                        <Insets left="10.0" />
-                     </padding>
-                  </HBox>
-               </children>
-            </VBox>
-         </children>
-         <padding>
-            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-         </padding>
-      </VBox>
-   </left>
    <right>
       <VBox alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" prefHeight="278.0" prefWidth="187.0" spacing="15.0" BorderPane.alignment="CENTER">
          <children>
