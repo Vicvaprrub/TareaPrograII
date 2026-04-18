@@ -16,6 +16,8 @@ import com.itextpdf.layout.properties.TextAlignment;
 import com.itextpdf.layout.properties.UnitValue;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import cr.ac.una.tareaprograii.model.Cliente;
+import cr.ac.una.tareaprograii.model.Ficha;
 import cr.ac.una.tareaprograii.model.ListaTramites;
 import cr.ac.una.tareaprograii.model.ParametrosEmpresa;
 import cr.ac.una.tareaprograii.model.Tramite;
@@ -34,7 +36,7 @@ import java.util.TreeMap;
  */
 public class GeneradorPDFs {
     private static final String CONTADOR_FILE = "fichas_contador.json";
-    public static void generarFichaPreferencial(String cedula, String nombreCliente, String nombreTramite, boolean preferencial) throws IOException{
+    public static Ficha generarFichaPreferencial(String cedula, String nombreCliente, String nombreTramite, boolean preferencial) throws IOException{
         ParametrosEmpresa parametros = cargarParametros();
         if(parametros == null){
             throw new IOException("No se pudieron cargar los parametros de la empresa");
@@ -70,6 +72,8 @@ public class GeneradorPDFs {
             tabla.addCell("Cedula del cliente:");
             tabla.addCell(cedula != null ? cedula : "N/A");
             tabla.addCell("Nombre del cliente:");
+            tabla.addCell(nombreCliente != null ? nombreCliente : "Sin nombre");
+            tabla.addCell("Tramite");
             tabla.addCell(nombreTramite != null ? nombreTramite : "Sin tramite seleccionado");
             tabla.addCell("Tipo de ficha:");
             tabla.addCell(preferencial ? "PREFERENCIAL" : "NORMAL");
@@ -84,7 +88,12 @@ public class GeneradorPDFs {
         }finally{
             doc.close();
         }
+        int numeroFicha = Integer.parseInt(codigoFicha.replaceAll("[^0-9]", ""));
+        Tramite tramite = new Tramite(nombreTramite, true);
+        Cliente cliente = new Cliente(cedula,nombreCliente, "", "");
+        Ficha ficha = new Ficha(numeroFicha, tramite, cliente, preferencial, "ESPERA");
         abrirPdf(nombreArchivo);
+        return ficha;
     }
     
     private static String generarCodigoFicha(String nombreTramite) throws IOException{

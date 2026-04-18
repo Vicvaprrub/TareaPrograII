@@ -10,23 +10,23 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="450.0" prefWidth="1000.0" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.FuncionariosController">
+<BorderPane prefHeight="400.0" prefWidth="559.0" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.FuncionariosController">
    <center>
-      <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308">
+      <VBox alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="443.0" prefWidth="406.0" BorderPane.alignment="CENTER">
          <children>
             <AnchorPane id="AnchorPane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" />
          </children>
       </VBox>
    </center>
    <left>
-      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="5.0" BorderPane.alignment="CENTER">
+      <VBox alignment="CENTER" prefHeight="372.0" prefWidth="118.0" spacing="5.0" BorderPane.alignment="CENTER">
          <children>
             <StackPane prefHeight="95.0" prefWidth="118.0">
                <children>
-                  <ImageView fitHeight="95.0" fitWidth="126.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fitHeight="95.0" fitWidth="133.0" pickOnBounds="true" preserveRatio="true" />
                </children>
             </StackPane>
-            <MFXButton fx:id="btnRegistroClientes" maxWidth="1.7976931348623157E308" onAction="#onActionBtnRegistroClientes" prefHeight="46.0" prefWidth="134.0" text="Registro clientes">
+            <MFXButton fx:id="btnRegistroClientes" maxWidth="1.7976931348623157E308" onAction="#onActionBtnRegistroClientes" prefHeight="46.0" prefWidth="134.0" text="Registrar cliente">
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin></MFXButton>

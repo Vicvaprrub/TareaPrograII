@@ -3,38 +3,11 @@
 <?import io.github.palexdev.materialfx.controls.MFXButton?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.FuncionariosFichasController">
-   <center>
-      <AnchorPane id="AnchorPane" maxWidth="1.7976931348623157E308" prefHeight="362.0" prefWidth="482.0" BorderPane.alignment="CENTER">
-         <children>
-            <Label layoutX="198.0" text="Tabla de Fichas" />
-            <TableView fx:id="tvFichas" layoutX="40.0" layoutY="61.599999999999994" maxWidth="1.7976931348623157E308" prefHeight="310.0" prefWidth="496.0" AnchorPane.bottomAnchor="33.0" AnchorPane.leftAnchor="35.0" AnchorPane.rightAnchor="38.0" AnchorPane.topAnchor="57.0">
-              <columns>
-                <TableColumn fx:id="tvColumnaNumero" maxWidth="1.7976931348623157E308" prefWidth="56.79995423555374" text="Número" />
-                <TableColumn fx:id="tvColumnaCliente" maxWidth="1.7976931348623157E308" prefWidth="184.80004501342773" text="Cliente" />
-                  <TableColumn fx:id="tvColumnaTramite" maxWidth="1.7976931348623157E308" minWidth="0.0" prefWidth="116.00001525878906" text="Trámite" />
-                  <TableColumn fx:id="tvColumnaPrferencial" maxWidth="1.7976931348623157E308" prefWidth="112.800048828125" text="Preferencial" />
-              </columns>
-               <padding>
-                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-               </padding>
-            </TableView>
-         </children>
-         <BorderPane.margin>
-            <Insets />
-         </BorderPane.margin>
-         <padding>
-            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-         </padding>
-      </AnchorPane>
-   </center>
+<BorderPane prefHeight="325.0" prefWidth="350.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.FuncionariosFichasController">
    <top>
       <Label fx:id="lblNombreEstación" text="Estación X" BorderPane.alignment="CENTER" />
    </top>
@@ -77,13 +50,13 @@
       </VBox>
    </left>
    <right>
-      <VBox alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" prefHeight="400.0" prefWidth="163.0" spacing="15.0" BorderPane.alignment="CENTER">
+      <VBox alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" prefHeight="278.0" prefWidth="187.0" spacing="15.0" BorderPane.alignment="CENTER">
          <children>
             <Label text="Acciones" />
-            <MFXButton fx:id="btnLlamar" prefHeight="46.0" prefWidth="132.0" text="Llamar Siguiente" />
-            <MFXButton fx:id="btnRepetir" layoutX="33.0" layoutY="43.0" prefHeight="46.0" prefWidth="132.0" text="Repetir Llamada" />
-            <MFXButton fx:id="btnLlamarPreferencial" layoutX="33.0" layoutY="84.0" prefHeight="42.0" prefWidth="132.0" text="Llamar Preferencial" />
-            <MFXButton fx:id="btnLlamarEspecifico" layoutX="33.0" layoutY="124.0" prefHeight="46.0" prefWidth="132.0" text="Llamar específica" />
+            <MFXButton fx:id="btnLlamar" onAction="#onActionBtnLlamarSiguiente" prefHeight="46.0" prefWidth="150.0" text="Llamar Siguiente" />
+            <MFXButton fx:id="btnRepetir" layoutX="33.0" layoutY="43.0" onAction="#onActionBtnRepetirLlamada" prefHeight="46.0" prefWidth="150.0" text="Repetir Llamada" />
+            <MFXButton fx:id="btnLlamarPreferencial" layoutX="33.0" layoutY="84.0" onAction="#onActionBtnLlamarPreferencial" prefHeight="42.0" prefWidth="150.0" text="Llamar Preferencial" />
+            <MFXButton fx:id="btnLlamarEspecifico" layoutX="33.0" layoutY="124.0" onAction="#onActionBtnLlamarEspecifica" prefHeight="46.0" prefWidth="150.0" text="Llamar específica" />
          </children>
          <padding>
             <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
@@ -91,14 +64,11 @@
       </VBox>
    </right>
    <bottom>
-      <HBox prefHeight="14.0" prefWidth="864.0" spacing="5.0" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER_LEFT" prefHeight="14.0" prefWidth="864.0" spacing="5.0" BorderPane.alignment="CENTER">
          <children>
             <Label text="Última Ficha Llamada:" />
             <Label fx:id="lblUltimaFicha" text="X" />
          </children>
-         <padding>
-            <Insets left="375.0" />
-         </padding>
       </HBox>
    </bottom>
    <padding>

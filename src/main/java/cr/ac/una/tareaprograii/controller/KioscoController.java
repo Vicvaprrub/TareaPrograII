@@ -8,8 +8,10 @@ import cr.ac.una.tareaprograii.model.Tramite;
 import cr.ac.una.tareaprograii.util.FlowController;
 import com.google.gson.Gson;
 import cr.ac.una.tareaprograii.model.Cliente;
+import cr.ac.una.tareaprograii.model.Ficha;
 import cr.ac.una.tareaprograii.model.ListaClientes;
 import cr.ac.una.tareaprograii.util.FlowController;
+import cr.ac.una.tareaprograii.util.GeneradorColaFichas;
 import cr.ac.una.tareaprograii.util.GeneradorPDFs;
 import cr.ac.una.tareaprograii.util.Mensaje;
 import io.github.palexdev.materialfx.controls.MFXButton;
@@ -172,7 +174,8 @@ public class KioscoController extends Controller implements Initializable {
         try {
             String cedulaFinal = cedula.isEmpty() ? "S-N" : cedula;
             String nombreFinal = nombreClienteActual != null ? nombreClienteActual : "Cliente";
-            GeneradorPDFs.generarFichaPreferencial(cedulaFinal, nombreFinal, tramiteSeleccionado, esPreferencial);
+            Ficha fichaGenerada = GeneradorPDFs.generarFichaPreferencial(cedulaFinal, nombreFinal, tramiteSeleccionado, esPreferencial);
+            GeneradorColaFichas.getInstance().agregarFicha(fichaGenerada);
             new Mensaje().showModal(Alert.AlertType.INFORMATION, "Exito", getStage(), "Ficha generada y abierta correctamente");
             txfCedula.clear();
             tramiteSeleccionado = null;
