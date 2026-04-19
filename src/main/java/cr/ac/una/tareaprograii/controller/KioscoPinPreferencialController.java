@@ -40,7 +40,26 @@ public class KioscoPinPreferencialController extends Controller implements Initi
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        
+        pswClaveFuncionario.setOnMouseClicked(e -> {
+    try {
+        Stage stage = (Stage) pswClaveFuncionario.getScene().getWindow();
+
+        double x = pswClaveFuncionario.localToScreen(pswClaveFuncionario.getBoundsInLocal()).getMinX();
+        double y = pswClaveFuncionario.localToScreen(pswClaveFuncionario.getBoundsInLocal()).getMaxY();
+
+        FlowController.getInstance().goViewInWindowModalAtPosition("TecladoKioscoView",stage,false,x,y);
+
+        TecladoKioscoController controller = (TecladoKioscoController) FlowController.getInstance().getController("TecladoKioscoView");
+
+        controller.setCampoDestino(pswClaveFuncionario);
+        controller.setLimitePin(6);
+    } catch (Exception ex) {
+        ex.printStackTrace();
+    }
+});
+        
+        
     }    
     @Override
     public void initialize() {

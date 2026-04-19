@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import io.github.palexdev.materialfx.controls.MFXButton?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.TecladoKioscoController">
+   <center>
+      <AnchorPane id="AnchorPane" prefHeight="250.0" prefWidth="900.0">
+         <children>
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0" AnchorPane.bottomAnchor="125.0" AnchorPane.leftAnchor="3.0" AnchorPane.rightAnchor="3.0" AnchorPane.topAnchor="3.0">
+               <children>
+                  <MFXButton fx:id="btnN0" layoutX="757.0" layoutY="20.0" onAction="#onActionTeclado" prefHeight="125.0" prefWidth="85.0" text="0" />
+                  <MFXButton fx:id="btnN1" layoutX="523.0" layoutY="15.0" maxHeight="125.0" maxWidth="93.0" onAction="#onActionTeclado" prefHeight="125.0" prefWidth="85.0" text="1">
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                  </MFXButton>
+                  <MFXButton fx:id="btnN2" layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="125.0" prefWidth="85.0" text="2" />
+                  <MFXButton fx:id="btnN3" layoutX="463.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="125.0" prefWidth="85.0" text="3" />
+                  <MFXButton fx:id="btnN4" layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="125.0" prefWidth="80.0" text="4" />
+                  <MFXButton fx:id="btnN5" layoutX="463.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="125.0" prefWidth="80.0" text="5" />
+                  <MFXButton fx:id="btnN6" layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="125.0" prefWidth="80.0" text="6" />
+                  <MFXButton fx:id="btnN7" layoutX="364.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="125.0" prefWidth="80.0" text="7" />
+                  <MFXButton fx:id="btnN8" layoutX="314.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="125.0" prefWidth="80.0" text="8" />
+                  <MFXButton fx:id="btnN9" layoutX="364.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="125.0" prefWidth="85.0" text="9" />
+               </children>
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
+            </HBox>
+            <HBox alignment="CENTER" layoutX="344.0" layoutY="143.0" prefHeight="100.0" prefWidth="200.0" spacing="100.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="130.0">
+               <children>
+                  <MFXButton fx:id="btnBorrarN" onAction="#onActionTeclado" prefHeight="125.0" prefWidth="150.0" text="Borrar">
+                     <HBox.margin>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </HBox.margin>
+                  </MFXButton>
+               </children>
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
+            </HBox>
+         </children>
+      </AnchorPane>
+   </center>
+</BorderPane>

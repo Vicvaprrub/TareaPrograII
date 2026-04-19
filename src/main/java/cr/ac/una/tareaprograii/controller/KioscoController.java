@@ -25,6 +25,7 @@ import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.event.ActionEvent;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
@@ -76,11 +77,29 @@ public class KioscoController extends Controller implements Initializable {
         
         txfCedula.setOnMouseClicked(e -> {
     try {
-        new ProcessBuilder("cmd", "/c", "start osk").start();
+        Stage stage = (Stage) txfCedula.getScene().getWindow();
+
+        double x = txfCedula.localToScreen(txfCedula.getBoundsInLocal()).getMinX();
+        double y = txfCedula.localToScreen(txfCedula.getBoundsInLocal()).getMaxY();
+
+        
+         FlowController.getInstance().goViewInWindowModalAtPosition("TecladoKioscoView",stage,false,x,y);
+
+     
+        TecladoKioscoController controller = (TecladoKioscoController) FlowController.getInstance().getController("TecladoKioscoView");
+
+        controller.setCampoDestino(txfCedula);
+        controller.setLimitePin(9);
+
     } catch (Exception ex) {
-        System.out.println("No se pudo abrir el teclado: " + ex.getMessage());
+        ex.printStackTrace();
     }
 });
+        
+        
+        
+        
+        
         
         
     }    

@@ -236,7 +236,36 @@ public class FlowController {
         stage.showAndWait();
 
     }
+//Metodo para Abrir la ventana exactamente abajo de un texfield
+    public void goViewInWindowModalAtPosition(String viewName, Stage parentStage, Boolean resizable, double x, double y) {
+    FXMLLoader loader = getLoader(viewName);
+    Controller controller = loader.getController();
+    controller.initialize();
 
+    Stage stage = new Stage();
+    stage.setTitle(controller.getNombreVista());
+    stage.setResizable(resizable);
+
+    stage.setOnHidden((WindowEvent event) -> {
+        controller.getStage().getScene().setRoot(new Pane());
+        controller.setStage(null);
+    });
+
+    controller.setStage(stage);
+    Parent root = loader.getRoot();
+    Scene scene = new Scene(root);
+    MFXThemeManager.addOn(scene, Themes.DEFAULT, Themes.LEGACY);
+
+    stage.setScene(scene);
+    stage.initModality(Modality.WINDOW_MODAL);
+    stage.initOwner(parentStage);
+
+    stage.setX(x);
+    stage.setY(y);
+
+    stage.show();
+}
+    
     public Controller getController(String viewName) {
         return getLoader(viewName).getController();
     }
