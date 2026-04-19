@@ -93,6 +93,35 @@ public class Formato {
         });
         return numericFormat;
     }
+    
+    //para la edad nuevo codigo
+    public TextFormatter integerFormatEdad(int maxEdad) {
+        TextFormatter numericFormat = new TextFormatter<>(c -> {
+
+        if (c.getControlNewText().isEmpty()) {
+            return c;
+        }
+
+        if (!c.getControlNewText().matches("\\d+")) {
+            return null;
+        }
+
+        try {
+            int edad = Integer.parseInt(c.getControlNewText());
+
+            if (edad < 0 || edad > maxEdad) {
+                return null;
+            }
+
+        } catch (NumberFormatException e) {
+            return null;
+        }
+
+        return c;
+    });
+
+    return numericFormat;
+}
 
     public TextFormatter cedulaFormat(Integer maxLength) {
         TextFormatter<String> cedulaFormat = new TextFormatter<>(c -> {
@@ -130,8 +159,9 @@ public class Formato {
                     return null;
                 }
             }
+            //c.getControlNewText().matches(".*[^a-zA-Z ].*" esto lo cambié para poder usar tildes
             //c.setText(c.getText().replaceAll("[^a-zA-Z ]", ""));
-            if(c.getControlNewText().matches(".*[^a-zA-Z ].*")){
+            if(c.getControlNewText().matches(".*[^\\p{L} ].*")){
                 return null;
             }
             if(c.getControlNewText().matches(".*\\s{2,}.*")){

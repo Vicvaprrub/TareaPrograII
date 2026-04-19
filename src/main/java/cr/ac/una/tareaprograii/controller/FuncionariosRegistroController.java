@@ -32,6 +32,7 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import com.github.sarxos.webcam.Webcam;
+import cr.ac.una.tareaprograii.util.Formato;
 import java.awt.image.BufferedImage;
 import javafx.application.Platform;
 import javafx.embed.swing.SwingFXUtils;
@@ -82,12 +83,19 @@ public class FuncionariosRegistroController extends Controller implements Initia
     private Webcam webcam;
     private boolean camaraActiva = false;
     private BufferedImage frameActual;
+    @FXML
+    private MFXTextField txfBusquedaCliente;
 
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        
+        tvColumnaCedula.setCellValueFactory(new PropertyValueFactory<>("cedula"));
+        tvColumnaNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
+        tvColumnaEdad.setCellValueFactory(new PropertyValueFactory<>("edad"));
+        tvColumnaFoto.setCellValueFactory(new PropertyValueFactory<>("foto"));
         //Código para que las fotos se vean en el table view
             
         tvColumnaFoto.setCellFactory(col -> new TableCell<Cliente, String>() {
@@ -107,18 +115,55 @@ public class FuncionariosRegistroController extends Controller implements Initia
                 }
             }
         });
+        
+        //Busqueda en tiempo real tanto para el campo de cédula como el de nombre
+        txfBusquedaCliente.textProperty().addListener((observable, oldValue, newValue) -> {
+            filtrarClientes(newValue);
+        });
+        //Formato para textfields de nombre y edad
+        txfNombre.delegateSetTextFormatter(Formato.getInstance().letrasFormat(50));
+        txfEdad.delegateSetTextFormatter(Formato.getInstance().integerFormatEdad(110)); 
 
         try {
             String content = Files.readString(Path.of("clientes.json"));
             Gson data = new Gson();
             ObjCliente = data.fromJson(content,ListaClientes.class);
+            
+            if (ObjCliente != null && ObjCliente.ListaClientes != null) {
+                tvInformacionRegistro.getItems().clear();
+                tvInformacionRegistro.getItems().addAll(ObjCliente.ListaClientes);
+            }
         } catch (Exception e) {
+            e.printStackTrace();
         }
     }    
     
     @Override
     public void initialize() {
       
+    }
+    
+    private void filtrarClientes(String filtro) {
+        tvInformacionRegistro.getItems().clear();
+
+        if (ObjCliente == null || ObjCliente.ListaClientes == null) {
+            return;
+        }
+
+        if (filtro == null || filtro.isEmpty()) {
+            tvInformacionRegistro.getItems().addAll(ObjCliente.ListaClientes);
+            return;
+        }
+
+        String filtroLower = filtro.toLowerCase();
+
+        for (Cliente cliente : ObjCliente.ListaClientes) {
+            if (cliente.getCedula().toLowerCase().contains(filtroLower) ||
+                cliente.getNombre().toLowerCase().contains(filtroLower)) {
+
+                tvInformacionRegistro.getItems().add(cliente);
+            }
+        }
     }
 
     private void iniciarCamara() {
@@ -187,13 +232,31 @@ public class FuncionariosRegistroController extends Controller implements Initia
 
     @FXML
     private void onActionBtnGuardar(ActionEvent event) {
-        Cliente nuevoCliente = new Cliente(txfCedula.getText(), txfNombre.getText(), txfEdad.getText(), rutaFotoSeleccionada);
-        ObjCliente.ListaClientes.add(nuevoCliente);
         
         try{
+            if (txfCedula.getText().isEmpty() ||
+                txfNombre.getText().isEmpty() ||
+                txfEdad.getText().isEmpty()) {
+
+                new Mensaje().showModal(Alert.AlertType.WARNING, "Campos vacíos", getStage(),"Debe completar todos los campos antes de guardar.");
+                return;
+            }
+            
             if (rutaFotoSeleccionada == null) {
                 new Mensaje().showModal(Alert.AlertType.ERROR, "", getStage(), "Debe seleccionar una foto.");
                 return;
+            }
+            
+            if (clienteEditando != null) {
+                clienteEditando.setCedula(txfCedula.getText());
+                clienteEditando.setNombre(txfNombre.getText());
+                clienteEditando.setEdad(txfEdad.getText());
+                clienteEditando.setFoto(rutaFotoSeleccionada);
+                clienteEditando = null;
+            } else {
+                Cliente nuevoCliente = new Cliente(txfCedula.getText(), txfNombre.getText(), txfEdad.getText(), rutaFotoSeleccionada);
+                ObjCliente.ListaClientes.add(nuevoCliente);
+                        
             }
             Gson data = new Gson();
             java.nio.file.Files.writeString(Paths.get("clientes.json"), data.toJson(ObjCliente));
@@ -211,23 +274,11 @@ public class FuncionariosRegistroController extends Controller implements Initia
             tvColumnaEdad.setCellValueFactory(new PropertyValueFactory<Cliente, String>("edad"));
             tvColumnaFoto.setCellValueFactory(new PropertyValueFactory<Cliente, String>("foto"));
             
-            if(ObjCliente != null && ObjCliente.ListaClientes != null){
-                for(Cliente cliente : ObjCliente.ListaClientes){
-                    if (clienteEditando != null) {
-                        clienteEditando.setCedula(txfCedula.getText());
-                        clienteEditando.setNombre(txfNombre.getText());
-                        clienteEditando.setEdad(txfEdad.getText());
-                        clienteEditando.setFoto(rutaFotoSeleccionada);
-                        clienteEditando = null;
-                    } else {
-                        tvInformacionRegistro.getItems().add(cliente );
-                    }
-                }
-                tvInformacionRegistro.getItems().clear();
-                for(int i =0; i< ObjCliente.ListaClientes.size(); i++){
-                    tvInformacionRegistro.getItems().add(ObjCliente.ListaClientes.get(i));
-                }
+            tvInformacionRegistro.getItems().clear();
+            for(int i =0; i< ObjCliente.ListaClientes.size(); i++){
+                tvInformacionRegistro.getItems().add(ObjCliente.ListaClientes.get(i));
             }
+            
             
         }catch (IOException e){
             e.printStackTrace();
@@ -276,7 +327,12 @@ public class FuncionariosRegistroController extends Controller implements Initia
     @FXML
     private void onActionBtnEditar(ActionEvent event) {
         Cliente cliente = tvInformacionRegistro.getSelectionModel().getSelectedItem();
-    
+        
+        if (cliente == null) {
+            new Mensaje().showModal(Alert.AlertType.WARNING, "Editar Cliente", getStage(),"Debe seleccionar un cliente para editar.");
+            return;
+        }
+        
         if (cliente != null) {
             txfCedula.setText(cliente.getCedula());
             txfNombre.setText(cliente.getNombre());
@@ -287,12 +343,17 @@ public class FuncionariosRegistroController extends Controller implements Initia
         }
         //Auxiliar del cluiente a editar y eliminación del cliente antiguo
         clienteEditando = cliente;
-        ObjCliente.ListaClientes.remove(cliente);
+        //ObjCliente.ListaClientes.remove(cliente);
     }
 
     @FXML
     private void onActionBtnEliminar(ActionEvent event) {
         Cliente seleccionado = tvInformacionRegistro.getSelectionModel().getSelectedItem();
+        
+        if (seleccionado == null) {
+            new Mensaje().showModal(Alert.AlertType.WARNING, "Eliminar Cliente", getStage(),"Debe seleccionar un cliente para eliminar.");
+            return;
+        }
         
         if (seleccionado != null) {
             boolean confirmar = new Mensaje().showConfirmation("Eliminar Cliente",getStage(),"¿Seguro que deseas eliminar el cliente seleccionado: " + seleccionado.getNombre() + "?");
@@ -315,5 +376,6 @@ public class FuncionariosRegistroController extends Controller implements Initia
             }
         }
     }
+
 
 }

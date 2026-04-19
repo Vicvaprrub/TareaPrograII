@@ -58,7 +58,12 @@
                   <MFXButton fx:id="btnEditarRegistro" layoutX="293.0" layoutY="12.0" onAction="#onActionBtnEditar" prefHeight="26.0" prefWidth="137.0" text="Editar" />
                </children>
             </HBox>
-            <ImageView fx:id="imgFoto" fitHeight="150.0" fitWidth="287.0" pickOnBounds="true" preserveRatio="true" />
+            <HBox maxWidth="1.7976931348623157E308" spacing="20.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <MFXTextField fx:id="txfBusquedaCliente" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="50.0" prefWidth="149.0" promptText="Busqueda de Cliente" />
+                  <ImageView fx:id="imgFoto" fitHeight="150.0" fitWidth="287.0" pickOnBounds="true" preserveRatio="true" />
+               </children>
+            </HBox>
             <TableView fx:id="tvInformacionRegistro" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="124.0" prefWidth="560.0" VBox.vgrow="ALWAYS">
               <columns>
                 <TableColumn fx:id="tvColumnaCedula" maxWidth="1.7976931348623157E308" prefWidth="125.60003662109375" text="Cédula" />
