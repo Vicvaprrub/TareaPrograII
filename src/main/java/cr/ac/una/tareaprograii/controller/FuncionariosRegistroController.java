@@ -33,6 +33,8 @@ import javafx.stage.Stage;
 
 import com.github.sarxos.webcam.Webcam;
 import java.awt.image.BufferedImage;
+import javafx.application.Platform;
+import javafx.embed.swing.SwingFXUtils;
 import javafx.scene.control.TableCell;
 import javax.imageio.ImageIO;
 /**
@@ -77,6 +79,9 @@ public class FuncionariosRegistroController extends Controller implements Initia
     
     private Cliente clienteEditando = null;
     
+    private Webcam webcam;
+    private boolean camaraActiva = false;
+    private BufferedImage frameActual;
 
     /**
      * Initializes the controller class.
@@ -116,31 +121,31 @@ public class FuncionariosRegistroController extends Controller implements Initia
       
     }
 
-    private String tomarFotoCamara() {
-    try {
-        Webcam webcam = Webcam.getDefault();
-        webcam.open();
+    private void iniciarCamara() {
+        //lit solo inicia la camara y la abre
+        webcam = Webcam.getDefault();webcam.open();
+        camaraActiva = true;
+        Thread hilo = new Thread(() -> {
+            while (camaraActiva) {
+                try {
+                    frameActual = webcam.getImage();
 
-        BufferedImage image = webcam.getImage();
+                    Image imagenFX = SwingFXUtils.toFXImage(frameActual, null);
 
-        File carpeta = new File("fotos");
-        if (!carpeta.exists()) {
-        carpeta.mkdirs();
-        }
+                    Platform.runLater(() -> {
+                        imgFoto.setImage(imagenFX);
+                    });
+                    Thread.sleep(30);
 
-        String nombreArchivo = "foto_" + System.currentTimeMillis() + ".png";
-        File archivo = new File(carpeta, nombreArchivo);
-
-        ImageIO.write(image, "PNG", archivo);
-
-        webcam.close();
-        return "fotos/" + nombreArchivo;
-
-    } catch (Exception e) {
-        e.printStackTrace();
-        return null;
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+        hilo.setDaemon(true);
+        hilo.start();
     }
-}
+    
     
     @FXML
     private void onActionBtnSeleccionarFoto(ActionEvent event) {
@@ -154,20 +159,20 @@ public class FuncionariosRegistroController extends Controller implements Initia
         
         if (archivo != null) {
             try {
-                // Crear carpeta si no existe
+                // Crea carpeta si no existe
                 File carpeta = new File("fotos");
                 if (!carpeta.exists()) {
                     carpeta.mkdirs();
                 }
 
-                // Crear nombre único
+                // Crea nombre para cada imagen
                 String nombreArchivo = "foto_" + System.currentTimeMillis() + ".png";
                 File destino = new File(carpeta, nombreArchivo);
 
-                // Copiar imagen
+                // Copia la imagen
                 Files.copy(archivo.toPath(),destino.toPath(),java.nio.file.StandardCopyOption.REPLACE_EXISTING);
 
-                // Guardar ruta RELATIVA
+                // Guarda en ruta reletiva
                 rutaFotoSeleccionada = "fotos/" + nombreArchivo;
 
                 new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(), "Foto seleccionada correctamente.");
@@ -231,14 +236,40 @@ public class FuncionariosRegistroController extends Controller implements Initia
 
     @FXML
     private void onActionBtnTomarFoto(ActionEvent event) {
-        String ruta = tomarFotoCamara();
+        // Si la cámara no está activa la abre
+        if (!camaraActiva) {
+            iniciarCamara();
+            new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(), "Cámara encendida.");
+            return;
+        }
+
+        // Si ya está activa toma la foto
+        if (frameActual == null) {
+            new Mensaje().showModal(Alert.AlertType.ERROR, "", getStage(), "No se pudo tomar la foto.");
+            return;
+        }
+
+        try {
+            File carpeta = new File("fotos");
+            if (!carpeta.exists()) carpeta.mkdirs();
+
+            String nombre = "foto_" + System.currentTimeMillis() + ".png";
+            File archivo = new File(carpeta, nombre);
+
+            ImageIO.write(frameActual, "PNG", archivo);
+
+            rutaFotoSeleccionada = "fotos/" + nombre;
+
+            // detener cámara y tomar la foto
+            camaraActiva = false;
+            webcam.close();
         
-        if (ruta != null) {
-            rutaFotoSeleccionada = ruta;
+            imgFoto.setImage(new Image(archivo.toURI().toString()));
 
             new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(), "Foto tomada correctamente.");
 
-            imgFoto.setImage(new Image(new File(ruta).toURI().toString()));
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
@@ -254,7 +285,7 @@ public class FuncionariosRegistroController extends Controller implements Initia
 
             imgFoto.setImage(new Image(new File(cliente.getFoto()).toURI().toString()));
         }
-        
+        //Auxiliar del cluiente a editar y eliminación del cliente antiguo
         clienteEditando = cliente;
         ObjCliente.ListaClientes.remove(cliente);
     }
@@ -284,4 +315,5 @@ public class FuncionariosRegistroController extends Controller implements Initia
             }
         }
     }
+
 }
