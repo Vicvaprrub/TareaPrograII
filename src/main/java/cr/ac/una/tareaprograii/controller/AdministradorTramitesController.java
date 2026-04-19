@@ -6,7 +6,10 @@ package cr.ac.una.tareaprograii.controller;
 
 import com.google.gson.Gson;
 import cr.ac.una.tareaprograii.App;
+import cr.ac.una.tareaprograii.model.Estacion;
+import cr.ac.una.tareaprograii.model.ListaSucursales;
 import cr.ac.una.tareaprograii.model.ListaTramites;
+import cr.ac.una.tareaprograii.model.Sucursal;
 import cr.ac.una.tareaprograii.model.Tramite;
 import cr.ac.una.tareaprograii.util.AppContext;
 import cr.ac.una.tareaprograii.util.FlowController;
@@ -49,7 +52,8 @@ public class AdministradorTramitesController extends Controller implements Initi
     
     private ListaTramites ObjTramite;
     
-
+    private ListaSucursales ObjSucursales;
+    
     /**
      * Initializes the controller class.
      */
@@ -61,6 +65,15 @@ public class AdministradorTramitesController extends Controller implements Initi
     @Override
     public void initialize() {
         recargarTramites();
+        
+        try {
+        String contentSuc = Files.readString(Path.of("sucursales.json"));
+        Gson data = new Gson();
+        ObjSucursales = data.fromJson(contentSuc, ListaSucursales.class);
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+        
     }
     
     public void recargarTramites(){
@@ -85,26 +98,37 @@ public class AdministradorTramitesController extends Controller implements Initi
     }
 
     @FXML
-    private void onActionBtnEliminar(ActionEvent event) {
-            Tramite seleccionado = tablaTramites.getSelectionModel().getSelectedItem();
+private void onActionBtnEliminar(ActionEvent event) {
+
+    Tramite seleccionado = tablaTramites.getSelectionModel().getSelectedItem();
 
     if (seleccionado != null) {
 
-     
         boolean confirmar = new Mensaje().showConfirmation(
                 "Eliminar Estacion",
                 getStage(),
                 "¿Seguro que deseas eliminar el trámite: " + seleccionado.getNombre() + "?"
         );
 
-       
         if (confirmar) {
 
             ObjTramite.ListaTramites.removeIf(s -> s.getNombre() == seleccionado.getNombre());
 
+           
+            String nombre = seleccionado.getNombre();
+
+        for (Sucursal sucursal : ObjSucursales.ListaSucursales) {
+             for (Estacion estacion : sucursal.getEstaciones()) {estacion.getTramites().removeIf(t -> t.getNombre().equals(nombre) );
+     }
+    }
+
             try {
                 Gson data = new Gson();
                 Files.writeString(Paths.get("tramites.json"), data.toJson(ObjTramite));
+
+               
+                Files.writeString(Paths.get("sucursales.json"), data.toJson(ObjSucursales));
+
             } catch (IOException e) {
                 e.printStackTrace();
             }
@@ -112,7 +136,7 @@ public class AdministradorTramitesController extends Controller implements Initi
             recargarTramites();
         }
     }
-    }
+}
 
     @FXML
     private void onActionBtnEditar(ActionEvent event) {
