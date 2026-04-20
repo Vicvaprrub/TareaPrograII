@@ -28,6 +28,7 @@ import javafx.event.ActionEvent;
 import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
@@ -61,6 +62,8 @@ public class KioscoController extends Controller implements Initializable {
     
     
     private boolean tecladoAbierto = false;
+    @FXML
+    private ImageView imgvLogo;
     /**
      * Initializes the controller class.
      */

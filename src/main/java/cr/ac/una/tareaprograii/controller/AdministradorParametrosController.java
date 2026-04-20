@@ -7,6 +7,7 @@ package cr.ac.una.tareaprograii.controller;
 import com.google.gson.Gson;
 import cr.ac.una.tareaprograii.model.ParametrosEmpresa;
 import cr.ac.una.tareaprograii.util.FlowController;
+import cr.ac.una.tareaprograii.util.Formato;
 import cr.ac.una.tareaprograii.util.Mensaje;
 import io.github.palexdev.materialfx.controls.MFXButton;
 import io.github.palexdev.materialfx.controls.MFXTextField;
@@ -22,6 +23,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextArea;
+import javafx.scene.control.TextFormatter;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
@@ -60,6 +62,14 @@ public class AdministradorParametrosController extends Controller implements Ini
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         cargarParametros();
+        //Formatos
+        taFunciones.setTextFormatter(new TextFormatter<>(change -> {
+            if (change.getControlNewText().matches("[a-zA-Z0-9.,\\s]*") && change.getControlNewText().length() <= 150) {
+                return change;
+            }
+            return null;
+        }));
+        txfPin.delegateSetTextFormatter(Formato.getInstance().integerFormatEdad(999999));
     }    
 
     private void cargarParametros(){
