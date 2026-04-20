@@ -4,6 +4,8 @@
  */
 package cr.ac.una.tareaprograii.model;
 
+import java.time.LocalDate;
+
 /**
  *
  * @author User
@@ -14,6 +16,8 @@ public class Ficha {
     private Cliente cliente;
     private boolean preferencial;
     private String estado;
+    
+    private LocalDate horaDeAtencion;
 
     public Ficha(int numero, Tramite tramite, Cliente cliente, boolean preferencial, String estado) {
         this.numero = numero;
@@ -21,6 +25,14 @@ public class Ficha {
         this.cliente = cliente;
         this.preferencial = preferencial;
         this.estado = estado;
+    }
+
+    public LocalDate getHoraDeAtencion() {
+        return horaDeAtencion;
+    }
+
+    public void setHoraDeAtencion(LocalDate horaDeAtencion) {
+        this.horaDeAtencion = horaDeAtencion;
     }
 
     public int getNumero() {

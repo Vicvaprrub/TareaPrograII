@@ -5,6 +5,7 @@
 package cr.ac.una.tareaprograii.util;
 
 import cr.ac.una.tareaprograii.model.Ficha;
+import java.time.LocalDate;
 import java.util.LinkedList;
 import java.util.Optional;
 import java.util.Queue;
@@ -55,6 +56,9 @@ public class GeneradorColaFichas {
                 colaFichas.remove(f);
                 fichasEnEsperaObservable.remove(f);
                 f.setEstado("ATENDIENDO");
+                
+                f.setHoraDeAtencion(LocalDate.now());
+                
                 fichasAtendiendo.add(f);
                 ultimaFichaLlamada = f;
                 return f;
@@ -70,6 +74,9 @@ public class GeneradorColaFichas {
             colaFichas.remove(ficha);
             fichasEnEsperaObservable.remove(ficha);
             ficha.setEstado("ATENDIENDO");
+            
+            ficha.setHoraDeAtencion(LocalDate.now());
+            
             fichasAtendiendo.add(ficha);
             ultimaFichaLlamada = ficha;
             return ficha;
@@ -84,6 +91,7 @@ public class GeneradorColaFichas {
             colaFichas.remove(f);
             fichasEnEsperaObservable.remove(f);
             f.setEstado("ATENDIENDO");
+            f.setHoraDeAtencion(LocalDate.now());
             fichasAtendiendo.add(f);
             ultimaFichaLlamada = f;
             return f;
