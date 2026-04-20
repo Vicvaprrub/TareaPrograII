@@ -158,8 +158,10 @@ public class KioscoController extends Controller implements Initializable {
         for(Tramite t : lTramites){
             
             MFXButton b = new MFXButton(t.getNombre());
-            b.setOnAction(e->{
-                tramiteSeleccionado = t.getNombre();
+            b.setPrefSize(200, 100);
+            b.setMinSize(200, 100);
+            b.setMaxSize(200, 100);
+            b.setOnAction(e->{ tramiteSeleccionado = t.getNombre();
                 new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(), "Tramite seleccionado: "+ t.getNombre());
             });
             
