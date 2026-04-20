@@ -22,6 +22,7 @@ import cr.ac.una.tareaprograii.model.Sucursal;
 import cr.ac.una.tareaprograii.util.AppContext;
 import cr.ac.una.tareaprograii.util.Mensaje;
 import io.github.palexdev.materialfx.controls.MFXButton;
+import io.github.palexdev.materialfx.controls.MFXTextField;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -56,6 +57,8 @@ public class AdministradorSucursalesController extends Controller implements Ini
     private TableColumn<Sucursal, String> colNombreSucursal;
     @FXML
     private TableColumn<Sucursal, Void> colEstacionesSucur;
+    @FXML
+    private MFXTextField txfBusquedaSucursales;
 
     /**
      * Initializes the controller class.
@@ -88,7 +91,15 @@ public class AdministradorSucursalesController extends Controller implements Ini
                 setGraphic(btn);
             }
         }
+        
+        
+        
     });
+    
+    //Busqueda en tiempo real para las sucursales
+        txfBusquedaSucursales.textProperty().addListener((observable, oldValue, newValue) -> {
+            filtrarSucursales(newValue);
+        });
 
     cargarSucursales();
     }
@@ -96,6 +107,28 @@ public class AdministradorSucursalesController extends Controller implements Ini
      @Override
     public void initialize() {
         cargarSucursales();
+    }
+    
+    private void filtrarSucursales(String filtro) {
+        tvSucursales.getItems().clear();
+
+        if (ObjSucursales == null || ObjSucursales.ListaSucursales == null) {
+            return;
+        }
+
+        if (filtro == null || filtro.isEmpty()) {
+            tvSucursales.getItems().addAll(ObjSucursales.ListaSucursales);
+            return;
+        }
+
+        String filtroLower = filtro.toLowerCase();
+
+        for (Sucursal sucursal : ObjSucursales.ListaSucursales) {
+            if (sucursal.getNombre().toLowerCase().contains(filtroLower)) {
+
+                tvSucursales.getItems().add(sucursal);
+            }
+        }
     }
 
     private void onActionBtnMantenimientoEstaciones(ActionEvent event) {
