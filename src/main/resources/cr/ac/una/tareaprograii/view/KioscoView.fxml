@@ -15,7 +15,6 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
 <BorderPane fx:id="root" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.KioscoController">
    <center>
       <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" spacing="5.0">
@@ -25,7 +24,7 @@
                   <ImageView fx:id="imgvLogo" fitHeight="103.0" fitWidth="150.0" layoutX="22.0" layoutY="40.0" pickOnBounds="true" preserveRatio="true" />
                   <VBox layoutY="125.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="136.0" prefWidth="600.0" spacing="10.0" AnchorPane.bottomAnchor="389.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="125.0">
                      <children>
-                        <MFXTextField fx:id="txfCedula" floatingText="Cedula" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="80.0" prefWidth="600.0">
+                        <MFXTextField fx:id="txfCedula" floatingText="Cedula (OPCIONAL)" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="80.0" prefWidth="600.0" promptText="Presione Para Ingresar su Cedula">
                            <VBox.margin>
                               <Insets />
                            </VBox.margin>
