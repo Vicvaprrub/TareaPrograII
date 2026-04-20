@@ -12,6 +12,7 @@ import cr.ac.una.tareaprograii.model.Ficha;
 import cr.ac.una.tareaprograii.model.ListaClientes;
 import cr.ac.una.tareaprograii.model.ParametrosEmpresa;
 import cr.ac.una.tareaprograii.util.FlowController;
+import cr.ac.una.tareaprograii.util.Formato;
 import cr.ac.una.tareaprograii.util.GeneradorColaFichas;
 import cr.ac.una.tareaprograii.util.GeneradorPDFs;
 import cr.ac.una.tareaprograii.util.Mensaje;
@@ -86,6 +87,9 @@ public class KioscoController extends Controller implements Initializable {
     }
 });
         cargarTramites();
+        //Formato
+        txfCedula.delegateSetTextFormatter(Formato.getInstance().integerFormatEdad(999999999)); 
+        
         
         try{ 
             String content = Files.readString(Path.of("parametros.json"));
