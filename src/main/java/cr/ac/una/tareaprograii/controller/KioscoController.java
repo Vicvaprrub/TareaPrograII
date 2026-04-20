@@ -10,12 +10,14 @@ import com.google.gson.Gson;
 import cr.ac.una.tareaprograii.model.Cliente;
 import cr.ac.una.tareaprograii.model.Ficha;
 import cr.ac.una.tareaprograii.model.ListaClientes;
+import cr.ac.una.tareaprograii.model.ParametrosEmpresa;
 import cr.ac.una.tareaprograii.util.FlowController;
 import cr.ac.una.tareaprograii.util.GeneradorColaFichas;
 import cr.ac.una.tareaprograii.util.GeneradorPDFs;
 import cr.ac.una.tareaprograii.util.Mensaje;
 import io.github.palexdev.materialfx.controls.MFXButton;
 import io.github.palexdev.materialfx.controls.MFXTextField;
+import java.io.File;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
@@ -28,6 +30,8 @@ import javafx.event.ActionEvent;
 import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
@@ -64,6 +68,11 @@ public class KioscoController extends Controller implements Initializable {
     private boolean tecladoAbierto = false;
     @FXML
     private ImageView imgvLogo;
+    @FXML
+    private Label lbNombreEmpresa;
+    
+    private ParametrosEmpresa ObjParametro;
+    private String rutaLogoSeleccionado;
     /**
      * Initializes the controller class.
      */
@@ -78,8 +87,30 @@ public class KioscoController extends Controller implements Initializable {
 });
         cargarTramites();
         
+        try{ 
+            String content = Files.readString(Path.of("parametros.json"));
+            Gson data = new Gson();
+            ObjParametro = data.fromJson(content,ParametrosEmpresa.class);
+            
+            if(ObjParametro != null){
+                lbNombreEmpresa.setText(ObjParametro.getNombre() != null ? ObjParametro.getNombre() : "");
+                rutaLogoSeleccionado = ObjParametro.getRutaLogo();
+                if(rutaLogoSeleccionado != null && !rutaLogoSeleccionado.isEmpty()){
+                    File archivoLogo = new File(rutaLogoSeleccionado);
+                    if(archivoLogo.exists()){
+                        imgvLogo.setImage(new Image(archivoLogo.toURI().toString()));
+                    }
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        
         txfCedula.setOnMouseClicked(e -> {
     try {
+        
+        
         Stage stage = (Stage) txfCedula.getScene().getWindow();
 
         double x = txfCedula.localToScreen(txfCedula.getBoundsInLocal()).getMinX();

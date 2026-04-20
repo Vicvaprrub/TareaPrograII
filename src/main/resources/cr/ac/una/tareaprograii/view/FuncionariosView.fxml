@@ -21,9 +21,10 @@
    <left>
       <VBox alignment="CENTER" prefHeight="372.0" prefWidth="118.0" spacing="5.0" BorderPane.alignment="CENTER">
          <children>
+            <Label fx:id="lbNombreEmpresa" text="Nombre" />
             <StackPane prefHeight="95.0" prefWidth="118.0">
                <children>
-                  <ImageView fitHeight="95.0" fitWidth="133.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fx:id="imgvLogo" fitHeight="95.0" fitWidth="133.0" pickOnBounds="true" preserveRatio="true" />
                </children>
             </StackPane>
             <MFXButton fx:id="btnRegistroClientes" maxWidth="1.7976931348623157E308" onAction="#onActionBtnRegistroClientes" prefHeight="46.0" prefWidth="134.0" text="Registrar cliente">
