@@ -30,7 +30,6 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
-
 import com.github.sarxos.webcam.Webcam;
 import cr.ac.una.tareaprograii.util.Formato;
 import java.awt.image.BufferedImage;
@@ -69,6 +68,9 @@ public class FuncionariosRegistroController extends Controller implements Initia
     private String rutaFotoSeleccionada;
     @FXML
     private ImageView imgFoto;
+    
+    @FXML
+    private ImageView imgFotoActual;
     @FXML
     private MFXButton btnTomarFoto;
     @FXML
@@ -138,11 +140,22 @@ public class FuncionariosRegistroController extends Controller implements Initia
         } catch (Exception e) {
             e.printStackTrace();
         }
+        javafx.application.Platform.runLater(()->{
+            Stage stage =getStage();
+            if(stage != null){
+                stage.setOnCloseRequest(event ->{
+                    camaraActiva = false;
+                    if(webcam != null && webcam.isOpen()){
+                        webcam.close();
+                    }
+                });
+            }
+        });
     }    
     
     @Override
     public void initialize() {
-      
+        
     }
     
     private void filtrarClientes(String filtro) {
@@ -169,32 +182,45 @@ public class FuncionariosRegistroController extends Controller implements Initia
     }
 
     private void iniciarCamara() {
+        try{
         //lit solo inicia la camara y la abre
-        webcam = Webcam.getDefault();webcam.open();
+        webcam = Webcam.getDefault();
+        if(webcam == null){
+            System.out.println("No se encontro camara");
+            return;
+        }
+        webcam.open();
+        Thread.sleep(500);
         camaraActiva = true;
         Thread hilo = new Thread(() -> {
             while (camaraActiva) {
                 try {
                     frameActual = webcam.getImage();
                     //si se cancela se ejecuta
-                    if (!camaraActiva) break;
-
+                    if (frameActual != null && camaraActiva){
                     Image imagenFX = SwingFXUtils.toFXImage(frameActual, null);
-
                     Platform.runLater(() -> {
-                        imgFoto.setImage(imagenFX);
+                        if(imgFotoActual != null && camaraActiva){
+                            imgFotoActual.setImage(imagenFX);
+                        }
                     });
+                    }
                     Thread.sleep(30);
 
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    System.out.println("Error en hilo camara:"+ e.getMessage());
+                    camaraActiva = false;
                 }
             }
         });
         hilo.setDaemon(true);
         hilo.start();
+        System.out.println("Camara iniciada correctamente");
+        }catch(Exception e){
+            System.out.println("Error iniciando camara: "+ e.getMessage());
+            camaraActiva =false;
+        }
     }
-    
     
     @FXML
     private void onActionBtnSeleccionarFoto(ActionEvent event) {
@@ -291,8 +317,14 @@ public class FuncionariosRegistroController extends Controller implements Initia
 
     @FXML
     private void onActionBtnTomarFoto(ActionEvent event) {
+        Stage stage = getStage();
+        if(stage != null && !stage.isAlwaysOnTop() && stage.getModality()==javafx.stage.Modality.NONE){
+            abrirCamaraEnModal();
+            return;
+        }
         // Si la cámara no está activa la abre
         if (!camaraActiva) {
+            imgFotoActual = imgFoto;
             iniciarCamara();
             new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(), "Cámara encendida.");
             return;
@@ -347,7 +379,7 @@ public class FuncionariosRegistroController extends Controller implements Initia
 
             imgFoto.setImage(new Image(new File(cliente.getFoto()).toURI().toString()));
         }
-        //Auxiliar del cluiente a editar y eliminación del cliente antiguo
+        //Auxiliar del cliente a editar y eliminación del cliente antiguo
         clienteEditando = cliente;
         //ObjCliente.ListaClientes.remove(cliente);
     }
@@ -411,6 +443,51 @@ public class FuncionariosRegistroController extends Controller implements Initia
         
         clienteEditando = null;
     }
-
-
+    
+    private void abrirCamaraEnModal(){
+        Stage stageCamara = new Stage();
+        stageCamara.setTitle("Capturar Foto");
+        stageCamara.setWidth(400);
+        stageCamara.setHeight(500);
+        stageCamara.initModality(javafx.stage.Modality.APPLICATION_MODAL);
+        javafx.scene.layout.VBox vbox = new javafx.scene.layout.VBox(10);
+        vbox.setPadding(new javafx.geometry.Insets(10));
+        ImageView imgCamara = new ImageView();
+        imgCamara.setFitHeight(300);
+        imgCamara.setFitWidth(400);
+        imgCamara.setPreserveRatio(true);
+        javafx.scene.control.Button btnCapturar = new javafx.scene.control.Button("Capturar Foto");
+        
+        btnCapturar.setOnAction(e->{
+            try {
+                File carpeta = new File("fotos");
+                if(!carpeta.exists()) carpeta.mkdir();
+                String nombre = "foto_" + System.currentTimeMillis() + ".png";
+                File archivo = new File(carpeta, nombre);
+                ImageIO.write(frameActual, "PNG", archivo);
+                rutaFotoSeleccionada = "fotos/"+ nombre;
+                camaraActiva = false;
+                if(webcam != null && webcam.isOpen()){
+                   webcam.close();
+                }
+                imgFoto.setImage(new Image(archivo.toURI().toString()));
+                new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(),"Foto tomada correctamente");
+                stageCamara.close();
+            } catch (Exception ex) {
+                ex.printStackTrace();   
+            }
+        });
+        vbox.getChildren().addAll(imgCamara, btnCapturar);
+        javafx.scene.Scene scene = new javafx.scene.Scene(vbox);
+        stageCamara.setScene(scene);
+        stageCamara.setOnCloseRequest(event->{
+            camaraActiva = false;
+            if(webcam!=null && webcam.isOpen()){
+                webcam.close();
+            }
+        });
+        stageCamara.show();
+        imgFotoActual = imgCamara;
+        iniciarCamara();
+    }
 }

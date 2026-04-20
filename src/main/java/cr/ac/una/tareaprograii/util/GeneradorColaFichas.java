@@ -49,20 +49,11 @@ public class GeneradorColaFichas {
         if(colaFichas.isEmpty()){
             return null;
         }
-        int index =0;
-        for(Ficha f:colaFichas){
-            index++;
-        }
-        for(Ficha f : colaFichas){
-            if(f.isPreferencial() && !f.getEstado().equals("ATENDIENDO")){
-                f.setEstado("ATENDIENDO");
-                fichasAtendiendo.add(f);
-                ultimaFichaLlamada = f;
-                return f;
-            }
-        }
+        
         for(Ficha f : colaFichas){ 
             if(!f.getEstado().equals("ATENDIENDO")){
+                colaFichas.remove(f);
+                fichasEnEsperaObservable.remove(f);
                 f.setEstado("ATENDIENDO");
                 fichasAtendiendo.add(f);
                 ultimaFichaLlamada = f;

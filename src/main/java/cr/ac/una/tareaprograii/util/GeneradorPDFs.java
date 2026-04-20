@@ -145,7 +145,10 @@ public class GeneradorPDFs {
                     contadores.put(key, obj.get(key).getAsInt());
                 }
             }
-            int numeroActual = contadores.getOrDefault(prefijo, 0)+1;
+            int numeroActual = contadores.getOrDefault(prefijo, -1)+1;
+            if(numeroActual >= 100){
+                numeroActual = 0;
+            }
             contadores.put(prefijo, numeroActual);
             Gson gson = new Gson();
             String json = gson.toJson(contadores);
