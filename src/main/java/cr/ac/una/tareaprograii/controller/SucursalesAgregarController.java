@@ -45,19 +45,7 @@ public class SucursalesAgregarController extends Controller implements Initializ
     @FXML
     private MFXTextField txfCantidadEstaciones;
     @FXML
-    private VBox vboxTramites;
-    @FXML
-    private GridPane gridEstaciones;
-    @FXML
     private Button btnCancelar;
-    @FXML
-    private Button btnGuardarEst;//Est = Estaciones, nombre de la pestaña
-    @FXML
-    private Button btnCancelarEst;
-    @FXML
-    private Button btnCancelarTr;//Tr = Tramites, nombre de la pestaña
-    @FXML
-    private Button btnGuardarTr;
 
     /**
      * Initializes the controller class.
@@ -132,22 +120,9 @@ public class SucursalesAgregarController extends Controller implements Initializ
 
     @FXML
     private void onActionBtnCancelar(ActionEvent event) {
+        ((Stage)btnCancelar.getScene().getWindow()).close();
+
     }
 
-    @FXML
-    private void onActionBtnGuardarEst(ActionEvent event) {
-    }
-
-    @FXML
-    private void onActionBtnCancelarEst(ActionEvent event) {
-    }
-
-    @FXML
-    private void onActionBtnGuardarTr(ActionEvent event) {
-    }
-
-    @FXML
-    private void onActionBtnCancelarTr(ActionEvent event) {
-    }
     
 }

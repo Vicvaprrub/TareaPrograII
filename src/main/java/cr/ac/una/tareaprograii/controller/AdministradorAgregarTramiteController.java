@@ -41,14 +41,6 @@ public class AdministradorAgregarTramiteController extends Controller implements
     private MFXTextField txfNombreTramite;
     @FXML
     private Button btnCancelarCrTr; //CrTr = Crear Tramite, la pestaña se llama asi
-    @FXML
-    private VBox vboxTramite;
-    @FXML
-    private GridPane gridEstaciones;
-    @FXML
-    private Button btnGuardarAsTr;//AsTr = Asignar Tramite, la pestaña se llama asi
-    @FXML
-    private Button btnCancelarAsTr;
 
     /**
      * Initializes the controller class.
@@ -92,14 +84,9 @@ public class AdministradorAgregarTramiteController extends Controller implements
 
     @FXML
     private void onActionBtnCancelarCrTr(ActionEvent event) {
+        ((Stage)btnCancelarCrTr.getScene().getWindow()).close();
+
     }
 
-    @FXML
-    private void onActionBtnGuardarAsTr(ActionEvent event) {
-    }
-
-    @FXML
-    private void onActionBtnCancelarAsTr(ActionEvent event) {
-    }
 }
     
