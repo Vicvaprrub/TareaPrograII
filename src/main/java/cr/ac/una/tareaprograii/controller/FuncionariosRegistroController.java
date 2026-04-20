@@ -85,6 +85,8 @@ public class FuncionariosRegistroController extends Controller implements Initia
     private BufferedImage frameActual;
     @FXML
     private MFXTextField txfBusquedaCliente;
+    @FXML
+    private MFXButton btnCancelarAcciones;
 
     /**
      * Initializes the controller class.
@@ -174,6 +176,8 @@ public class FuncionariosRegistroController extends Controller implements Initia
             while (camaraActiva) {
                 try {
                     frameActual = webcam.getImage();
+                    //si se cancela se ejecuta
+                    if (!camaraActiva) break;
 
                     Image imagenFX = SwingFXUtils.toFXImage(frameActual, null);
 
@@ -313,7 +317,9 @@ public class FuncionariosRegistroController extends Controller implements Initia
 
             // detener cámara y tomar la foto
             camaraActiva = false;
-            webcam.close();
+            if (webcam != null && webcam.isOpen()) {
+                webcam.close();
+            }
         
             imgFoto.setImage(new Image(archivo.toURI().toString()));
 
@@ -375,6 +381,35 @@ public class FuncionariosRegistroController extends Controller implements Initia
                 tvInformacionRegistro.getItems().add(ObjCliente.ListaClientes.get(i));
             }
         }
+    }
+
+    @FXML
+    private void onActionBtnCancelarAcciones(ActionEvent event) {
+        
+        if (clienteEditando == null 
+        && rutaFotoSeleccionada == null
+        && txfCedula.getText().isBlank()
+        && txfNombre.getText().isBlank()
+        && txfEdad.getText().isBlank()
+        && !camaraActiva) {
+
+            new Mensaje().showModal(Alert.AlertType.WARNING,"Cancelar acción",getStage(),"No hay ninguna acción en curso para cancelar.");
+            return;
+        }
+        
+        txfCedula.clear();
+        txfNombre.clear();
+        txfEdad.clear();
+        imgFoto.setImage(null);
+        rutaFotoSeleccionada = null;
+        
+        camaraActiva = false;
+
+        if (webcam != null && webcam.isOpen()) {
+            webcam.close();
+        }
+        
+        clienteEditando = null;
     }
 
 
