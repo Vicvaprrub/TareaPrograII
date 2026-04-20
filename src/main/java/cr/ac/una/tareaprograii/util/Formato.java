@@ -95,7 +95,7 @@ public class Formato {
     }
     
     //para la edad nuevo codigo
-    public TextFormatter integerFormatEdad(int maxEdad) {
+    public TextFormatter integerFormatMax(int maxNum) {
         TextFormatter numericFormat = new TextFormatter<>(c -> {
 
         if (c.getControlNewText().isEmpty()) {
@@ -107,9 +107,9 @@ public class Formato {
         }
 
         try {
-            int edad = Integer.parseInt(c.getControlNewText());
+            int max = Integer.parseInt(c.getControlNewText());
 
-            if (edad < 0 || edad > maxEdad) {
+            if (max < 0 || max > maxNum) {
                 return null;
             }
 

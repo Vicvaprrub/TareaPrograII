@@ -126,7 +126,7 @@ public class FuncionariosRegistroController extends Controller implements Initia
         });
         //Formato para textfields de nombre y edad
         txfNombre.delegateSetTextFormatter(Formato.getInstance().letrasFormat(50));
-        txfEdad.delegateSetTextFormatter(Formato.getInstance().integerFormatEdad(110)); 
+        txfEdad.delegateSetTextFormatter(Formato.getInstance().integerFormatMax(110)); 
 
         try {
             String content = Files.readString(Path.of("clientes.json"));

@@ -69,7 +69,7 @@ public class AdministradorParametrosController extends Controller implements Ini
             }
             return null;
         }));
-        txfPin.delegateSetTextFormatter(Formato.getInstance().integerFormatEdad(999999));
+        txfPin.delegateSetTextFormatter(Formato.getInstance().integerFormatMax(999999));
     }    
 
     private void cargarParametros(){

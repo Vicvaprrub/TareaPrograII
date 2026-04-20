@@ -88,8 +88,7 @@ public class KioscoController extends Controller implements Initializable {
 });
         cargarTramites();
         //Formato
-        txfCedula.delegateSetTextFormatter(Formato.getInstance().integerFormatEdad(999999999)); 
-        
+        txfCedula.delegateSetTextFormatter(Formato.getInstance().integerFormatMax(999999999));
         
         try{ 
             String content = Files.readString(Path.of("parametros.json"));
