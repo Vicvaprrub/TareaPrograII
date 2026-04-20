@@ -7,6 +7,7 @@ package cr.ac.una.tareaprograii.controller;
 import com.google.gson.Gson;
 import cr.ac.una.tareaprograii.model.ParametrosEmpresa;
 import cr.ac.una.tareaprograii.util.FlowController;
+import cr.ac.una.tareaprograii.util.Formato;
 import cr.ac.una.tareaprograii.util.Mensaje;
 import io.github.palexdev.materialfx.controls.MFXButton;
 import io.github.palexdev.materialfx.controls.MFXPasswordField;
@@ -18,6 +19,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
@@ -41,7 +43,9 @@ public class KioscoPinPreferencialController extends Controller implements Initi
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         
-        pswClaveFuncionario.setOnMouseClicked(e -> {
+        pswClaveFuncionario.delegateSetTextFormatter(Formato.getInstance().integerFormatMax(999999));
+        
+        pswClaveFuncionario.addEventFilter(MouseEvent.MOUSE_PRESSED, e -> {
     try {
         Stage stage = (Stage) pswClaveFuncionario.getScene().getWindow();
 

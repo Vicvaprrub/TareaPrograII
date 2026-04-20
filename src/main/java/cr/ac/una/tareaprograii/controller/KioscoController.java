@@ -34,6 +34,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
@@ -110,7 +111,7 @@ public class KioscoController extends Controller implements Initializable {
         }
 
         
-        txfCedula.setOnMouseClicked(e -> {
+        txfCedula.addEventFilter(MouseEvent.MOUSE_PRESSED, e -> {
     try {
         
         
@@ -168,7 +169,8 @@ public class KioscoController extends Controller implements Initializable {
     
     @FXML
     public void onActionBtnPreferencial(ActionEvent event){
-        FlowController.getInstance().goViewInWindow("KioscoPinPreferencialView");
+        Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
+        FlowController.getInstance().goViewInWindowModal("KioscoPinPreferencialView",stage,false);
         esPreferencial = true;
     }
     
