@@ -14,6 +14,7 @@ import cr.ac.una.tareaprograii.model.Tramite;
 import cr.ac.una.tareaprograii.util.AppContext;
 import cr.ac.una.tareaprograii.util.FlowController;
 import cr.ac.una.tareaprograii.util.Mensaje;
+import io.github.palexdev.materialfx.controls.MFXTextField;
 import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Files;
@@ -53,6 +54,8 @@ public class AdministradorTramitesController extends Controller implements Initi
     private ListaTramites ObjTramite;
     
     private ListaSucursales ObjSucursales;
+    @FXML
+    private MFXTextField txfBusquedaTramites;
     
     /**
      * Initializes the controller class.
@@ -66,6 +69,11 @@ public class AdministradorTramitesController extends Controller implements Initi
     public void initialize() {
         recargarTramites();
         
+        //Busqueda en tiempo real para el tramite
+        txfBusquedaTramites.textProperty().addListener((observable, oldValue, newValue) -> {
+            filtrarTramites(newValue);
+        });
+        
         try {
         String contentSuc = Files.readString(Path.of("sucursales.json"));
         Gson data = new Gson();
@@ -74,6 +82,28 @@ public class AdministradorTramitesController extends Controller implements Initi
         e.printStackTrace();
     }
         
+    }
+    
+    private void filtrarTramites(String filtro) {
+        tablaTramites.getItems().clear();
+
+        if (ObjTramite == null || ObjTramite.ListaTramites == null) {
+            return;
+        }
+
+        if (filtro == null || filtro.isEmpty()) {
+            tablaTramites.getItems().addAll(ObjTramite.ListaTramites);
+            return;
+        }
+
+        String filtroLower = filtro.toLowerCase();
+
+        for (Tramite tramite : ObjTramite.ListaTramites) {
+            if (tramite.getNombre().toLowerCase().contains(filtroLower)) {
+
+                tablaTramites.getItems().add(tramite);
+            }
+        }
     }
     
     public void recargarTramites(){
