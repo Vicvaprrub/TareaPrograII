@@ -63,7 +63,7 @@
          <children>
             <TableView fx:id="tablaTramites" prefHeight="438.0" prefWidth="476.0" VBox.vgrow="ALWAYS">
               <columns>
-                <TableColumn id="activo" prefWidth="75.0" text="Disponible">
+                <TableColumn fx:id="colDisponible" id="activo" prefWidth="75.0" text="Disponible">
                     <cellValueFactory>
                         <PropertyValueFactory property="activo" />
                     </cellValueFactory>

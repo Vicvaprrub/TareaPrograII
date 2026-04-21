@@ -14,11 +14,13 @@ public class Sucursal {
     private String nombre;
     public List<Estacion> estaciones;
     private int id;
+    private String ubicacion;
 
-    public Sucursal(String nombre, List<Estacion> estaciones, int id) {
+    public Sucursal(String nombre, List<Estacion> estaciones, int id, String ubicacion) {
         this.nombre = nombre;
         this.estaciones = estaciones;
         this.id = id;
+        this.ubicacion = ubicacion;
     }
 
     public int getId() {
@@ -43,5 +45,13 @@ public class Sucursal {
 
     public void setEstaciones(List<Estacion> estaciones) {
         this.estaciones = estaciones;
+    }
+
+    public String getUbicacion() {
+        return ubicacion;
+    }
+
+    public void setUbicacion(String ubicacion) {
+        this.ubicacion = ubicacion;
     }
 }

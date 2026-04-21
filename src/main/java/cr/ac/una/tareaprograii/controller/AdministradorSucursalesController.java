@@ -27,6 +27,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import javafx.scene.control.Alert;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -65,6 +66,7 @@ public class AdministradorSucursalesController extends Controller implements Ini
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        AppContext.getInstance().set("AdministradorSucursalesController", this);
         colNombreSucursal.setCellValueFactory(new PropertyValueFactory<>("nombre"));
 
     // columna de botones
@@ -106,6 +108,7 @@ public class AdministradorSucursalesController extends Controller implements Ini
     
      @Override
     public void initialize() {
+        AppContext.getInstance().set("AdministradorSucursalesController", this);
         cargarSucursales();
     }
     
@@ -153,13 +156,19 @@ public class AdministradorSucursalesController extends Controller implements Ini
 
     @FXML
     private void onActionBtnEditar(ActionEvent event) {
+        Sucursal seleccionada = tvSucursales.getSelectionModel().getSelectedItem();
+        if(seleccionada == null){
+            new Mensaje().showModal(Alert.AlertType.WARNING, "", getStage(), "Por favor, selecciona una sucursal para editar");
+            return;
+        }
+        AppContext.getInstance().set("SucursalAEditar", seleccionada);
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
         FlowController.getInstance().limpiarLoader("SucursalesView");
         FlowController.getInstance().goViewInWindowModal("SucursalesAgregarView", stage, Boolean.FALSE);
         cargarSucursales();
     }
     
-    private void cargarSucursales(){
+    public void cargarSucursales(){
         try{
         String content = Files.readString(Path.of("sucursales.json"));
             Gson data = new Gson();

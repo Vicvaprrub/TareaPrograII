@@ -5,7 +5,10 @@
 package cr.ac.una.tareaprograii.controller;
 
 import com.google.gson.Gson;
+import cr.ac.una.tareaprograii.model.Estacion;
+import cr.ac.una.tareaprograii.model.ListaSucursales;
 import cr.ac.una.tareaprograii.model.ListaTramites;
+import cr.ac.una.tareaprograii.model.Sucursal;
 import cr.ac.una.tareaprograii.model.Tramite;
 import cr.ac.una.tareaprograii.util.AppContext;
 import cr.ac.una.tareaprograii.util.Mensaje;
@@ -15,6 +18,7 @@ import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -37,10 +41,16 @@ public class AdministradorAgregarTramiteController extends Controller implements
     private Button btnAgregar;
     
     private ListaTramites ObjTramite;
+    
+    private ListaSucursales ObjSucursales;
     @FXML
     private MFXTextField txfNombreTramite;
     @FXML
     private Button btnCancelarCrTr; //CrTr = Crear Tramite, la pestaña se llama asi
+    
+    private boolean tramiteEnEdicion = false;
+    
+    private String nombreAnterior = null;
 
     /**
      * Initializes the controller class.
@@ -50,36 +60,116 @@ public class AdministradorAgregarTramiteController extends Controller implements
         // TODO
     }    
      public void initialize(){
-     try {
+     cargarDatos();
+     String nombreTramiteAEditar = (String) AppContext.getInstance().get("TramiteAEditar");
+     if(nombreTramiteAEditar != null){
+         nombreAnterior = nombreTramiteAEditar;
+         txfNombreTramite.setText(nombreTramiteAEditar);
+         btnAgregar.setText("Guardar Cambios");
+         AppContext.getInstance().delete("TramiteAEditar");
+         tramiteEnEdicion = true;
+     }
+     else{
+         txfNombreTramite.clear();
+         tramiteEnEdicion = false;
+         btnAgregar.setText("Agregar Tramite");
+     }
+     }
+     
+     private void cargarDatos(){
+         try {
             String content = Files.readString(Path.of("tramites.json"));
             Gson data = new Gson();
             ObjTramite = data.fromJson(content,ListaTramites.class);
+            if(ObjTramite == null || ObjTramite.ListaTramites == null){
+                ObjTramite = new ListaTramites();
+                ObjTramite.ListaTramites = new ArrayList<>();
+            }
         } catch (IOException e){
             e.printStackTrace();
+            ObjTramite = new ListaTramites();
+            ObjTramite.ListaTramites = new ArrayList<>();
         }
+         try {
+             String contentSuc = Files.readString(Path.of("sucursales.json"));
+             Gson data = new Gson();
+             ObjSucursales = data.fromJson(contentSuc, ListaSucursales.class);
+         } catch (Exception e) {
+         }
      }
 
     @FXML
     private void onActionBtnAgregar(ActionEvent event) {
-        
-        Tramite nuevoTramite = new Tramite( txfNombreTramite.getText(), true);
-        ObjTramite.ListaTramites.add(nuevoTramite);
-        
+        String nuevoNombre = txfNombreTramite.getText().trim();
+        if(nuevoNombre.isEmpty()){
+            new Mensaje().showModal(Alert.AlertType.WARNING, "", getStage(), "Por favor, ingresa un nombre para el tramite");
+            return;
+        }
         try{
-            Gson data = new Gson();
-            java.nio.file.Files.writeString(Paths.get("tramites.json"), data.toJson(ObjTramite));
-            AdministradorTramitesController controller = (AdministradorTramitesController) AppContext.getInstance().get("AdministradorTramitesController");
-            if(controller!= null){
-                controller.recargarTramites();
+            if(tramiteEnEdicion){
+                for(Tramite t : ObjTramite.ListaTramites){
+                    if(t.getNombre().equals(nombreAnterior)){
+                        t.setNombre(nuevoNombre);
+                        break;
+                    }
+                }
+                actualizarTramiteEnSucursales(nombreAnterior, nuevoNombre);
+                Gson data = new Gson();
+                Files.writeString(Paths.get("tramites.json"), data.toJson(ObjTramite));
+                Files.writeString(Paths.get("sucursales.json"), data.toJson(ObjSucursales));
+                refrescarTodosLosControladores();
             }
-         new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(), "El Tramite se guardó correctamente.");
-         ((Stage)btnAgregar.getScene().getWindow()).close();
+            else{
+                Tramite nuevoTramite = new Tramite(nuevoNombre, true);
+                ObjTramite.ListaTramites.add(nuevoTramite);
+                Gson data = new Gson();
+                Files.writeString(Paths.get("tramites.json"), data.toJson(ObjTramite));
+            }
+            String mensaje = tramiteEnEdicion ? "El tramite se actualizo correctamente." : "El tramite se guardo correctamente.";
+            new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(), mensaje);
+            ((Stage)btnAgregar.getScene().getWindow()).close();
         }catch (IOException e){
             e.printStackTrace();
+            new Mensaje().showModal(Alert.AlertType.ERROR, "", getStage(), "Error al guardar: "+ e.getMessage());
         }
-        
-        
-        
+    }
+    
+    private void refrescarTodosLosControladores(){
+        try{
+            AdministradorTramitesController adminController = (AdministradorTramitesController) AppContext.getInstance().get("AdministradorTramitesController");
+            if(adminController!= null){
+                adminController.recargarTramites();
+            }
+            SucursalesEstacionesViewController sucursalesController= (SucursalesEstacionesViewController) AppContext.getInstance().get("SucursalesEstacionesViewController");
+            if(sucursalesController != null){
+                sucursalesController.recargarDatos();
+            } 
+            KioscoController kioscoController = (KioscoController) AppContext.getInstance().get("KioscoController");
+            if(kioscoController != null){
+                kioscoController.recargarTramites();
+            }
+        }catch(Exception e){
+            e.printStackTrace();
+        }
+    }
+    
+    private void actualizarTramiteEnSucursales(String nombreAnterior, String nombreNuevo){
+        if(ObjSucursales == null || ObjSucursales.ListaSucursales == null){
+            return;
+        }
+        for(Sucursal sucursal : ObjSucursales.ListaSucursales){
+            if(sucursal.getEstaciones() != null){
+                for(Estacion estacion : sucursal.getEstaciones()){
+                    if(estacion.getTramites()!= null){
+                        for(Tramite tramite : estacion.getTramites()){
+                            if(tramite.getNombre().equals(nombreAnterior)){
+                                tramite.setNombre(nombreNuevo);
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     @FXML

@@ -20,14 +20,20 @@ import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
@@ -56,6 +62,8 @@ public class AdministradorTramitesController extends Controller implements Initi
     private ListaSucursales ObjSucursales;
     @FXML
     private MFXTextField txfBusquedaTramites;
+    @FXML
+    private TableColumn<Tramite, Boolean> colDisponible;
     
     /**
      * Initializes the controller class.
@@ -67,6 +75,23 @@ public class AdministradorTramitesController extends Controller implements Initi
 
     @Override
     public void initialize() {
+        AppContext.getInstance().set("AdministradorTramitesController", this);
+        colDisponible.setCellFactory(column->new TableCell<Tramite,Boolean>(){
+            private final ImageView imageView = new ImageView();
+            @Override
+            protected void updateItem(Boolean item, boolean empty){
+                super.updateItem(item, empty);
+                if(empty||item==null||!item){
+                    setGraphic(null);
+                }
+                else{
+                    imageView.setImage(new Image(getClass().getResourceAsStream("/cr/ac/una/tareaprograii/resource/Signo_de_check.png")));
+                    imageView.setFitHeight(20);
+                    imageView.setFitWidth(20);
+                    setGraphic(imageView);
+                }
+            }
+        });
         recargarTramites();
         
         //Busqueda en tiempo real para el tramite
@@ -111,6 +136,10 @@ public class AdministradorTramitesController extends Controller implements Initi
             String content = Files.readString(Path.of("tramites.json"));
             Gson data = new Gson();
             ObjTramite = data.fromJson(content, ListaTramites.class);
+            if(ObjTramite == null || ObjTramite.ListaTramites == null){
+                ObjTramite = new ListaTramites();
+                ObjTramite.ListaTramites = new ArrayList<>();
+            }
             tablaTramites.getItems().clear();
             for(int i =0; i< ObjTramite.ListaTramites.size(); i++){
             tablaTramites.getItems().add(ObjTramite.ListaTramites.get(i));
@@ -141,35 +170,47 @@ private void onActionBtnEliminar(ActionEvent event) {
         );
 
         if (confirmar) {
-
-            ObjTramite.ListaTramites.removeIf(s -> s.getNombre() == seleccionado.getNombre());
-
-           
             String nombre = seleccionado.getNombre();
+            ObjTramite.ListaTramites.removeIf(s -> s.getNombre().equals(nombre));
 
         for (Sucursal sucursal : ObjSucursales.ListaSucursales) {
-             for (Estacion estacion : sucursal.getEstaciones()) {estacion.getTramites().removeIf(t -> t.getNombre().equals(nombre) );
-     }
-    }
-
-            try {
-                Gson data = new Gson();
-                Files.writeString(Paths.get("tramites.json"), data.toJson(ObjTramite));
-
-               
-                Files.writeString(Paths.get("sucursales.json"), data.toJson(ObjSucursales));
-
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-
-            recargarTramites();
+             for (Estacion estacion : sucursal.getEstaciones()) {
+                 estacion.getTramites().removeIf(t -> t.getNombre().equals(nombre));
+             }
         }
+        try {   
+            Gson data = new Gson();
+            Files.writeString(Paths.get("tramites.json"), data.toJson(ObjTramite));
+            Files.writeString(Paths.get("sucursales.json"), data.toJson(ObjSucursales));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        refrescarTodosLosControladores();
+        recargarTramites();
+        new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(), "El tramite se elimino correctamente");
+        }
+    }
+}
+
+private void refrescarTodosLosControladores(){
+    SucursalesEstacionesViewController sucursalesController = (SucursalesEstacionesViewController) AppContext.getInstance().get("SucursalesEstacionesViewController");
+    if(sucursalesController != null){
+        sucursalesController.recargarDatos();
+    }
+    KioscoController kioscoController = (KioscoController) AppContext.getInstance().get("KioscoController");
+    if(kioscoController != null){
+        kioscoController.recargarTramites();
     }
 }
 
     @FXML
     private void onActionBtnEditar(ActionEvent event) {
+        Tramite seleccionado = tablaTramites.getSelectionModel().getSelectedItem();
+        if(seleccionado == null){
+            new Mensaje().showModal(Alert.AlertType.WARNING,"", getStage(), "Por favor selecciona un tramite para editar");
+            return;
+        }
+        AppContext.getInstance().set("TramiteAEditar", seleccionado.getNombre());
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
         FlowController.getInstance().goViewInWindowModal("AdministradorAgregarTramite", stage, Boolean.FALSE);
         recargarTramites();

@@ -11,6 +11,7 @@ import cr.ac.una.tareaprograii.model.Cliente;
 import cr.ac.una.tareaprograii.model.Ficha;
 import cr.ac.una.tareaprograii.model.ListaClientes;
 import cr.ac.una.tareaprograii.model.ParametrosEmpresa;
+import cr.ac.una.tareaprograii.util.AppContext;
 import cr.ac.una.tareaprograii.util.FlowController;
 import cr.ac.una.tareaprograii.util.Formato;
 import cr.ac.una.tareaprograii.util.GeneradorColaFichas;
@@ -133,13 +134,6 @@ public class KioscoController extends Controller implements Initializable {
         ex.printStackTrace();
     }
 });
-        
-        
-        
-        
-        
-        
-        
     }    
     
     private void validarClientePorCedula(String cedula){
@@ -181,9 +175,7 @@ public class KioscoController extends Controller implements Initializable {
         for(Sucursal s : objSucursales.ListaSucursales){
             if(s.getId() == 2){
                 for(Estacion e : s.estaciones){
-                    
                     for(Tramite t : e.getTramites()){
-                        
                         if(!lTramites.stream().filter(o -> o.getNombre().equals(t.getNombre())).findFirst().isPresent()){
                             lTramites.add(t);
                         }
@@ -215,7 +207,8 @@ public class KioscoController extends Controller implements Initializable {
     
     @Override
     public void initialize() {
-        
+        AppContext.getInstance().set("KioscoController", this);
+
     }
 
     @FXML
@@ -246,6 +239,11 @@ public class KioscoController extends Controller implements Initializable {
             new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), "Error al generar la ficha: " + e.getMessage());
             e.printStackTrace();
         }
+    }
+    
+    public void  recargarTramites(){
+        gpKioskoTramites.getChildren().clear();
+        cargarTramites();
     }
     
     public void setTramiteSeleccionado(String nombreTramite){

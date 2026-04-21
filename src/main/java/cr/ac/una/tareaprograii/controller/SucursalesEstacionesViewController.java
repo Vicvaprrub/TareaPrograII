@@ -6,11 +6,13 @@ import cr.ac.una.tareaprograii.model.ListaSucursales;
 import cr.ac.una.tareaprograii.model.ListaTramites;
 import cr.ac.una.tareaprograii.model.Sucursal;
 import cr.ac.una.tareaprograii.model.Tramite;
+import cr.ac.una.tareaprograii.util.AppContext;
 import cr.ac.una.tareaprograii.util.Mensaje;
 import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -64,7 +66,7 @@ public class SucursalesEstacionesViewController extends Controller implements In
     
     public void LoadData(int pSucursalId){
         this.sucursalId = pSucursalId;
-        
+        AppContext.getInstance().set("SucursalesEstacionesViewController", this);
         pintarTramites();
         pintarEstaciones();
     }
@@ -83,7 +85,7 @@ public class SucursalesEstacionesViewController extends Controller implements In
             e.printStackTrace();
         }
         
-        if(ObjTramite != null){
+        if(ObjTramite != null && ObjTramite.ListaTramites != null){
         
             for(Tramite t: ObjTramite.ListaTramites){
                 
@@ -182,14 +184,46 @@ public class SucursalesEstacionesViewController extends Controller implements In
     @FXML
     private void onActionBtnGuardarTramiteEstacion(ActionEvent event) {
         
+        sincronizarConTramitesActivos();
         if(ObjSucursales.guardarJason()){
             
             new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(),
                 "Los trámites se guardaron correctamente en estaciones.");
-            
+            KioscoController kioscoController = (KioscoController) AppContext.getInstance().get("KioscoController");
+            if(kioscoController != null){
+                kioscoController.recargarTramites();
+            }
         }else{
             new Mensaje().showModal(Alert.AlertType.ERROR, "", getStage(),
                 "Error al guardar trámites en estaciones.");
         }
+    }
+    
+    public void sincronizarConTramitesActivos(){
+        ListaTramites tramitesActivos = null;
+        try {
+            String content = Files.readString(Path.of("tramites.json"));
+            Gson data = new Gson();
+            tramitesActivos = data.fromJson(content, ListaTramites.class);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        if(tramitesActivos == null || tramitesActivos.ListaTramites == null){
+            return;
+        }
+        final ListaTramites tramitesActivosFinal = tramitesActivos;
+        for(Sucursal sucursal : ObjSucursales.ListaSucursales){
+            for(Estacion estacion : sucursal.getEstaciones()){
+                estacion.getTramites().removeIf(tramite ->
+                   !tramitesActivosFinal.ListaTramites.stream()
+                           .anyMatch(t -> t.getNombre().equals(tramite.getNombre()) && t.isActivo()) 
+                );
+            }
+        }
+    }
+    
+    public void recargarDatos(){
+        pintarTramites();
+        pintarEstaciones();
     }
 }

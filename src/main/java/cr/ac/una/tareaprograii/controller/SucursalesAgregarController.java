@@ -46,7 +46,12 @@ public class SucursalesAgregarController extends Controller implements Initializ
     private MFXTextField txfCantidadEstaciones;
     @FXML
     private Button btnCancelar;
+    @FXML
+    private MFXTextField txfUbicacion;
 
+    private boolean sucursalEnEdicion = false;
+    private Sucursal sucursalEditando = null;
+    
     /**
      * Initializes the controller class.
      */
@@ -57,64 +62,132 @@ public class SucursalesAgregarController extends Controller implements Initializ
 
     @Override
     public void initialize() {
+        cargarDatos();
+        Sucursal sucursalAEditar = (Sucursal) AppContext.getInstance().get("SucursalAEditar");
+        if(sucursalAEditar != null){
+            sucursalEnEdicion= true;
+            sucursalEditando = sucursalAEditar;
+            txfNombreSucursal.setText(sucursalAEditar.getNombre());
+            String ubicacion = sucursalAEditar.getUbicacion();
+            txfUbicacion.setText(ubicacion != null ? ubicacion : "");
+            txfCantidadEstaciones.setText(String.valueOf(sucursalAEditar.getEstaciones().size()));
+            btnGuardar.setText("Guardar Cambios");
+            AppContext.getInstance().set("SucursalAEditar", null);
+        }
+        else{
+            txfNombreSucursal.clear();
+            txfUbicacion.clear();
+            txfCantidadEstaciones.clear();
+            sucursalEnEdicion=false;
+            btnGuardar.setText("Agregar Sucursal");
+        }
+    }
+    
+    private void cargarDatos(){
         try {
             String content = Files.readString(Path.of("sucursales.json"));
             Gson data = new Gson();
-            ObjSucursales = data.fromJson(content,ListaSucursales.class);
-        } catch (IOException e){
-            e.printStackTrace();
+            ObjSucursales = data.fromJson(content, ListaSucursales.class);
+            if(ObjSucursales == null || ObjSucursales.ListaSucursales == null){
+                ObjSucursales = new ListaSucursales();
+                ObjSucursales.ListaSucursales = new ArrayList<>();
+            }
+        } catch (Exception e) {
         }
+    }
+    
+    private boolean validarCampos(){
+        String nombre = txfNombreSucursal.getText().trim();
+        String ubicacion = txfUbicacion.getText().trim();
+        String cantidad = txfCantidadEstaciones.getText().trim();
+        if(nombre.isEmpty()){
+            new Mensaje().showModal(Alert.AlertType.WARNING, "", getStage(), "Por favor, ingresa un nombre para la sucursal");
+            return false;
+        }
+        if(ubicacion.isEmpty()){
+            new Mensaje().showModal(Alert.AlertType.WARNING, "", getStage(), "Por favor, ingresa una ubicacion");
+            return false;
+        }
+        if(cantidad.isEmpty()){
+            new Mensaje().showModal(Alert.AlertType.WARNING, "", getStage(), "Por favor, ingresa la cantidad de estaciones de la sucursal");
+            return false;
+        }
+        try {
+            int cantidadNum = Integer.parseInt(cantidad);
+            if(cantidadNum <=0){
+                new Mensaje().showModal(Alert.AlertType.WARNING, "", getStage(), "La cantidad de estaciones debe ser mayor a 0");
+                return false;
+            }
+        } catch (NumberFormatException ex) {
+            new Mensaje().showModal(Alert.AlertType.WARNING, "", getStage(), "La cantidad de estaciones debe ser un numero valido");
+            return false;
+        }
+        return true;
     }
 
     @FXML
    private void onActionBtnGuardar(ActionEvent event) {
+       if(!validarCampos()){
+           return;
+       }
     try {
-        int cantidadEstaciones = Integer.parseInt(txfCantidadEstaciones.getText());
-
-        List<Estacion> estaciones = new ArrayList<>();
-        for (int i = 0; i < cantidadEstaciones; i++) {
-            Estacion estacion = new Estacion("Estacion" + (i + 1), false, new ArrayList<>());
-            estaciones.add(estacion);
-        }
-
-        
-        int nuevoId = 1;
-
-        if (ObjSucursales != null && ObjSucursales.ListaSucursales != null && !ObjSucursales.ListaSucursales.isEmpty()) {
-            for (Sucursal s : ObjSucursales.ListaSucursales) {
-                if (s.getId() >= nuevoId) {
-                    nuevoId = s.getId() + 1;
+        if(sucursalEnEdicion){
+            System.out.println("Editando sucursal: "+ sucursalEditando.getNombre());
+            for(Sucursal s : ObjSucursales.ListaSucursales){
+                if(s.getId() == sucursalEditando.getId()){
+                    s.setNombre(txfNombreSucursal.getText().trim());
+                    s.setUbicacion(txfUbicacion.getText().trim());
+                    int cantidadActual = sucursalEditando.getEstaciones().size();
+                    int cantidadNueva = Integer.parseInt(txfCantidadEstaciones.getText().trim());
+                    if(cantidadNueva > cantidadActual){
+                        for(int i =cantidadActual; i <cantidadNueva; i++){
+                            Estacion nueva = new Estacion("Estacion" + (i+1), false, new ArrayList<>());
+                            s.getEstaciones().add(nueva);
+                        }
+                    }
+                    else if(cantidadNueva < cantidadActual){
+                        while(s.getEstaciones().size() > cantidadNueva){
+                            s.getEstaciones().remove(s.getEstaciones().size() -1);
+                        }
+                    }
+                    break;
                 }
             }
         }
-
-        
-        Sucursal nuevaSucursal = new Sucursal( txfNombreSucursal.getText(), estaciones, nuevoId);
-
-        ObjSucursales.ListaSucursales.add(nuevaSucursal);
-
-       
+        else{
+            System.out.println("Agregando nueva sucursal");
+            int cantidadEstaciones = Integer.parseInt(txfCantidadEstaciones.getText().trim());
+            List<Estacion> estaciones = new ArrayList<>();
+            for (int i = 0; i < cantidadEstaciones; i++) {
+                Estacion estacion = new Estacion("Estacion" + (i + 1), false, new ArrayList<>());
+                estaciones.add(estacion);
+            }
+            int nuevoId = 1;
+            if (ObjSucursales != null && ObjSucursales.ListaSucursales != null && !ObjSucursales.ListaSucursales.isEmpty()) {
+                for (Sucursal s : ObjSucursales.ListaSucursales) {
+                    if (s.getId() >= nuevoId) {
+                        nuevoId = s.getId() + 1;
+                    }
+                }
+            }
+            Sucursal nuevaSucursal = new Sucursal( txfNombreSucursal.getText(), estaciones, nuevoId, txfUbicacion.getText().trim());
+            ObjSucursales.ListaSucursales.add(nuevaSucursal);
+        }
         Gson data = new Gson();
-        java.nio.file.Files.writeString(Paths.get("sucursales.json"), data.toJson(ObjSucursales));
-
-        
+        java.nio.file.Files.writeString(Paths.get("sucursales.json"), data.toJson(ObjSucursales));        
         AdministradorSucursalesController controller =
                 (AdministradorSucursalesController) AppContext.getInstance().get("AdministradorSucursalesController");
-
+        System.out.println("Controller encontrado: "+ (controller != null));
         if (controller != null) {
-            controller.agregarSucursalAlVBox(nuevaSucursal);
+            controller.cargarSucursales();
+            System.out.println("Tabla refrescada");
         }
-
-        new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(),
-                "La Sucursal se guardó correctamente.");
-
+        String mensaje = sucursalEnEdicion ? "La sucursal se actualizo correctamente." : "La sucursal se guardo correctamente.";
+        new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(), mensaje);
         ((Stage) btnGuardar.getScene().getWindow()).close();
-
-    } catch (NumberFormatException e) {
-        new Mensaje().showModal(Alert.AlertType.ERROR, "", getStage(),
-                "Ingresa un numero valido en cantidad de estaciones.");
     } catch (IOException e) {
         e.printStackTrace();
+        new Mensaje().showModal(Alert.AlertType.ERROR, "", getStage(), "Error al guardar: " + e.getMessage());
     }
 }
 
