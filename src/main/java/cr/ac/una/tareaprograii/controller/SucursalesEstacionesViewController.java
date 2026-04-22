@@ -116,6 +116,16 @@ public class SucursalesEstacionesViewController extends Controller implements In
 
         }
         
+        // Cargar trámites activos
+        ListaTramites tramitesActivos = null;
+        try {
+            String content = Files.readString(Path.of("tramites.json"));
+            Gson data = new Gson();
+            tramitesActivos = data.fromJson(content, ListaTramites.class);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        
         int gpx = 0,gpy = 0;
         
         for(Sucursal s : ObjSucursales.ListaSucursales){
@@ -129,6 +139,20 @@ public class SucursalesEstacionesViewController extends Controller implements In
 
                     Label titulo = new Label(e.getNombre());
                     caja.getChildren().add(titulo);
+                    
+                    // Mostrar trámites activos ya asignados a esta estación
+                    if(e.getTramites() != null && tramitesActivos != null){
+                        for(Tramite t : e.getTramites()){
+                            boolean esActivo = tramitesActivos.ListaTramites.stream()
+                                .anyMatch(ta -> ta.getNombre().equals(t.getNombre()) && ta.isActivo());
+                            
+                            if(esActivo){
+                                Label labelTramite = new Label(t.getNombre());
+                                labelTramite.setStyle("-fx-border-color: green; -fx-padding: 5;");
+                                caja.getChildren().add(labelTramite);
+                            }
+                        }
+                    }
 
                     hacerDroppable(caja, e);
                     
@@ -183,8 +207,6 @@ public class SucursalesEstacionesViewController extends Controller implements In
 
     @FXML
     private void onActionBtnGuardarTramiteEstacion(ActionEvent event) {
-        
-        sincronizarConTramitesActivos();
         if(ObjSucursales.guardarJason()){
             
             new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(),
@@ -199,28 +221,6 @@ public class SucursalesEstacionesViewController extends Controller implements In
         }
     }
     
-    public void sincronizarConTramitesActivos(){
-        ListaTramites tramitesActivos = null;
-        try {
-            String content = Files.readString(Path.of("tramites.json"));
-            Gson data = new Gson();
-            tramitesActivos = data.fromJson(content, ListaTramites.class);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        if(tramitesActivos == null || tramitesActivos.ListaTramites == null){
-            return;
-        }
-        final ListaTramites tramitesActivosFinal = tramitesActivos;
-        for(Sucursal sucursal : ObjSucursales.ListaSucursales){
-            for(Estacion estacion : sucursal.getEstaciones()){
-                estacion.getTramites().removeIf(tramite ->
-                   !tramitesActivosFinal.ListaTramites.stream()
-                           .anyMatch(t -> t.getNombre().equals(tramite.getNombre()) && t.isActivo()) 
-                );
-            }
-        }
-    }
     
     public void recargarDatos(){
         pintarTramites();

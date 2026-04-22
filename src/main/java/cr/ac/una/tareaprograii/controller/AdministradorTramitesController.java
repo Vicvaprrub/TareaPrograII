@@ -29,6 +29,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -76,19 +77,26 @@ public class AdministradorTramitesController extends Controller implements Initi
     @Override
     public void initialize() {
         AppContext.getInstance().set("AdministradorTramitesController", this);
-        colDisponible.setCellFactory(column->new TableCell<Tramite,Boolean>(){
-            private final ImageView imageView = new ImageView();
+        colDisponible.setCellFactory(column -> new TableCell<Tramite, Boolean>(){
+            private final CheckBox checkBox = new CheckBox();
+            
             @Override
             protected void updateItem(Boolean item, boolean empty){
                 super.updateItem(item, empty);
-                if(empty||item==null||!item){
+                if(empty || getTableRow() == null || getTableRow().getItem() == null){
                     setGraphic(null);
                 }
                 else{
-                    imageView.setImage(new Image(getClass().getResourceAsStream("/cr/ac/una/tareaprograii/resource/Signo_de_check.png")));
-                    imageView.setFitHeight(20);
-                    imageView.setFitWidth(20);
-                    setGraphic(imageView);
+                    Tramite tramite = (Tramite) getTableRow().getItem();
+                    checkBox.setSelected(tramite.isActivo());
+                    
+                    // Actualizar el estado cuando el usuario cambie el checkbox
+                    checkBox.setOnAction(e -> {
+                        tramite.setActivo(checkBox.isSelected());
+                        guardarTramites();
+                    });
+                    
+                    setGraphic(checkBox);
                 }
             }
         });
@@ -146,6 +154,16 @@ public class AdministradorTramitesController extends Controller implements Initi
             }
         } catch (Exception ex) {
             java.util.logging.Logger.getLogger(AdministradorTramitesController.class.getName()).log(java.util.logging.Level.SEVERE, "Error recargando Tramites", ex);
+        }
+    }
+    
+    private void guardarTramites(){
+        try {
+            Gson data = new Gson();
+            Files.writeString(Paths.get("tramites.json"), data.toJson(ObjTramite));
+            refrescarTodosLosControladores();
+        } catch (IOException e) {
+            java.util.logging.Logger.getLogger(AdministradorTramitesController.class.getName()).log(java.util.logging.Level.SEVERE, "Error guardando Tramites", e);
         }
     }
 

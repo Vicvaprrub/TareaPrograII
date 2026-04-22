@@ -3,6 +3,7 @@ package cr.ac.una.tareaprograii.controller;
 
 import cr.ac.una.tareaprograii.model.Estacion;
 import cr.ac.una.tareaprograii.model.ListaSucursales;
+import cr.ac.una.tareaprograii.model.ListaTramites;
 import cr.ac.una.tareaprograii.model.Sucursal;
 import cr.ac.una.tareaprograii.model.Tramite;
 import cr.ac.una.tareaprograii.util.FlowController;
@@ -170,13 +171,28 @@ public class KioscoController extends Controller implements Initializable {
     
     private void cargarTramites(){
         objSucursales = ListaSucursales.leerJason();
+        
+        // Cargar trámites activos desde tramites.json para tener el estado actual
+        ListaTramites tramitesActivos = null;
+        try {
+            String content = Files.readString(Path.of("tramites.json"));
+            Gson gson = new Gson();
+            tramitesActivos = gson.fromJson(content, ListaTramites.class);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        
         List<Tramite> lTramites = new ArrayList<Tramite>();
         
         for(Sucursal s : objSucursales.ListaSucursales){
             if(s.getId() == 2){
                 for(Estacion e : s.estaciones){
                     for(Tramite t : e.getTramites()){
-                        if(!lTramites.stream().filter(o -> o.getNombre().equals(t.getNombre())).findFirst().isPresent()){
+                        // Verificar si el trámite está activo en tramites.json
+                        boolean esActivo = tramitesActivos != null && tramitesActivos.ListaTramites.stream()
+                            .anyMatch(ta -> ta.getNombre().equals(t.getNombre()) && ta.isActivo());
+                        
+                        if(esActivo && !lTramites.stream().filter(o -> o.getNombre().equals(t.getNombre())).findFirst().isPresent()){
                             lTramites.add(t);
                         }
                     }
