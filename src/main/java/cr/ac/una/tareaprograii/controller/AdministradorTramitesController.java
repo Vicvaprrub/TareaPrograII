@@ -211,10 +211,6 @@ private void onActionBtnEliminar(ActionEvent event) {
 }
 
 private void refrescarTodosLosControladores(){
-    SucursalesEstacionesViewController sucursalesController = (SucursalesEstacionesViewController) AppContext.getInstance().get("SucursalesEstacionesViewController");
-    if(sucursalesController != null){
-        sucursalesController.recargarDatos();
-    }
     KioscoController kioscoController = (KioscoController) AppContext.getInstance().get("KioscoController");
     if(kioscoController != null){
         kioscoController.recargarTramites();

@@ -6,13 +6,13 @@ import cr.ac.una.tareaprograii.model.ListaSucursales;
 import cr.ac.una.tareaprograii.model.ListaTramites;
 import cr.ac.una.tareaprograii.model.Sucursal;
 import cr.ac.una.tareaprograii.model.Tramite;
-import cr.ac.una.tareaprograii.util.AppContext;
 import cr.ac.una.tareaprograii.util.Mensaje;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -22,11 +22,20 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundImage;
+import javafx.scene.layout.BackgroundPosition;
+import javafx.scene.layout.BackgroundRepeat;
+import javafx.scene.layout.BackgroundSize;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.VBox;
 
 /**
@@ -37,6 +46,10 @@ import javafx.scene.layout.VBox;
 public class SucursalesEstacionesViewController extends Controller implements Initializable {
     
     private Tramite tramiteArrastrado;
+    private Tramite tramiteArrastradoEliminar;
+    private Estacion estacionEliminar;
+    private VBox vBoxEliminar;
+    private Label labelTramiteEliminar;
     private ListaSucursales ObjSucursales;
     
     @FXML
@@ -66,7 +79,7 @@ public class SucursalesEstacionesViewController extends Controller implements In
     
     public void LoadData(int pSucursalId){
         this.sucursalId = pSucursalId;
-        AppContext.getInstance().set("SucursalesEstacionesViewController", this);
+        
         pintarTramites();
         pintarEstaciones();
     }
@@ -85,7 +98,7 @@ public class SucursalesEstacionesViewController extends Controller implements In
             e.printStackTrace();
         }
         
-        if(ObjTramite != null && ObjTramite.ListaTramites != null){
+        if(ObjTramite != null){
         
             for(Tramite t: ObjTramite.ListaTramites){
                 
@@ -98,9 +111,10 @@ public class SucursalesEstacionesViewController extends Controller implements In
                 }
             }
         }
+        hacerDroppableEnTramites(boxTramites);
     }
     
-    private void pintarEstaciones(){
+    private void pintarEstaciones() {
         
         gpEstaciones.getChildren().clear();
         
@@ -116,17 +130,10 @@ public class SucursalesEstacionesViewController extends Controller implements In
 
         }
         
-        // Cargar trámites activos
-        ListaTramites tramitesActivos = null;
-        try {
-            String content = Files.readString(Path.of("tramites.json"));
-            Gson data = new Gson();
-            tramitesActivos = data.fromJson(content, ListaTramites.class);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        
         int gpx = 0,gpy = 0;
+        
+        
+    
         
         for(Sucursal s : ObjSucursales.ListaSucursales){
             
@@ -138,22 +145,24 @@ public class SucursalesEstacionesViewController extends Controller implements In
                     caja.setStyle("-fx-border-color: blue; -fx-padding: 10;");
 
                     Label titulo = new Label(e.getNombre());
-                    caja.getChildren().add(titulo);
                     
-                    // Mostrar trámites activos ya asignados a esta estación
-                    if(e.getTramites() != null && tramitesActivos != null){
-                        for(Tramite t : e.getTramites()){
-                            boolean esActivo = tramitesActivos.ListaTramites.stream()
-                                .anyMatch(ta -> ta.getNombre().equals(t.getNombre()) && ta.isActivo());
-                            
-                            if(esActivo){
-                                Label labelTramite = new Label(t.getNombre());
-                                labelTramite.setStyle("-fx-border-color: green; -fx-padding: 5;");
-                                caja.getChildren().add(labelTramite);
-                            }
-                        }
+                    if(e.isPreferencial()){
+                        
+                        titulo.setText(e.getNombre() + " - Pref");
                     }
-
+                    
+                    
+                    caja.getChildren().add(titulo);
+                    for(Tramite t : e.getTramites()){
+                
+                        Label nuevo = new Label(t.getNombre());
+                        nuevo.setStyle("-fx-border-color: green; -fx-padding: 5;");
+                        
+                        hacerDraggableEnEstaciones(nuevo, t, e, caja);
+                        
+                        caja.getChildren().add(nuevo);
+                    }
+                    
                     hacerDroppable(caja, e);
                     
                     gpEstaciones.add(caja, gpy, gpx);
@@ -166,6 +175,21 @@ public class SucursalesEstacionesViewController extends Controller implements In
                 }
             }
         }
+        
+        gpEstaciones.getColumnConstraints().clear();
+        for (int i = 0; i < 4; i++) {
+            ColumnConstraints colConst = new ColumnConstraints();
+            colConst.setPercentWidth(100.0 / 4);
+            gpEstaciones.getColumnConstraints().add(colConst);
+        }
+        
+        gpx++;
+        gpEstaciones.getRowConstraints().clear();
+        for (int i = 0; i < gpx; i++) {
+            RowConstraints rowConst = new RowConstraints();
+            rowConst.setPercentHeight(100.0 / gpx);
+            gpEstaciones.getRowConstraints().add(rowConst);
+        }
     }
     
     private void hacerDraggable(Label label, Tramite tramite){
@@ -177,6 +201,25 @@ public class SucursalesEstacionesViewController extends Controller implements In
             
             db.setContent(content);
             tramiteArrastrado = tramite;
+            tramiteArrastradoEliminar = null;
+            event.consume();
+        });
+    }
+    
+    private void hacerDraggableEnEstaciones(Label label, Tramite tramite, Estacion estacion, VBox caja){
+        label.setOnDragDetected(event->{
+            Dragboard db = label.startDragAndDrop(TransferMode.MOVE);
+            
+            ClipboardContent content = new ClipboardContent();
+            content.putString(tramite.getNombre());
+            
+            db.setContent(content);
+            tramiteArrastradoEliminar = tramite;
+            estacionEliminar = estacion;
+            vBoxEliminar = caja;
+            labelTramiteEliminar = label;
+            
+            tramiteArrastrado = null;
             event.consume();
         });
     }
@@ -192,10 +235,14 @@ public class SucursalesEstacionesViewController extends Controller implements In
         caja.setOnDragDropped(event->{
             boolean success = false;
             if(tramiteArrastrado != null){
-                if(!estacion.getTramites().contains(tramiteArrastrado)){
+                if(!estacion.getTramites().stream().filter(o -> o.getNombre().equals(tramiteArrastrado.getNombre())).findFirst().isPresent()){
                 estacion.getTramites().add(tramiteArrastrado);
+                
                 Label nuevo = new Label(tramiteArrastrado.getNombre());
                 nuevo.setStyle("-fx-border-color: green; -fx-padding: 5;");
+                
+                hacerDraggableEnEstaciones(nuevo, tramiteArrastrado, estacion, caja);
+                
                 caja.getChildren().add(nuevo);
                 success = true;
                 }
@@ -204,26 +251,39 @@ public class SucursalesEstacionesViewController extends Controller implements In
             event.consume();
         });
     }
+    
+    private void hacerDroppableEnTramites(VBox caja){
+        caja.setOnDragOver(event->{
+           if(event.getGestureSource() != caja && event.getDragboard().hasString()) {
+               event.acceptTransferModes(TransferMode.MOVE);
+           }
+           event.consume();
+        });
+        
+        caja.setOnDragDropped(event->{
+            boolean success = false;
+            if(tramiteArrastradoEliminar != null){
+                
+                estacionEliminar.getTramites().remove(tramiteArrastradoEliminar);
+                vBoxEliminar.getChildren().remove(labelTramiteEliminar);
+                success = true;                
+            }
+            event.setDropCompleted(success);
+            event.consume();
+        });
+    }
 
     @FXML
     private void onActionBtnGuardarTramiteEstacion(ActionEvent event) {
+        
         if(ObjSucursales.guardarJason()){
             
             new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(),
                 "Los trámites se guardaron correctamente en estaciones.");
-            KioscoController kioscoController = (KioscoController) AppContext.getInstance().get("KioscoController");
-            if(kioscoController != null){
-                kioscoController.recargarTramites();
-            }
+            
         }else{
             new Mensaje().showModal(Alert.AlertType.ERROR, "", getStage(),
                 "Error al guardar trámites en estaciones.");
         }
-    }
-    
-    
-    public void recargarDatos(){
-        pintarTramites();
-        pintarEstaciones();
     }
 }

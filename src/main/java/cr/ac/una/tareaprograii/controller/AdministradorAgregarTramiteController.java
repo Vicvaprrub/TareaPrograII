@@ -139,10 +139,6 @@ public class AdministradorAgregarTramiteController extends Controller implements
             AdministradorTramitesController adminController = (AdministradorTramitesController) AppContext.getInstance().get("AdministradorTramitesController");
             if(adminController!= null){
                 adminController.recargarTramites();
-            }
-            SucursalesEstacionesViewController sucursalesController= (SucursalesEstacionesViewController) AppContext.getInstance().get("SucursalesEstacionesViewController");
-            if(sucursalesController != null){
-                sucursalesController.recargarDatos();
             } 
             KioscoController kioscoController = (KioscoController) AppContext.getInstance().get("KioscoController");
             if(kioscoController != null){
