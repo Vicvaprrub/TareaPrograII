@@ -8,13 +8,13 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="500.0" prefWidth="900.0" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.AdministradorController">
+<BorderPane prefHeight="750.0" prefWidth="900.0" styleClass="admin-root" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.AdministradorController">
    <top>
-      <HBox alignment="CENTER_LEFT" spacing="5.0" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER_LEFT" prefHeight="10.0" prefWidth="900.0" spacing="5.0" styleClass="admin-topbar" BorderPane.alignment="CENTER">
          <children>
             <VBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" prefHeight="30.0" prefWidth="370.0" HBox.hgrow="ALWAYS">
                <children>
-                  <Button fx:id="btnRegresar" mnemonicParsing="false" onAction="#onActionBtnRegresar" text="Regresar" />
+                  <Button fx:id="btnRegresar" mnemonicParsing="false" onAction="#onActionBtnRegresar" styleClass="admin-back-button" text="Regresar" />
                </children>
             </VBox>
             <VBox maxWidth="1.7976931348623157E308" prefHeight="30.0" prefWidth="502.0" HBox.hgrow="ALWAYS">
@@ -36,15 +36,15 @@
       </VBox>
    </center>
    <left>
-      <VBox alignment="CENTER" prefHeight="449.0" prefWidth="194.0" spacing="10.0" BorderPane.alignment="CENTER">
+      <VBox alignment="CENTER" prefHeight="449.0" prefWidth="194.0" spacing="10.0" styleClass="admin-sidebar" BorderPane.alignment="CENTER">
          <children>
             <Label fx:id="lbNombreEmpresa" text="Nombre" />
             <ImageView fx:id="imgvLogo" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" />
-            <Button fx:id="btnPEmpresa" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onActionBtnEmpresa" text="Parámetros de la empresa" />
-            <Button fx:id="btnRClientes" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onActionBtnRClientes" text="Registro de clientes" />
-            <Button fx:id="btnTramites" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onActionBtnTramites" text="Trámites" />
-            <Button fx:id="btnSucursales" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onActionBtnSucursales" text="Sucursales" />
-            <Button fx:id="btnIndicadores" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onActionBtnIndicadores" text="Indicadores" />
+            <Button fx:id="btnPEmpresa" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onActionBtnEmpresa" styleClass="admin-nav-button" text="Parámetros de la empresa" />
+            <Button fx:id="btnRClientes" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onActionBtnRClientes" styleClass="admin-nav-button" text="Registro de clientes" />
+            <Button fx:id="btnTramites" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onActionBtnTramites" styleClass="admin-nav-button" text="Trámites" />
+            <Button fx:id="btnSucursales" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onActionBtnSucursales" styleClass="admin-nav-button" text="Sucursales" />
+            <Button fx:id="btnIndicadores" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onActionBtnIndicadores" styleClass="admin-nav-button" text="Indicadores" />
          </children>
          <padding>
             <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />

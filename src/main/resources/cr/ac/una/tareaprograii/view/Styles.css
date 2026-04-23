@@ -1,19 +1,444 @@
 /*
- * Empty Stylesheet file.
+ * Estilos para Administrador Indicadores
  */
 
-/*.button {
-    -fx-background-color: #08014a;
-    -fx-background-radius: 5;
-    -fx-text-fill: white;
+.root {
+    -fx-font-family: "Segoe UI", "Tahoma", sans-serif;
+}
+
+.text-fill {
+    -fx-text-fill: #d5e8ff;
     -fx-font-weight: bold;
 }
 
-.root{
-    -fx-background-color: linear-gradient(#020233, #000000);
+/* ========== Subvistas Admin/Funcionarios ========== */
+.module-content-root {
+    -fx-background-color: linear-gradient(to bottom right, rgba(8, 20, 72, 0.88) 0%, rgba(3, 8, 28, 0.9) 100%);
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(128, 172, 255, 0.28);
+    -fx-border-radius: 14;
 }
 
-.text-fill{
-    -fx-text-fill: white;
-}*/
+.module-content-root .label {
+    -fx-text-fill: #dbe8ff;
+}
 
+.module-content-root .button,
+.module-content-root .mfx-button {
+    -fx-background-color: linear-gradient(to bottom, #23399f 0%, #16266f 100%);
+    -fx-text-fill: #f6f9ff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: rgba(164, 199, 255, 0.62);
+    -fx-cursor: hand;
+}
+
+.module-content-root .button:hover,
+.module-content-root .mfx-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #2f4cbd 0%, #1d328f 100%);
+}
+
+.module-content-root .text-field,
+.module-content-root .password-field,
+.module-content-root .text-area,
+.module-content-root .combo-box,
+.module-content-root .mfx-text-field,
+.module-content-root .mfx-password-field,
+.module-content-root .mfx-date-picker {
+    -fx-background-color: rgba(233, 243, 255, 0.97);
+    -fx-background-radius: 10;
+    -fx-border-color: #7eabeb;
+    -fx-border-radius: 10;
+}
+
+.module-content-root .table-view {
+    -fx-background-color: rgba(9, 22, 68, 0.7);
+    -fx-control-inner-background: rgba(12, 28, 84, 0.82);
+    -fx-table-cell-border-color: rgba(141, 185, 255, 0.2);
+    -fx-text-background-color: #e8f2ff;
+}
+
+.module-content-root .table-view .column-header-background {
+    -fx-background-color: rgba(22, 46, 116, 0.9);
+}
+
+.module-content-root .table-view .column-header,
+.module-content-root .table-view .column-header .label {
+    -fx-text-fill: #f4f8ff;
+    -fx-font-weight: bold;
+}
+
+/* ========== Modales Kiosco ========== */
+.kiosco-content-root {
+    -fx-background-color: linear-gradient(to bottom right, #083a79 0%, #031128 100%);
+    -fx-background-radius: 12;
+    -fx-border-color: rgba(156, 198, 255, 0.4);
+    -fx-border-radius: 12;
+}
+
+.kiosco-content-root .label {
+    -fx-text-fill: #eaf3ff;
+    -fx-font-weight: bold;
+}
+
+.kiosco-content-root .button,
+.kiosco-content-root .mfx-button {
+    -fx-background-color: linear-gradient(to bottom, #2f80d2 0%, #1c4f8f 100%);
+    -fx-text-fill: #f8fbff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #9fc9ff;
+    -fx-cursor: hand;
+}
+
+.kiosco-content-root .button:hover,
+.kiosco-content-root .mfx-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #3c94ea 0%, #255fa8 100%);
+}
+
+.kiosco-content-root .text-field,
+.kiosco-content-root .password-field,
+.kiosco-content-root .mfx-text-field,
+.kiosco-content-root .mfx-password-field {
+    -fx-background-color: rgba(235, 245, 255, 0.96);
+    -fx-border-color: #6ea4e6;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+/* ========== Administrador ========== */
+.admin-root {
+    -fx-background-color: linear-gradient(to bottom right, #040236 0%, #01010f 100%);
+}
+
+.admin-topbar {
+    -fx-background-color: rgba(12, 19, 78, 0.78);
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(121, 171, 255, 0.35);
+    -fx-border-radius: 14;
+}
+
+.admin-sidebar {
+    -fx-background-color: rgba(9, 18, 61, 0.84);
+    -fx-background-radius: 16;
+    -fx-border-color: rgba(111, 159, 255, 0.28);
+    -fx-border-radius: 16;
+}
+
+.admin-root .label {
+    -fx-text-fill: #dbe8ff;
+}
+
+.admin-nav-button,
+.admin-back-button {
+    -fx-background-color: linear-gradient(to bottom, #1f2f8f 0%, #111c63 100%);
+    -fx-text-fill: #f6f9ff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: rgba(161, 196, 255, 0.6);
+    -fx-cursor: hand;
+}
+
+.admin-nav-button:hover,
+.admin-back-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #2a3ea8 0%, #172879 100%);
+}
+
+/* ========== Funcionarios ========== */
+.func-root {
+    -fx-background-color: linear-gradient(to bottom right, #040236 0%, #000000 100%);
+}
+
+.func-sidebar {
+    -fx-background-color: rgba(11, 21, 77, 0.85);
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(136, 177, 255, 0.35);
+    -fx-border-radius: 14;
+}
+
+.func-root .label {
+    -fx-text-fill: #e2edff;
+}
+
+.func-title {
+    -fx-font-size: 22;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f4f8ff;
+}
+
+.func-nav-button,
+.func-back-button {
+    -fx-background-color: linear-gradient(to bottom, #203495 0%, #14226e 100%);
+    -fx-text-fill: #f8fbff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: rgba(164, 198, 255, 0.64);
+    -fx-cursor: hand;
+}
+
+.func-nav-button:hover,
+.func-back-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #2c44b2 0%, #1b2e83 100%);
+}
+
+/* ========== Kiosco Cliente ========== */
+.kiosco-root {
+    -fx-background-color: linear-gradient(to bottom right, #052751 0%, #010a18 100%);
+}
+
+.kiosco-shell {
+    -fx-background-color: linear-gradient(to bottom, rgba(4, 33, 73, 0.75) 0%, rgba(4, 17, 43, 0.86) 100%);
+    -fx-background-radius: 18;
+    -fx-border-color: rgba(156, 195, 255, 0.32);
+    -fx-border-radius: 18;
+}
+
+.kiosco-header {
+    -fx-background-color: rgba(5, 44, 94, 0.58);
+    -fx-background-radius: 12;
+}
+
+.kiosco-root .label {
+    -fx-text-fill: #e8f2ff;
+    -fx-font-size: 16;
+    -fx-font-weight: bold;
+}
+
+.kiosco-input {
+    -fx-background-color: rgba(235, 245, 255, 0.95);
+    -fx-border-color: #6ea4e6;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+}
+
+.kiosco-main-action {
+    -fx-background-color: linear-gradient(to bottom, #2f80d2 0%, #1c4f8f 100%);
+    -fx-text-fill: #f8fbff;
+    -fx-font-weight: bold;
+    -fx-font-size: 15;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #9fc9ff;
+    -fx-cursor: hand;
+}
+
+.kiosco-main-action:hover {
+    -fx-background-color: linear-gradient(to bottom, #3c94ea 0%, #255fa8 100%);
+}
+
+.kiosco-pref-action,
+.kiosco-back-button {
+    -fx-background-color: rgba(17, 58, 112, 0.9);
+    -fx-text-fill: #f7fbff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: rgba(170, 206, 255, 0.58);
+    -fx-cursor: hand;
+}
+
+.kiosco-pref-action:hover,
+.kiosco-back-button:hover {
+    -fx-background-color: rgba(24, 74, 139, 0.94);
+}
+
+/* ========== PieChart Estilos ========== */
+.pie-chart {
+    -fx-start-angle: 0;
+    -fx-font-size: 10;
+}
+
+/* Contenedor del título */
+.pie-chart:labeled .chart-title {
+    -fx-text-fill: #000000;
+    -fx-font-size: 14;
+    -fx-font-weight: bold;
+}
+
+/* Etiquetas dentro del pie (nombres y valores) */
+.pie-label {
+    -fx-text-fill: #000000;
+    -fx-font-size: 11;
+    -fx-font-weight: bold;
+    -fx-padding: 2;
+}
+
+/* Leyenda del gráfico (muestra los nombres) */
+.chart-legend {
+    -fx-padding: 8;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1;
+    -fx-background-color: #ffffff;
+    -fx-font-size: 9;
+    -fx-max-width: 600;
+    -fx-wrap-text: true;
+}
+
+.chart-legend-item {
+    -fx-text-fill: #000000;
+    -fx-font-size: 9;
+    -fx-padding: 1;
+    -fx-wrap-text: true;
+    -fx-text-alignment: left;
+}
+
+.chart-legend-item-symbol {
+    -fx-padding: 1;
+}
+
+/* ========== BarChart Estilos ========== */
+.bar-chart {
+    -fx-padding: 10;
+}
+
+.bar-chart:labeled .chart-title {
+    -fx-text-fill: #000000;
+    -fx-font-size: 14;
+    -fx-font-weight: bold;
+}
+
+/* Ejes */
+.axis {
+    -fx-text-fill: #000000;
+    -fx-font-size: 8;
+    -fx-padding: 2;
+}
+
+.axis-label {
+    -fx-text-fill: #000000;
+    -fx-font-size: 8;
+    -fx-label-padding: 2;
+    -fx-wrap-text: true;
+    -fx-padding: 0;
+}
+
+.axis-tick-mark {
+    -fx-stroke: #999999;
+    -fx-stroke-width: 0.5;
+}
+
+.chart-horizontal-grid-lines {
+    -fx-stroke: #dddddd;
+    -fx-stroke-width: 0.5;
+}
+
+.chart-vertical-grid-lines {
+    -fx-stroke: #dddddd;
+    -fx-stroke-width: 0.5;
+}
+
+/* Barras */
+.chart-bar {
+    -fx-padding: 2;
+}
+
+.chart-pie-label {
+    -fx-fill: #000000;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.axis-thick-label {
+    -fx-fill: #000000;
+    -fx-font-size: 8px;
+    -fx-padding: 0;
+}
+
+/* Estilos específicos para CategoryAxis (etiquetas del eje Y en gráfico horizontal) */
+.category-axis .axis-label {
+    -fx-font-size: 8;
+    -fx-text-alignment: left;
+    -fx-padding: 1;
+}
+
+.category-axis .axis-tick-label {
+    -fx-font-size: 8;
+}
+
+/* ========== Proyeccion Estilos ========== */
+.proyeccion-root {
+    -fx-background-color: linear-gradient(to bottom right, #032048 0%, #010a19 100%);
+}
+
+.proyeccion-titulo {
+    -fx-font-size: 34;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e8f3ff;
+}
+
+.proyeccion-subtitulo {
+    -fx-font-size: 18;
+    -fx-font-weight: bold;
+    -fx-text-fill: #cae3ff;
+}
+
+.proyeccion-actual-card {
+    -fx-background-color: linear-gradient(to bottom, rgba(7, 41, 86, 0.92) 0%, rgba(4, 25, 54, 0.95) 100%);
+    -fx-background-radius: 18;
+    -fx-border-color: rgba(163, 203, 255, 0.52);
+    -fx-border-width: 2;
+    -fx-border-radius: 18;
+    -fx-max-width: 860;
+}
+
+.proyeccion-actual-numero {
+    -fx-font-size: 76;
+    -fx-font-weight: 800;
+    -fx-text-fill: #f2f8ff;
+}
+
+.proyeccion-actual-detalle {
+    -fx-font-size: 22;
+    -fx-text-fill: #d7eaff;
+}
+
+.proyeccion-historial-card {
+    -fx-background-color: rgba(8, 38, 80, 0.8);
+    -fx-background-radius: 16;
+    -fx-border-color: rgba(143, 189, 255, 0.45);
+    -fx-border-width: 1.5;
+    -fx-border-radius: 16;
+}
+
+.proyeccion-chip {
+    -fx-background-color: linear-gradient(to bottom, #2a63a7 0%, #17437a 100%);
+    -fx-background-radius: 14;
+    -fx-border-color: #90bcf5;
+    -fx-border-radius: 14;
+    -fx-min-width: 165;
+    -fx-pref-width: 165;
+    -fx-min-height: 56;
+}
+
+.proyeccion-chip-text {
+    -fx-font-size: 28;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f2f8ff;
+}
+
+.proyeccion-ticker-viewport {
+    -fx-background-color: #020f28;
+    -fx-border-color: #214f8f;
+    -fx-border-width: 1 0 0 0;
+}
+
+.proyeccion-ticker-text {
+    -fx-font-size: 22;
+    -fx-font-weight: bold;
+    -fx-text-fill: #edf6ff;
+}
+
+.proyeccion-regresar {
+    -fx-background-color: linear-gradient(to bottom, #275da1 0%, #183f72 100%);
+    -fx-text-fill: #f6fbff;
+    -fx-font-size: 14;
+    -fx-font-weight: bold;
+    -fx-border-color: rgba(164, 200, 255, 0.72);
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}

@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="445.0" prefWidth="700.0" spacing="15.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.AdministradorParametrosController">
+<VBox alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="445.0" prefWidth="700.0" spacing="15.0" styleClass="module-content-root" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.AdministradorParametrosController">
    <children>
       <Label text="Parámetros de la Empresa" />
       <VBox alignment="CENTER" spacing="5.0">
@@ -28,6 +28,12 @@
             <TextArea fx:id="taFunciones" maxWidth="1.7976931348623157E308" prefHeight="100.0" prefWidth="200.0" promptText="Describa las principales funciones..." text="Describa las principales funciones..." wrapText="true" VBox.vgrow="ALWAYS" />
          </children>
       </VBox>
+      <VBox prefHeight="200.0" prefWidth="100.0" spacing="5.0">
+         <children>
+            <Label text="Texto de cinta para proyección" />
+            <MFXTextField fx:id="txfTextoCinta" maxWidth="1.7976931348623157E308" promptText="Texto que se desplazará en la pantalla de proyección" />
+         </children>
+      </VBox>
       <VBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="100.0" spacing="15.0">
          <children>
             <Label text="Logo de la empresa" />
@@ -43,6 +49,18 @@
          <children>
             <Label text="PIN de administrador" />
             <MFXPasswordField fx:id="pswPin" maxWidth="1.7976931348623157E308" />
+         </children>
+      </VBox>
+      <VBox prefHeight="200.0" prefWidth="100.0" spacing="5.0">
+         <children>
+            <Label text="Sucursal actual" />
+            <MFXTextField fx:id="txfSucursalActual" maxWidth="1.7976931348623157E308" />
+         </children>
+      </VBox>
+      <VBox prefHeight="200.0" prefWidth="100.0" spacing="5.0">
+         <children>
+            <Label text="Estación actual" />
+            <MFXTextField fx:id="txfEstacionActual" maxWidth="1.7976931348623157E308" />
          </children>
       </VBox>
       <HBox alignment="CENTER" spacing="10.0">

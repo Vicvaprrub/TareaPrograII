@@ -4,10 +4,16 @@
  */
 package cr.ac.una.tareaprograii.controller;
 
+import com.google.gson.Gson;
 import cr.ac.una.tareaprograii.model.Ficha;
+import cr.ac.una.tareaprograii.model.ParametrosEmpresa;
 import cr.ac.una.tareaprograii.util.FlowController;
 import cr.ac.una.tareaprograii.util.GeneradorColaFichas;
+import cr.ac.una.tareaprograii.util.GeneradorPDFs;
 import cr.ac.una.tareaprograii.util.Mensaje;
+import cr.ac.una.tareaprograii.util.AudioSequencePlayer;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import io.github.palexdev.materialfx.controls.MFXButton;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -40,6 +46,7 @@ public class FuncionariosFichasController extends Controller implements Initiali
     private MFXButton btnLlamarEspecifico;
     
     private GeneradorColaFichas colaFichas;
+    private final AudioSequencePlayer audioSequencePlayer = new AudioSequencePlayer();
 
     /**
      * Initializes the controller class.
@@ -47,6 +54,7 @@ public class FuncionariosFichasController extends Controller implements Initiali
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         colaFichas = GeneradorColaFichas.getInstance();
+        configurarContextoAtencion();
         actualizarUltimaFicha();
     }    
     
@@ -60,7 +68,8 @@ public class FuncionariosFichasController extends Controller implements Initiali
         Ficha ficha = colaFichas.obtenerSiguiente();
         if(ficha != null){
             actualizarUltimaFicha();
-            new Mensaje().showModal(Alert.AlertType.INFORMATION, "Ficha llamada", getStage(), "Ficha #" + ficha.getNumero() + " - " + ficha.getCliente().getNombre());
+            reproducirAudioFicha(ficha);
+            new Mensaje().showModal(Alert.AlertType.INFORMATION, "Ficha llamada", getStage(), "Ficha " + GeneradorPDFs.obtenerCodigoFicha(ficha) + " - " + ficha.getCliente().getNombre());
         }
         else{
             new Mensaje().showModal(Alert.AlertType.WARNING, "Sin fichas", getStage(), "No hay fichas en espera");
@@ -72,7 +81,8 @@ public class FuncionariosFichasController extends Controller implements Initiali
         colaFichas.repetirUltimaFicha();
         Ficha ficha = colaFichas.getUltimaFichaLlamada();
         if(ficha != null){
-            new Mensaje().showModal(Alert.AlertType.INFORMATION, "Ficha repetida", getStage(), "Ficha #"+ ficha.getNumero() + " repetida");
+            reproducirAudioFicha(ficha);
+            new Mensaje().showModal(Alert.AlertType.INFORMATION, "Ficha repetida", getStage(), "Ficha " + GeneradorPDFs.obtenerCodigoFicha(ficha) + " repetida");
         }
         else{
             new Mensaje().showModal(Alert.AlertType.WARNING, "Sin ficha", getStage(), "No hay ficha anterior para repetir");
@@ -84,7 +94,8 @@ public class FuncionariosFichasController extends Controller implements Initiali
         Ficha ficha =colaFichas.obtenerPreferencial();
         if(ficha != null){
             actualizarUltimaFicha();
-            new Mensaje().showModal(Alert.AlertType.INFORMATION, "Ficha preferencial llamada", getStage(), "Ficha #"+ ficha.getNumero() + " - " + ficha.getCliente().getNombre());
+            reproducirAudioFicha(ficha);
+            new Mensaje().showModal(Alert.AlertType.INFORMATION, "Ficha preferencial llamada", getStage(), "Ficha " + GeneradorPDFs.obtenerCodigoFicha(ficha) + " - " + ficha.getCliente().getNombre());
         }
         else{
             new Mensaje().showModal(Alert.AlertType.WARNING, "Sin fichas preferenciales", getStage(), "No hay fichas preferenciales en espera");
@@ -104,7 +115,7 @@ public class FuncionariosFichasController extends Controller implements Initiali
     private void actualizarUltimaFicha(){
         Ficha ultima = colaFichas.getUltimaFichaLlamada();
         if(ultima!= null){
-            lblUltimaFicha.setText("#"+ultima.getNumero());
+            lblUltimaFicha.setText(GeneradorPDFs.obtenerCodigoFicha(ultima));
         }
         else{
             lblUltimaFicha.setText("Ninguna");
@@ -113,5 +124,40 @@ public class FuncionariosFichasController extends Controller implements Initiali
     
     private void reproducirAudio(String texto){
         System.out.println("Audio: " + texto);
+    }
+
+    private void reproducirAudioFicha(Ficha ficha){
+        audioSequencePlayer.reproducirCodigoFicha(GeneradorPDFs.obtenerCodigoFicha(ficha));
+    }
+
+    private void configurarContextoAtencion(){
+        try {
+            String content = Files.readString(Path.of("parametros.json"));
+            Gson gson = new Gson();
+            ParametrosEmpresa parametros = gson.fromJson(content, ParametrosEmpresa.class);
+            String sucursalActual = normalizarTexto(parametros != null ? parametros.getSucursalActual() : null);
+            String estacionActual = normalizarTexto(parametros != null ? parametros.getEstacionActual() : null);
+
+            if(sucursalActual != null || estacionActual != null){
+                if(sucursalActual != null && estacionActual != null){
+                    lblNombreEstación.setText(sucursalActual + " - " + estacionActual);
+                } else if(estacionActual != null){
+                    lblNombreEstación.setText(estacionActual);
+                }
+                colaFichas.setContextoAtencion(sucursalActual, estacionActual);
+            } else {
+                colaFichas.setContextoAtencion(null, normalizarTexto(lblNombreEstación.getText()));
+            }
+        } catch (Exception e) {
+            colaFichas.setContextoAtencion(null, normalizarTexto(lblNombreEstación.getText()));
+        }
+    }
+
+    private String normalizarTexto(String texto){
+        if(texto == null){
+            return null;
+        }
+        String limpio = texto.trim();
+        return limpio.isEmpty() ? null : limpio;
     }
 }

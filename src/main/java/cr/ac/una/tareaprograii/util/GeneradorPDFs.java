@@ -36,6 +36,29 @@ import java.util.TreeMap;
  */
 public class GeneradorPDFs {
     private static final String CONTADOR_FILE = "fichas_contador.json";
+
+    public static String obtenerCodigoFicha(Ficha ficha){
+        if(ficha == null){
+            return "--";
+        }
+        String nombreTramite = ficha.getTramite() != null ? ficha.getTramite().getNombre() : null;
+        return formatearCodigoFicha(nombreTramite, ficha.getNumero());
+    }
+
+    public static String formatearCodigoFicha(String nombreTramite, int numero){
+        String prefijo = "F";
+        String nombreNormalizado = nombreTramite != null ? nombreTramite.trim() : null;
+        if(nombreNormalizado != null && !nombreNormalizado.isEmpty()){
+            try {
+                prefijo = obtenerPrefijo(nombreNormalizado);
+            } catch (Exception e) {
+                prefijo = nombreNormalizado.substring(0, 1).toUpperCase();
+            }
+        }
+        int numeroNormalizado = Math.floorMod(numero, 100);
+        return String.format("%s%02d", prefijo, numeroNormalizado);
+    }
+
     public static Ficha generarFichaPreferencial(String cedula, String nombreCliente, String nombreTramite, boolean preferencial) throws IOException{
         ParametrosEmpresa parametros = cargarParametros();
         if(parametros == null){
@@ -103,6 +126,9 @@ public class GeneradorPDFs {
     }
     
     private static String obtenerPrefijo(String nombreTramite) throws IOException{
+        if(nombreTramite == null || nombreTramite.isBlank()){
+            return "F";
+        }
         try {
             String content = Files.readString(Path.of("tramites.json"));
             Gson gson = new Gson();

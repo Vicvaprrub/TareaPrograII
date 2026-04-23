@@ -11,8 +11,11 @@ package cr.ac.una.tareaprograii.model;
 public class ParametrosEmpresa {
     public String Nombre;
     public String Funciones;
+    public String TextoCintaProyeccion;
     public String RutaLogo;
     public String PinAdministrador;
+    public String SucursalActual;
+    public String EstacionActual;
     
     public ParametrosEmpresa(){}
 
@@ -21,6 +24,30 @@ public class ParametrosEmpresa {
         this.Funciones=Funciones;
         this.RutaLogo=RutaLogo;
         this.PinAdministrador=PinAdministrador;
+    }
+
+    public String getTextoCintaProyeccion() {
+        return TextoCintaProyeccion;
+    }
+
+    public void setTextoCintaProyeccion(String TextoCintaProyeccion) {
+        this.TextoCintaProyeccion = TextoCintaProyeccion;
+    }
+
+    public String getSucursalActual() {
+        return SucursalActual;
+    }
+
+    public void setSucursalActual(String SucursalActual) {
+        this.SucursalActual = SucursalActual;
+    }
+
+    public String getEstacionActual() {
+        return EstacionActual;
+    }
+
+    public void setEstacionActual(String EstacionActual) {
+        this.EstacionActual = EstacionActual;
     }
 
     public String getFunciones() {

@@ -6,6 +6,8 @@ package cr.ac.una.tareaprograii.controller;
 
 import cr.ac.una.tareaprograii.model.Ficha;
 import cr.ac.una.tareaprograii.util.GeneradorColaFichas;
+import cr.ac.una.tareaprograii.util.AudioSequencePlayer;
+import cr.ac.una.tareaprograii.util.GeneradorPDFs;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
@@ -38,6 +40,7 @@ public class TablaClientesEnEsperaController extends Controller implements Initi
     private TableColumn<Ficha, Boolean> colPreferencial;
     
     private GeneradorColaFichas colaFichas;
+    private final AudioSequencePlayer audioSequencePlayer = new AudioSequencePlayer();
 
     /**
      * Initializes the controller class.
@@ -87,6 +90,9 @@ public class TablaClientesEnEsperaController extends Controller implements Initi
                 Ficha fichaSeleccionada = tvFichasPendientes.getSelectionModel().getSelectedItem();
                 if(fichaSeleccionada != null){
                     Ficha fichaObtenida = colaFichas.obtenerPorNumero((fichaSeleccionada.getNumero()));
+                    if(fichaObtenida != null){
+                        audioSequencePlayer.reproducirCodigoFicha(GeneradorPDFs.obtenerCodigoFicha(fichaObtenida));
+                    }
                     System.out.println("DEBUG - Ficha obtenida: "+ (fichaObtenida != null ? fichaObtenida.getNumero() : "null"));
                     Stage stage = (Stage) tvFichasPendientes.getScene().getWindow();
                     stage.close();
