@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="445.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.AdministradorSucursalesController">
+<BorderPane prefHeight="445.0" prefWidth="700.0" styleClass="module-content-root" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.AdministradorSucursalesController">
    <left>
       <VBox prefHeight="446.0" prefWidth="140.0" spacing="5.0" BorderPane.alignment="CENTER">
          <children>

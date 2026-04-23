@@ -49,13 +49,13 @@ public class AdministradorParametrosController extends Controller implements Ini
     @FXML
     private TextArea taFunciones;
     @FXML
+    private MFXTextField txfTextoCinta;
+    @FXML
     private HBox logoContainerPanel;
     @FXML
     private ImageView imgLogo;
     @FXML
     private MFXButton btnSeleccionarLogo;
-    @FXML
-    private MFXTextField txfPin;
    
     @FXML
     private MFXButton btnCancelar;
@@ -92,8 +92,8 @@ public class AdministradorParametrosController extends Controller implements Ini
             if(ObjParametro != null){
             txfNombreEmpresa.setText(ObjParametro.getNombre() != null ? ObjParametro.getNombre() : "");
             taFunciones.setText(ObjParametro.getFunciones() != null ? ObjParametro.getFunciones() : "");
+            txfTextoCinta.setText(ObjParametro.getTextoCintaProyeccion() != null ? ObjParametro.getTextoCintaProyeccion() : "");
             pswPin.setText(ObjParametro.getPinAdministrador() != null ? ObjParametro.getPinAdministrador() : "");
-            txfPin.setText(ObjParametro.getPinAdministrador() != null ? ObjParametro.getPinAdministrador() : "");
             txfSucursalActual.setText(ObjParametro.getSucursalActual() != null ? ObjParametro.getSucursalActual() : "");
             txfEstacionActual.setText(ObjParametro.getEstacionActual() != null ? ObjParametro.getEstacionActual() : "");
             rutaLogoSeleccionado = ObjParametro.getRutaLogo();
@@ -196,6 +196,7 @@ public class AdministradorParametrosController extends Controller implements Ini
             // Si todas las validaciones pasaron, proceder a guardar
             ObjParametro.setNombre(txfNombreEmpresa.getText());
             ObjParametro.setFunciones(taFunciones.getText());
+            ObjParametro.setTextoCintaProyeccion(txfTextoCinta.getText() != null ? txfTextoCinta.getText().trim() : "");
             ObjParametro.setRutaLogo(rutaLogoSeleccionado);
             ObjParametro.setPinAdministrador(pin);
             ObjParametro.setSucursalActual(sucursalActual);
