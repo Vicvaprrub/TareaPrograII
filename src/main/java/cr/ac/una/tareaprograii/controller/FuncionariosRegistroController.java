@@ -279,9 +279,9 @@ public class FuncionariosRegistroController extends Controller implements Initia
             }
             
             String cedula = txfCedula.getText().trim();
-
+             //valida si ya una cedula está en el sistema
             for (Cliente c : ObjCliente.ListaClientes) {
-                // Si estás editando, ignora el mismo objeto
+                // ignora si se está editando
                 if (clienteEditando != null && c == clienteEditando) {
                     continue;
                 }
