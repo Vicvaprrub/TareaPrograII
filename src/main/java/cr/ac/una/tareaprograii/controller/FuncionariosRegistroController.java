@@ -125,8 +125,9 @@ public class FuncionariosRegistroController extends Controller implements Initia
             filtrarClientes(newValue);
         });
         //Formato para textfields de nombre y edad
+        txfCedula.delegateSetTextFormatter(Formato.getInstance().cedulaFormat(20));
         txfNombre.delegateSetTextFormatter(Formato.getInstance().letrasFormat(50));
-        txfEdad.delegateSetTextFormatter(Formato.getInstance().integerFormatMax(110)); 
+        txfEdad.delegateSetTextFormatter(Formato.getInstance().integerFormatEdad(110)); 
 
         try {
             String content = Files.readString(Path.of("clientes.json"));
@@ -275,6 +276,20 @@ public class FuncionariosRegistroController extends Controller implements Initia
             if (rutaFotoSeleccionada == null) {
                 new Mensaje().showModal(Alert.AlertType.ERROR, "", getStage(), "Debe seleccionar una foto.");
                 return;
+            }
+            
+            String cedula = txfCedula.getText().trim();
+
+            for (Cliente c : ObjCliente.ListaClientes) {
+                // Si estás editando, ignora el mismo objeto
+                if (clienteEditando != null && c == clienteEditando) {
+                    continue;
+                }
+
+                if (c.getCedula().equals(cedula)) {
+                    new Mensaje().showModal(Alert.AlertType.ERROR, "", getStage(), "Ya existe un cliente con esa cédula.");
+                    return;
+                }
             }
             
             if (clienteEditando != null) {

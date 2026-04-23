@@ -10,6 +10,7 @@ import cr.ac.una.tareaprograii.util.FlowController;
 import cr.ac.una.tareaprograii.util.Formato;
 import cr.ac.una.tareaprograii.util.Mensaje;
 import io.github.palexdev.materialfx.controls.MFXButton;
+import io.github.palexdev.materialfx.controls.MFXPasswordField;
 import io.github.palexdev.materialfx.controls.MFXTextField;
 import java.io.File;
 import java.io.IOException;
@@ -51,10 +52,11 @@ public class AdministradorParametrosController extends Controller implements Ini
     private ImageView imgLogo;
     @FXML
     private MFXButton btnSeleccionarLogo;
-    @FXML
-    private MFXTextField txfPin;
+   
     @FXML
     private MFXButton btnCancelar;
+    @FXML
+    private MFXPasswordField pswPin;
 
     /**
      * Initializes the controller class.
@@ -69,7 +71,8 @@ public class AdministradorParametrosController extends Controller implements Ini
             }
             return null;
         }));
-        txfPin.delegateSetTextFormatter(Formato.getInstance().integerFormatMax(999999));
+        //Validaciones
+        pswPin.delegateSetTextFormatter(Formato.getInstance().maxLengthFormat(6));
     }    
 
     private void cargarParametros(){
@@ -81,7 +84,7 @@ public class AdministradorParametrosController extends Controller implements Ini
             if(ObjParametro != null){
             txfNombreEmpresa.setText(ObjParametro.getNombre() != null ? ObjParametro.getNombre() : "");
             taFunciones.setText(ObjParametro.getFunciones() != null ? ObjParametro.getFunciones() : "");
-            txfPin.setText(ObjParametro.getPinAdministrador() != null ? ObjParametro.getPinAdministrador() : "");
+            pswPin.setText(ObjParametro.getPinAdministrador() != null ? ObjParametro.getPinAdministrador() : "");
             rutaLogoSeleccionado = ObjParametro.getRutaLogo();
             if(rutaLogoSeleccionado != null && !rutaLogoSeleccionado.isEmpty()){
                 File archivoLogo = new File(rutaLogoSeleccionado);
@@ -112,7 +115,7 @@ public class AdministradorParametrosController extends Controller implements Ini
             new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), "Debe seleccionar un logo.");
             return;
         }
-        String pin = txfPin.getText().trim();
+        String pin = pswPin.getText().trim();
         if(pin.isEmpty()){
             new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), "El PIN de administrador es obligatorio.");
             return;

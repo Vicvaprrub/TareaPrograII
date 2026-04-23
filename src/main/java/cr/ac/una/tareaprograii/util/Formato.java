@@ -95,7 +95,7 @@ public class Formato {
     }
     
     //para la edad nuevo codigo
-    public TextFormatter integerFormatMax(int maxNum) {
+    public TextFormatter integerFormatEdad(Integer maxEdad) {
         TextFormatter numericFormat = new TextFormatter<>(c -> {
 
         if (c.getControlNewText().isEmpty()) {
@@ -109,7 +109,7 @@ public class Formato {
         try {
             int max = Integer.parseInt(c.getControlNewText());
 
-            if (max < 0 || max > maxNum) {
+            if (max < 0 || max > maxEdad) {
                 return null;
             }
 
@@ -172,20 +172,22 @@ public class Formato {
         });
         return letrasFormat;
     }
-
+    //Tuve que cambiar este código ya que generaba problemas si se quería cambiar la clave desde admin/parametros
     public TextFormatter maxLengthFormat(Integer length) {
         TextFormatter maxLengthFormat = new TextFormatter<>(c
                 -> {
             if (c.getControlNewText().isEmpty()) {
                 return c;
             }
+            
+            if (!c.getControlNewText().matches("\\d+")) {
+            return null;
+            }
 
-            if (((TextInputControl) c.getControl()).getLength() >= length && !c.isDeleted()) {
+            if (c.getControlNewText().length() > length ) {
                 return null;
             }
-            if (c.getText().length() > length && !c.isDeleted()) {
-                return null;
-            }
+            
             return c;
         });
         return maxLengthFormat;

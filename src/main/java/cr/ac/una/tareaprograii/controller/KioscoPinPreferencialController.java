@@ -43,7 +43,7 @@ public class KioscoPinPreferencialController extends Controller implements Initi
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         
-        pswClaveFuncionario.delegateSetTextFormatter(Formato.getInstance().integerFormatMax(999999));
+        pswClaveFuncionario.delegateSetTextFormatter(Formato.getInstance().maxLengthFormat(6));
         
         pswClaveFuncionario.addEventFilter(MouseEvent.MOUSE_PRESSED, e -> {
     try {
