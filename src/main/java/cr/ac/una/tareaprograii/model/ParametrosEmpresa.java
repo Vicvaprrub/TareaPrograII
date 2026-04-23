@@ -13,6 +13,8 @@ public class ParametrosEmpresa {
     public String Funciones;
     public String RutaLogo;
     public String PinAdministrador;
+    public String SucursalActual;
+    public String EstacionActual;
     
     public ParametrosEmpresa(){}
 
@@ -21,6 +23,22 @@ public class ParametrosEmpresa {
         this.Funciones=Funciones;
         this.RutaLogo=RutaLogo;
         this.PinAdministrador=PinAdministrador;
+    }
+
+    public String getSucursalActual() {
+        return SucursalActual;
+    }
+
+    public void setSucursalActual(String SucursalActual) {
+        this.SucursalActual = SucursalActual;
+    }
+
+    public String getEstacionActual() {
+        return EstacionActual;
+    }
+
+    public void setEstacionActual(String EstacionActual) {
+        this.EstacionActual = EstacionActual;
     }
 
     public String getFunciones() {

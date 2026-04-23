@@ -4,10 +4,15 @@
  */
 package cr.ac.una.tareaprograii.controller;
 
+import com.google.gson.Gson;
 import cr.ac.una.tareaprograii.model.Ficha;
+import cr.ac.una.tareaprograii.model.ParametrosEmpresa;
+import cr.ac.una.tareaprograii.util.AppContext;
 import cr.ac.una.tareaprograii.util.FlowController;
 import cr.ac.una.tareaprograii.util.GeneradorColaFichas;
 import cr.ac.una.tareaprograii.util.Mensaje;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import io.github.palexdev.materialfx.controls.MFXButton;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -47,6 +52,7 @@ public class FuncionariosFichasController extends Controller implements Initiali
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         colaFichas = GeneradorColaFichas.getInstance();
+        configurarContextoAtencion();
         actualizarUltimaFicha();
     }    
     
@@ -113,5 +119,36 @@ public class FuncionariosFichasController extends Controller implements Initiali
     
     private void reproducirAudio(String texto){
         System.out.println("Audio: " + texto);
+    }
+
+    private void configurarContextoAtencion(){
+        try {
+            String content = Files.readString(Path.of("parametros.json"));
+            Gson gson = new Gson();
+            ParametrosEmpresa parametros = gson.fromJson(content, ParametrosEmpresa.class);
+            String sucursalActual = normalizarTexto(parametros != null ? parametros.getSucursalActual() : null);
+            String estacionActual = normalizarTexto(parametros != null ? parametros.getEstacionActual() : null);
+
+            if(sucursalActual != null || estacionActual != null){
+                if(sucursalActual != null && estacionActual != null){
+                    lblNombreEstación.setText(sucursalActual + " - " + estacionActual);
+                } else if(estacionActual != null){
+                    lblNombreEstación.setText(estacionActual);
+                }
+                colaFichas.setContextoAtencion(sucursalActual, estacionActual);
+            } else {
+                colaFichas.setContextoAtencion(null, normalizarTexto(lblNombreEstación.getText()));
+            }
+        } catch (Exception e) {
+            colaFichas.setContextoAtencion(null, normalizarTexto(lblNombreEstación.getText()));
+        }
+    }
+
+    private String normalizarTexto(String texto){
+        if(texto == null){
+            return null;
+        }
+        String limpio = texto.trim();
+        return limpio.isEmpty() ? null : limpio;
     }
 }

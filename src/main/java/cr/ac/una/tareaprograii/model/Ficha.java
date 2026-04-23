@@ -16,8 +16,13 @@ public class Ficha {
     private Cliente cliente;
     private boolean preferencial;
     private String estado;
+    private String sucursalAtencion;
+    private String estacionAtencion;
     
     private LocalDate horaDeAtencion;
+
+    public Ficha(){
+    }
 
     public Ficha(int numero, Tramite tramite, Cliente cliente, boolean preferencial, String estado) {
         this.numero = numero;
@@ -55,6 +60,14 @@ public class Ficha {
         return estado;
     }
 
+    public String getSucursalAtencion() {
+        return sucursalAtencion;
+    }
+
+    public String getEstacionAtencion() {
+        return estacionAtencion;
+    }
+
     public void setNumero(int numero) {
         this.numero = numero;
     }
@@ -73,5 +86,13 @@ public class Ficha {
 
     public void setEstado(String estado) {
         this.estado = estado;
+    }
+
+    public void setSucursalAtencion(String sucursalAtencion) {
+        this.sucursalAtencion = sucursalAtencion;
+    }
+
+    public void setEstacionAtencion(String estacionAtencion) {
+        this.estacionAtencion = estacionAtencion;
     }
 }

@@ -5,6 +5,8 @@
 package cr.ac.una.tareaprograii.util;
 
 import cr.ac.una.tareaprograii.model.Ficha;
+import cr.ac.una.tareaprograii.model.ListaSucursales;
+import cr.ac.una.tareaprograii.model.Sucursal;
 import java.time.LocalDate;
 import java.util.LinkedList;
 import java.util.Optional;
@@ -22,6 +24,8 @@ public class GeneradorColaFichas {
     private ObservableList<Ficha> fichasEnEsperaObservable;
     private ObservableList<Ficha> fichasAtendiendo;
     private Ficha ultimaFichaLlamada;
+    private String sucursalActual;
+    private String estacionActual;
     private GeneradorColaFichas(){
         this.colaFichas = new LinkedList<>();
         this.fichasEnEsperaObservable= FXCollections.observableArrayList();
@@ -58,6 +62,7 @@ public class GeneradorColaFichas {
                 f.setEstado("ATENDIENDO");
                 
                 f.setHoraDeAtencion(LocalDate.now());
+                aplicarContextoAtencion(f);
                 
                 fichasAtendiendo.add(f);
                 ultimaFichaLlamada = f;
@@ -76,6 +81,7 @@ public class GeneradorColaFichas {
             ficha.setEstado("ATENDIENDO");
             
             ficha.setHoraDeAtencion(LocalDate.now());
+            aplicarContextoAtencion(ficha);
             
             fichasAtendiendo.add(ficha);
             ultimaFichaLlamada = ficha;
@@ -92,6 +98,7 @@ public class GeneradorColaFichas {
             fichasEnEsperaObservable.remove(f);
             f.setEstado("ATENDIENDO");
             f.setHoraDeAtencion(LocalDate.now());
+            aplicarContextoAtencion(f);
             fichasAtendiendo.add(f);
             ultimaFichaLlamada = f;
             return f;
@@ -106,8 +113,37 @@ public class GeneradorColaFichas {
     }
     
     public synchronized void completarFicha(Ficha ficha){
+        aplicarContextoAtencion(ficha);
         ficha.setEstado("COMPLETADA");
         fichasAtendiendo.remove(ficha);
+        guardarFichaEnHistorial(ficha);
+    }
+
+    public synchronized void setContextoAtencion(String sucursal, String estacion){
+        this.sucursalActual = sucursal != null && !sucursal.trim().isEmpty() ? sucursal.trim() : null;
+        this.estacionActual = estacion != null && !estacion.trim().isEmpty() ? estacion.trim() : null;
+    }
+
+    private void aplicarContextoAtencion(Ficha ficha){
+        if(ficha == null){
+            return;
+        }
+        if((ficha.getSucursalAtencion() == null || ficha.getSucursalAtencion().isBlank()) && sucursalActual != null){
+            ficha.setSucursalAtencion(sucursalActual);
+        }
+        if((ficha.getEstacionAtencion() == null || ficha.getEstacionAtencion().isBlank()) && estacionActual != null){
+            ficha.setEstacionAtencion(estacionActual);
+        }
+    }
+    
+    private void guardarFichaEnHistorial(Ficha ficha){
+        try {
+            cr.ac.una.tareaprograii.model.ListaFichas listaFichas = cr.ac.una.tareaprograii.model.ListaFichas.cargarFichas();
+            listaFichas.ListaFichas.add(ficha);
+            listaFichas.guardarFichas();
+        } catch (Exception e) {
+            System.out.println("Error guardando ficha en historial: " + e.getMessage());
+        }
     }
     
     public ObservableList<Ficha> getFichasEnEspera(){

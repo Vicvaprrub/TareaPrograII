@@ -45,6 +45,18 @@
             <MFXPasswordField fx:id="pswPin" maxWidth="1.7976931348623157E308" />
          </children>
       </VBox>
+      <VBox prefHeight="200.0" prefWidth="100.0" spacing="5.0">
+         <children>
+            <Label text="Sucursal actual" />
+            <MFXTextField fx:id="txfSucursalActual" maxWidth="1.7976931348623157E308" />
+         </children>
+      </VBox>
+      <VBox prefHeight="200.0" prefWidth="100.0" spacing="5.0">
+         <children>
+            <Label text="Estación actual" />
+            <MFXTextField fx:id="txfEstacionActual" maxWidth="1.7976931348623157E308" />
+         </children>
+      </VBox>
       <HBox alignment="CENTER" spacing="10.0">
          <children>
             <MFXButton fx:id="btnGuardarNombre" onAction="#onActionGuardarNombre" text="Guardar" />

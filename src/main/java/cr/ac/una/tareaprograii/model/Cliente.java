@@ -14,6 +14,13 @@ public class Cliente {
     private String edad;
     public String foto;
 
+    public Cliente() {
+        this.cedula = "";
+        this.nombre = "";
+        this.edad = "";
+        this.foto = "";
+    }
+
     public Cliente(String cedula, String nombre, String edad, String foto) {
         this.cedula = cedula;
         this.nombre = nombre;

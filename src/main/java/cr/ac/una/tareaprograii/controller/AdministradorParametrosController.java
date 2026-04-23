@@ -5,7 +5,9 @@
 package cr.ac.una.tareaprograii.controller;
 
 import com.google.gson.Gson;
+import cr.ac.una.tareaprograii.model.ListaSucursales;
 import cr.ac.una.tareaprograii.model.ParametrosEmpresa;
+import cr.ac.una.tareaprograii.model.Sucursal;
 import cr.ac.una.tareaprograii.util.FlowController;
 import cr.ac.una.tareaprograii.util.Formato;
 import cr.ac.una.tareaprograii.util.Mensaje;
@@ -52,11 +54,17 @@ public class AdministradorParametrosController extends Controller implements Ini
     private ImageView imgLogo;
     @FXML
     private MFXButton btnSeleccionarLogo;
+    @FXML
+    private MFXTextField txfPin;
    
     @FXML
     private MFXButton btnCancelar;
     @FXML
     private MFXPasswordField pswPin;
+    @FXML
+    private MFXTextField txfSucursalActual;
+    @FXML
+    private MFXTextField txfEstacionActual;
 
     /**
      * Initializes the controller class.
@@ -85,6 +93,9 @@ public class AdministradorParametrosController extends Controller implements Ini
             txfNombreEmpresa.setText(ObjParametro.getNombre() != null ? ObjParametro.getNombre() : "");
             taFunciones.setText(ObjParametro.getFunciones() != null ? ObjParametro.getFunciones() : "");
             pswPin.setText(ObjParametro.getPinAdministrador() != null ? ObjParametro.getPinAdministrador() : "");
+            txfPin.setText(ObjParametro.getPinAdministrador() != null ? ObjParametro.getPinAdministrador() : "");
+            txfSucursalActual.setText(ObjParametro.getSucursalActual() != null ? ObjParametro.getSucursalActual() : "");
+            txfEstacionActual.setText(ObjParametro.getEstacionActual() != null ? ObjParametro.getEstacionActual() : "");
             rutaLogoSeleccionado = ObjParametro.getRutaLogo();
             if(rutaLogoSeleccionado != null && !rutaLogoSeleccionado.isEmpty()){
                 File archivoLogo = new File(rutaLogoSeleccionado);
@@ -128,15 +139,71 @@ public class AdministradorParametrosController extends Controller implements Ini
             new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), "El PIN no puede exceder los 6 digitos.");
             return;
         }
+        String sucursalActual = txfSucursalActual.getText() != null ? txfSucursalActual.getText().trim() : "";
+        String estacionActual = txfEstacionActual.getText() != null ? txfEstacionActual.getText().trim() : "";
+        
+        // Validar sucursalActual
+        if(sucursalActual.isEmpty()){
+            new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), "La sucursal actual es obligatoria.");
+            return;
+        }
+        
         try {
+            // Cargar sucursales desde archivo
+            String contentSuc = Files.readString(Path.of("sucursales.json"));
+            Gson gson = new Gson();
+            ListaSucursales listaSucursales = gson.fromJson(contentSuc, ListaSucursales.class);
+            
+            // Validar que la sucursal existe
+            Sucursal sucurseleccionada = null;
+            if(listaSucursales != null && listaSucursales.ListaSucursales != null){
+                for(Sucursal suc : listaSucursales.ListaSucursales){
+                    if(suc.getNombre().equals(sucursalActual)){
+                        sucurseleccionada = suc;
+                        break;
+                    }
+                }
+            }
+            
+            if(sucurseleccionada == null){
+                new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), "La sucursal '" + sucursalActual + "' no existe en el sistema.");
+                return;
+            }
+            
+            // Validar estacionActual
+            if(estacionActual.isEmpty()){
+                new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), "La estación actual es obligatoria.");
+                return;
+            }
+            
+            // Validar que la estación existe en la sucursal
+            boolean estacionExiste = false;
+            if(sucurseleccionada.getEstaciones() != null){
+                for(int i = 0; i < sucurseleccionada.getEstaciones().size(); i++){
+                    if(sucurseleccionada.getEstaciones().get(i).getNombre().equals(estacionActual)){
+                        estacionExiste = true;
+                        break;
+                    }
+                }
+            }
+            
+            if(!estacionExiste){
+                new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), 
+                    "La estación '" + estacionActual + "' no existe en la sucursal '" + sucursalActual + "'.");
+                return;
+            }
+            
+            // Si todas las validaciones pasaron, proceder a guardar
             ObjParametro.setNombre(txfNombreEmpresa.getText());
             ObjParametro.setFunciones(taFunciones.getText());
             ObjParametro.setRutaLogo(rutaLogoSeleccionado);
             ObjParametro.setPinAdministrador(pin);
+            ObjParametro.setSucursalActual(sucursalActual);
+            ObjParametro.setEstacionActual(estacionActual);
             
             Gson data = new Gson();
             Files.writeString(Paths.get("parametros.json"), data.toJson(ObjParametro));
-            new Mensaje().showModal(Alert.AlertType.INFORMATION, "Error", getStage(), "Los parametros se guardaron correctamente.");
+            new Mensaje().showModal(Alert.AlertType.INFORMATION, "Éxito", getStage(), "Los parametros se guardaron correctamente.");
         } catch (Exception e) {
             new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), "Error al guardar los parametros.");
             e.printStackTrace();
