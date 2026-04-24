@@ -293,6 +293,28 @@ public class FuncionariosRegistroController extends Controller implements Initia
                 }
             }
             
+                        int longitud = txfCedula.getText().length();
+
+            if (!(longitud == 9 || longitud == 12)) {
+                new Mensaje().showModal(Alert.AlertType.ERROR, "", getStage(),
+                "Identificación inválida. Debe tener 9 dígitos (cédula/pasaporte) o 12 dígitos (DIMEX).");
+                return;
+            }
+            
+            String nombre = txfNombre.getText().trim();
+            
+            if (nombre.length() < 2) {
+                new Mensaje().showModal(Alert.AlertType.ERROR, "", getStage(),"El nombre debe tener al menos 2 caracteres.");
+                return;
+            }
+            
+            int edad = Integer.parseInt(txfEdad.getText());
+            if (edad < 18){
+                new Mensaje().showModal(Alert.AlertType.ERROR, "", getStage(), "El cliente debe ser mayor de edad.");
+                return;
+            }
+                
+            
             if (clienteEditando != null) {
                 clienteEditando.setCedula(txfCedula.getText());
                 clienteEditando.setNombre(txfNombre.getText());

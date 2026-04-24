@@ -90,6 +90,7 @@ public class KioscoPinPreferencialController extends Controller implements Initi
             if(pinIngresado.equals(parametros.getPinAdministrador())){
                 new Mensaje().showModal(Alert.AlertType.INFORMATION, "Exito", getStage(), "Acceso preferencial concedido. La ficha es preferencial");
                 ((Stage)btnConfirmar.getScene().getWindow()).close();
+                pswClaveFuncionario.clear();
             }
             else{
                 new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), "Pin incorrecto. Acceso denegado");

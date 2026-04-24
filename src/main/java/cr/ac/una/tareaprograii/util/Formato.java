@@ -136,7 +136,12 @@ public class Formato {
                     return null;
                 }
             }
+            
             c.setText(c.getText().replaceAll("[^a-zA-Z0-9-]", ""));
+            //no queremos guiones
+            if (!c.getText().matches("[\\p{L} ]*")) {
+                return null;
+            }
             if(c.getControlNewText().matches(".*-{2,}.*")){
                 return null;
             }
@@ -159,7 +164,7 @@ public class Formato {
                     return null;
                 }
             }
-            //c.getControlNewText().matches(".*[^a-zA-Z ].*" esto lo cambié para poder usar tildes
+            //c.getControlNewText().matches(".*[^a-zA-Z ].*" 
             //c.setText(c.getText().replaceAll("[^a-zA-Z ]", ""));
             if(c.getControlNewText().matches(".*[^\\p{L} ].*")){
                 return null;
