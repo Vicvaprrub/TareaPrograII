@@ -58,6 +58,7 @@ public class KioscoPinPreferencialController extends Controller implements Initi
 
         controller.setCampoDestino(pswClaveFuncionario);
         controller.setLimitePin(6);
+        controller.setMostrarConfirmar(false);
     } catch (Exception ex) {
         ex.printStackTrace();
     }

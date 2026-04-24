@@ -69,7 +69,7 @@ public class KioscoController extends Controller implements Initializable {
     private Cliente clienteActual= null;
     
     
-    private boolean tecladoAbierto = false;
+    
     @FXML
     private ImageView imgvLogo;
     @FXML
@@ -85,14 +85,12 @@ public class KioscoController extends Controller implements Initializable {
        txfCedula.textProperty().addListener((obs, oldVal, newVal)->{
     String cedula = newVal.trim();
 
-    if (cedula.length() == 9) {
-        validarClientePorCedula(cedula);
-    }
+    
 });
         cargarTramites();
         //Formato
-        txfCedula.delegateSetTextFormatter(Formato.getInstance().cedulaFormat(20));
-        
+        txfCedula.delegateSetTextFormatter(Formato.getInstance().cedulaFormat(12));
+        txfCedula.setTextFormatter(Formato.getInstance().cedulaFormat(12));
         try{ 
             String content = Files.readString(Path.of("parametros.json"));
             Gson data = new Gson();
@@ -129,7 +127,9 @@ public class KioscoController extends Controller implements Initializable {
         TecladoKioscoController controller = (TecladoKioscoController) FlowController.getInstance().getController("TecladoKioscoView");
 
         controller.setCampoDestino(txfCedula);
-        controller.setLimitePin(9);
+        controller.setMostrarConfirmar(true);
+        controller.setLimitePin(13);
+     
 
     } catch (Exception ex) {
         ex.printStackTrace();
@@ -137,7 +137,7 @@ public class KioscoController extends Controller implements Initializable {
 });
     }    
     
-    private void validarClientePorCedula(String cedula){
+    public void validarClientePorCedula(String cedula){
         try {
             String content = Files.readString(Path.of("clientes.json"));
             Gson gson = new Gson();

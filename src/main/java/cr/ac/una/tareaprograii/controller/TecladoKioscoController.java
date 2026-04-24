@@ -4,6 +4,8 @@
  */
 package cr.ac.una.tareaprograii.controller;
 
+import cr.ac.una.tareaprograii.util.FlowController;
+import cr.ac.una.tareaprograii.util.Mensaje;
 import io.github.palexdev.materialfx.controls.MFXButton;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -11,6 +13,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
+import javafx.scene.control.Alert;
 import javafx.scene.control.TextInputControl;
 import javafx.stage.Stage;
 
@@ -21,11 +24,14 @@ import javafx.stage.Stage;
  */
 public class TecladoKioscoController extends Controller implements Initializable {
 
-    private MFXButton btnBorrarN;
 
     private TextInputControl campoDestino;
     
-    private int limitePin = 9; 
+    private int limitePin = 13;
+    private boolean mostrarConfirmar = true;
+    
+    @FXML
+    private MFXButton btnConfirmarCedula;
     
     /**
      * Initializes the controller class.
@@ -33,6 +39,11 @@ public class TecladoKioscoController extends Controller implements Initializable
     
     public void setLimitePin(int limitePin) {
     this.limitePin = limitePin;
+}
+    public void setMostrarConfirmar(boolean mostrar) {
+    this.mostrarConfirmar = mostrar;
+    btnConfirmarCedula.setVisible(mostrar);
+    btnConfirmarCedula.setManaged(mostrar);
 }
     
     @Override
@@ -79,5 +90,23 @@ private void onActionTeclado(ActionEvent event) {
             stage.close();
         }
     }
+}
+
+    @FXML
+private void onActionConfirmarCedula(ActionEvent event) {
+    if (campoDestino == null) return;
+    
+    String cedula = campoDestino.getText().trim();
+    
+    if (cedula.length() < 9 || cedula.length() == 11 || cedula.length() > 12) {
+        new Mensaje().showModal(Alert.AlertType.INFORMATION, "Error", getStage(), "La identificación debe tener entre 9 0 12 dígitos.");
+        return;
+    }
+    
+    KioscoController kiosco = (KioscoController) FlowController.getInstance().getController("KioscoView");
+    kiosco.validarClientePorCedula(cedula);
+    
+    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+    stage.close();
 }
 }
