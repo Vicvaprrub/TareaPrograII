@@ -113,6 +113,7 @@ public class AdministradorParametrosController extends Controller implements Ini
     }
     
     @FXML
+    // Metodo que valida y guarda los parametros de la empresa.
     private void onActionGuardarNombre(ActionEvent event) {
         if(txfNombreEmpresa.getText().isEmpty()){
             new Mensaje().showModal(Alert.AlertType.ERROR, "Error", getStage(), "El nombre de la empresa es obligatorio.");
@@ -216,6 +217,7 @@ public class AdministradorParametrosController extends Controller implements Ini
     }
 
     @FXML
+    // Metodo que permite seleccionar y guardar el logo de la empresa.
     private void onActionSeleccionarLogo(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Selecccionar Logo");
@@ -247,6 +249,7 @@ public class AdministradorParametrosController extends Controller implements Ini
     }
 
     @FXML
+    // Metodo que cierra la ventana de parametros sin guardar cambios nuevos.
     private void onActionBtnCancelar(ActionEvent event) {
         ((Stage)btnCancelar.getScene().getWindow()).close();
     }

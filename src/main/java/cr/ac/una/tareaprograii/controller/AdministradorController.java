@@ -72,6 +72,7 @@ public class AdministradorController extends Controller implements Initializable
     }    
 
     @FXML
+    // Metodo que abre la vista de sucursales desde el panel de administrador.
     private void onActionBtnSucursales(ActionEvent event) {
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
         // Limpiar loaders anteriores para evitar conflictos de nodos
@@ -85,12 +86,14 @@ public class AdministradorController extends Controller implements Initializable
     }
 
     @FXML
+    // Metodo que regresa al menu principal y cierra la ventana actual.
     private void onActionBtnRegresar(ActionEvent event) {
         FlowController.getInstance().goMain();
         ((Stage)btnRegresar.getScene().getWindow()).close();
     }
 
     @FXML
+    // Metodo que navega al registro de clientes.
     private void onActionBtnRClientes(ActionEvent event) {
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
         FlowController.getInstance().limpiarLoader("AdministradorParametrosView");
@@ -98,6 +101,7 @@ public class AdministradorController extends Controller implements Initializable
     }
 
     @FXML
+    // Metodo que abre la vista para configurar parametros de la empresa.
     private void onActionBtnEmpresa(ActionEvent event) {
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
         FlowController.getInstance().limpiarLoader("AdministradorIndicadoresView");
@@ -105,6 +109,7 @@ public class AdministradorController extends Controller implements Initializable
     }
 
     @FXML
+    // Metodo que abre la vista de mantenimiento de tramites.
     private void onActionBtnTramites(ActionEvent event) {
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
         // Limpiar loaders anteriores para evitar conflictos de nodos
@@ -113,6 +118,7 @@ public class AdministradorController extends Controller implements Initializable
     }
 
     @FXML
+    // Metodo que navega a la vista de indicadores.
     private void onActionBtnIndicadores(ActionEvent event) {
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
         FlowController.getInstance().limpiarLoader("AdministradorParametrosView");

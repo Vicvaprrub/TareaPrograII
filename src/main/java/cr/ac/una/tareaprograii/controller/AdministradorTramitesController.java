@@ -139,6 +139,7 @@ public class AdministradorTramitesController extends Controller implements Initi
         }
     }
     
+    // Metodo que recarga la lista de tramites desde el archivo.
     public void recargarTramites(){
         try {
             String content = Files.readString(Path.of("tramites.json"));
@@ -157,6 +158,7 @@ public class AdministradorTramitesController extends Controller implements Initi
         }
     }
     
+    // Metodo que guarda el estado actual de tramites y notifica cambios.
     private void guardarTramites(){
         try {
             Gson data = new Gson();
@@ -168,6 +170,7 @@ public class AdministradorTramitesController extends Controller implements Initi
     }
 
     @FXML
+    // Metodo que abre la ventana para agregar un tramite nuevo.
     private void onActionBtnAgregarTramite(ActionEvent event) {
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
         FlowController.getInstance().goViewInWindowModal("AdministradorAgregarTramite", stage, Boolean.FALSE);
@@ -175,6 +178,7 @@ public class AdministradorTramitesController extends Controller implements Initi
     }
 
     @FXML
+// Metodo que elimina el tramite seleccionado y lo remueve de las sucursales.
 private void onActionBtnEliminar(ActionEvent event) {
 
     Tramite seleccionado = tablaTramites.getSelectionModel().getSelectedItem();
@@ -210,6 +214,7 @@ private void onActionBtnEliminar(ActionEvent event) {
     }
 }
 
+// Metodo que refresca controladores que usan la lista de tramites.
 private void refrescarTodosLosControladores(){
     KioscoController kioscoController = (KioscoController) AppContext.getInstance().get("KioscoController");
     if(kioscoController != null){
@@ -217,6 +222,7 @@ private void refrescarTodosLosControladores(){
     }
 }
 
+    // Metodo que abre la ventana para editar el tramite seleccionado.
     @FXML
     private void onActionBtnEditar(ActionEvent event) {
         Tramite seleccionado = tablaTramites.getSelectionModel().getSelectedItem();

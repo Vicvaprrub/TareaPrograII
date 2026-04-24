@@ -76,6 +76,7 @@ public class AdministradorAgregarTramiteController extends Controller implements
      }
      }
      
+     // Metodo que carga tramites y sucursales desde los archivos JSON.
      private void cargarDatos(){
          try {
             String content = Files.readString(Path.of("tramites.json"));
@@ -99,6 +100,7 @@ public class AdministradorAgregarTramiteController extends Controller implements
      }
 
     @FXML
+    // Metodo que agrega o actualiza un tramite y guarda los cambios.
     private void onActionBtnAgregar(ActionEvent event) {
         String nuevoNombre = txfNombreTramite.getText().trim();
         if(nuevoNombre.isEmpty()){
@@ -134,6 +136,7 @@ public class AdministradorAgregarTramiteController extends Controller implements
         }
     }
     
+    // Metodo que refresca las vistas que dependen de la lista de tramites.
     private void refrescarTodosLosControladores(){
         try{
             AdministradorTramitesController adminController = (AdministradorTramitesController) AppContext.getInstance().get("AdministradorTramitesController");
@@ -149,6 +152,7 @@ public class AdministradorAgregarTramiteController extends Controller implements
         }
     }
     
+    // Metodo que actualiza el nombre del tramite en todas las estaciones.
     private void actualizarTramiteEnSucursales(String nombreAnterior, String nombreNuevo){
         if(ObjSucursales == null || ObjSucursales.ListaSucursales == null){
             return;
@@ -169,6 +173,7 @@ public class AdministradorAgregarTramiteController extends Controller implements
     }
 
     @FXML
+    // Metodo que cierra la ventana de agregar o editar tramite.
     private void onActionBtnCancelarCrTr(ActionEvent event) {
         ((Stage)btnCancelarCrTr.getScene().getWindow()).close();
 

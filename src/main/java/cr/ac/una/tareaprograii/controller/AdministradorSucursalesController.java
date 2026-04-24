@@ -112,6 +112,7 @@ public class AdministradorSucursalesController extends Controller implements Ini
         cargarSucursales();
     }
     
+    // Metodo que filtra la tabla de sucursales segun el texto ingresado.
     private void filtrarSucursales(String filtro) {
         tvSucursales.getItems().clear();
 
@@ -134,6 +135,7 @@ public class AdministradorSucursalesController extends Controller implements Ini
         }
     }
 
+    // Metodo que abre la vista de mantenimiento de estaciones.
     private void onActionBtnMantenimientoEstaciones(ActionEvent event) {
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
         // Limpiar loader anterior para evitar conflictos de nodos
@@ -142,6 +144,7 @@ public class AdministradorSucursalesController extends Controller implements Ini
     }
 
     @FXML
+    // Metodo que abre la ventana para agregar una sucursal nueva.
     private void onActionBtnAgregar(ActionEvent event) {
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
         FlowController.getInstance().limpiarLoader("SucursalesView");
@@ -150,11 +153,13 @@ public class AdministradorSucursalesController extends Controller implements Ini
     }
 
     @FXML
+    // Metodo que elimina la sucursal seleccionada en la tabla.
     private void onActionBtnEliminar(ActionEvent event) {
         eliminarSucursal();
     }
 
     @FXML
+    // Metodo que abre la ventana para editar una sucursal existente.
     private void onActionBtnEditar(ActionEvent event) {
         Sucursal seleccionada = tvSucursales.getSelectionModel().getSelectedItem();
         if(seleccionada == null){
@@ -168,6 +173,7 @@ public class AdministradorSucursalesController extends Controller implements Ini
         cargarSucursales();
     }
     
+    // Metodo que carga las sucursales desde el archivo y actualiza la tabla.
     public void cargarSucursales(){
         try{
         String content = Files.readString(Path.of("sucursales.json"));
@@ -187,6 +193,7 @@ public class AdministradorSucursalesController extends Controller implements Ini
         }
     }
     
+    // Metodo que agrega un boton de sucursal dentro del panel visual.
     public void agregarSucursalAlVBox(Sucursal sucursal){
         Button btnSucursal = new Button (sucursal.getNombre());
         btnSucursal.setId("btn"+sucursal.getNombre());
@@ -198,6 +205,7 @@ public class AdministradorSucursalesController extends Controller implements Ini
         vboxSucursales.getChildren().add(btnSucursal);
     }
     
+    // Metodo que confirma y elimina una sucursal del sistema.
     public void eliminarSucursal(){
         
         

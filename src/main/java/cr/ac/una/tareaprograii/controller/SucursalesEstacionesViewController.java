@@ -192,6 +192,7 @@ public class SucursalesEstacionesViewController extends Controller implements In
         }
     }
     
+    // Metodo que habilita arrastrar tramites desde la lista lateral.
     private void hacerDraggable(Label label, Tramite tramite){
         label.setOnDragDetected(event->{
             Dragboard db = label.startDragAndDrop(TransferMode.MOVE);
@@ -206,6 +207,7 @@ public class SucursalesEstacionesViewController extends Controller implements In
         });
     }
     
+    // Metodo que habilita arrastrar tramites desde una estacion para removerlos.
     private void hacerDraggableEnEstaciones(Label label, Tramite tramite, Estacion estacion, VBox caja){
         label.setOnDragDetected(event->{
             Dragboard db = label.startDragAndDrop(TransferMode.MOVE);
@@ -224,6 +226,7 @@ public class SucursalesEstacionesViewController extends Controller implements In
         });
     }
     
+    // Metodo que permite soltar tramites en una estacion.
     private void hacerDroppable(VBox caja, Estacion estacion){
         caja.setOnDragOver(event->{
            if(event.getGestureSource() != caja && event.getDragboard().hasString()) {

@@ -36,6 +36,7 @@ public class GeneradorColaFichas {
         this.ultimaFichaLlamada=null;
     }
     
+    // Metodo que retorna la unica instancia de la cola de fichas.
     public static GeneradorColaFichas getInstance(){
         if(INSTANCE == null){
             synchronized (GeneradorColaFichas.class){
@@ -47,12 +48,14 @@ public class GeneradorColaFichas {
         return INSTANCE;
     }
     
+    // Metodo que agrega una ficha nueva a la cola de espera.
     public synchronized void agregarFicha(Ficha ficha){
         ficha.setEstado("ESPERA");
         colaFichas.add(ficha);
         fichasEnEsperaObservable.add(ficha);
     }
     
+    // Metodo que obtiene y marca la siguiente ficha para atencion.
     public synchronized Ficha obtenerSiguiente(){
         if(colaFichas.isEmpty()){
             return null;
@@ -76,6 +79,7 @@ public class GeneradorColaFichas {
         return null;
     }
     
+    // Metodo que prioriza y obtiene la siguiente ficha preferencial.
     public synchronized Ficha obtenerPreferencial(){
         Optional<Ficha> preferencial = colaFichas.stream().filter(Ficha::isPreferencial).findFirst();
         if(preferencial.isPresent()){
@@ -95,6 +99,7 @@ public class GeneradorColaFichas {
         return null;
     }
     
+    // Metodo que busca una ficha por numero y la pasa a atencion.
     public synchronized Ficha obtenerPorNumero(int numero){
         Optional<Ficha> ficha = colaFichas.stream().filter(f->f.getNumero() == numero).findFirst();
         if(ficha.isPresent()){
@@ -112,12 +117,14 @@ public class GeneradorColaFichas {
         return null;
     }
     
+    // Metodo que vuelve a anunciar la ultima ficha llamada.
     public synchronized void repetirUltimaFicha(){
         if(ultimaFichaLlamada != null){
             System.out.println("Repitiendo llamada de la ficha #"+ ultimaFichaLlamada.getNumero());
         }
     }
     
+    // Metodo que finaliza una ficha en atencion y la guarda en historial.
     public synchronized void completarFicha(Ficha ficha){
         aplicarContextoAtencion(ficha);
         ficha.setEstado("COMPLETADA");
@@ -125,11 +132,13 @@ public class GeneradorColaFichas {
         guardarFichaEnHistorial(ficha);
     }
 
+    // Metodo que define la sucursal y estacion usadas al atender fichas.
     public synchronized void setContextoAtencion(String sucursal, String estacion){
         this.sucursalActual = sucursal != null && !sucursal.trim().isEmpty() ? sucursal.trim() : null;
         this.estacionActual = estacion != null && !estacion.trim().isEmpty() ? estacion.trim() : null;
     }
 
+    // Metodo que aplica el contexto de atencion a una ficha.
     private void aplicarContextoAtencion(Ficha ficha){
         if(ficha == null){
             return;
@@ -142,6 +151,7 @@ public class GeneradorColaFichas {
         }
     }
     
+    // Metodo que persiste una ficha completada en el historial general.
     private void guardarFichaEnHistorial(Ficha ficha){
         try {
             cr.ac.una.tareaprograii.model.ListaFichas listaFichas = cr.ac.una.tareaprograii.model.ListaFichas.cargarFichas();
@@ -152,26 +162,32 @@ public class GeneradorColaFichas {
         }
     }
     
+    // Metodo que devuelve la lista observable de fichas en espera.
     public ObservableList<Ficha> getFichasEnEspera(){
         return fichasEnEsperaObservable;
     }
     
+    // Metodo que devuelve la lista observable de fichas en atencion.
     public ObservableList<Ficha> getFichasAtendiendo(){
         return FXCollections.unmodifiableObservableList(fichasAtendiendo);
     }
     
+    // Metodo que retorna la ultima ficha llamada.
     public Ficha getUltimaFichaLlamada(){
         return ultimaFichaLlamada;
     }
 
+    // Metodo que devuelve el historial reciente de llamadas.
     public ObservableList<Ficha> getHistorialLlamadas(){
         return FXCollections.unmodifiableObservableList(historialLlamadas);
     }
     
+    // Metodo que cuenta cuantas fichas hay en espera para un tramite.
     public int getConteoPorTramite(String nombreTramite){
         return (int) colaFichas.stream().filter(f->f.getTramite() != null && f.getTramite().getNombre().equals(nombreTramite)).count();
     }
     
+    // Metodo que limpia toda la cola y reinicia el estado interno.
     public synchronized void limpiar(){
         colaFichas.clear();
         fichasAtendiendo.clear();
@@ -179,6 +195,7 @@ public class GeneradorColaFichas {
         ultimaFichaLlamada = null;
     }
 
+    // Metodo que registra una ficha en el historial con limite maximo.
     private void registrarLlamada(Ficha ficha){
         if(ficha == null){
             return;

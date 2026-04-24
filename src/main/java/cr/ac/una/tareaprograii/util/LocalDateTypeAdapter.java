@@ -22,11 +22,13 @@ public class LocalDateTypeAdapter implements JsonSerializer<LocalDate>, JsonDese
     private static final DateTimeFormatter fmt = DateTimeFormatter.ISO_LOCAL_DATE;
 
     @Override
+    // Metodo que convierte un LocalDate a texto JSON en formato ISO.
     public JsonElement serialize(LocalDate src, Type typeOfSrc, JsonSerializationContext context) {
         return new JsonPrimitive(fmt.format(src));
     }
 
     @Override
+    // Metodo que reconstruye un LocalDate desde su valor en JSON.
     public LocalDate deserialize(JsonElement json, Type typeOfDest, JsonDeserializationContext context)
             throws JsonParseException {
         return LocalDate.parse(json.getAsString(), fmt);

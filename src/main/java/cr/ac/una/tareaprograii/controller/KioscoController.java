@@ -234,6 +234,7 @@ public class KioscoController extends Controller implements Initializable {
     }
 
     @FXML
+    // Metodo que valida datos y genera la ficha para impresion.
     private void onActionBtnImprimir(ActionEvent event) {
         String cedula = txfCedula.getText().trim();
         if(tramiteSeleccionado == null || tramiteSeleccionado.isEmpty()){

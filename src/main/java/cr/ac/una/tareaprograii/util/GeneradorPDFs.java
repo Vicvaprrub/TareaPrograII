@@ -37,6 +37,7 @@ import java.util.TreeMap;
 public class GeneradorPDFs {
     private static final String CONTADOR_FILE = "fichas_contador.json";
 
+    // Metodo que obtiene el codigo mostrado de una ficha.
     public static String obtenerCodigoFicha(Ficha ficha){
         if(ficha == null){
             return "--";
@@ -45,6 +46,7 @@ public class GeneradorPDFs {
         return formatearCodigoFicha(nombreTramite, ficha.getNumero());
     }
 
+    // Metodo que arma el codigo de ficha con prefijo y numero de dos digitos.
     public static String formatearCodigoFicha(String nombreTramite, int numero){
         String prefijo = "F";
         String nombreNormalizado = nombreTramite != null ? nombreTramite.trim() : null;
@@ -59,6 +61,7 @@ public class GeneradorPDFs {
         return String.format("%s%02d", prefijo, numeroNormalizado);
     }
 
+    // Metodo que genera el PDF de ficha y devuelve la ficha creada.
     public static Ficha generarFichaPreferencial(String cedula, String nombreCliente, String nombreTramite, boolean preferencial) throws IOException{
         ParametrosEmpresa parametros = cargarParametros();
         if(parametros == null){
@@ -119,12 +122,14 @@ public class GeneradorPDFs {
         return ficha;
     }
     
+    // Metodo que crea el codigo final de ficha para un tramite.
     private static String generarCodigoFicha(String nombreTramite) throws IOException{
         String prefijo = obtenerPrefijo(nombreTramite);
         int numero = obtenerYActualizarContador(prefijo);
         return String.format("%s%02d", prefijo, numero);
     }
     
+    // Metodo que define el prefijo del codigo segun el nombre del tramite.
     private static String obtenerPrefijo(String nombreTramite) throws IOException{
         if(nombreTramite == null || nombreTramite.isBlank()){
             return "F";
@@ -160,6 +165,7 @@ public class GeneradorPDFs {
         }
     }
     
+    // Metodo que incrementa y guarda el contador por prefijo.
     private static int obtenerYActualizarContador(String prefijo) throws IOException{
         try {
             Map<String, Integer> contadores = new java.util.HashMap<>();
@@ -186,6 +192,7 @@ public class GeneradorPDFs {
         }
     }
     
+    // Metodo que carga los parametros generales de la empresa.
     private static ParametrosEmpresa cargarParametros(){
         try {
             String content = Files.readString(Path.of("parametros.json"));
@@ -197,6 +204,7 @@ public class GeneradorPDFs {
         }
     }
     
+    // Metodo que abre el PDF generado con el visor del sistema operativo.
     private static void abrirPdf(String rutaPdf){
         try {
             File file = new File(rutaPdf);

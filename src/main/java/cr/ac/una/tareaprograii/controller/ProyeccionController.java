@@ -95,10 +95,11 @@ public class ProyeccionController extends Controller implements Initializable {
 
     @Override
     public void initialize() {
-        // No-op
+        
     }
 
     @FXML
+    // Metodo que detiene recursos de proyeccion y regresa al menu principal.
     private void onActionBtnRegresar(ActionEvent event) {
         if (colaFichas != null) {
             colaFichas.getHistorialLlamadas().removeListener(historialListener);
@@ -109,6 +110,7 @@ public class ProyeccionController extends Controller implements Initializable {
         ((Stage) btnRegresar.getScene().getWindow()).close();
     }
 
+    // Metodo que actualiza la ficha actual y el historial mostrado en pantalla.
     private void actualizarPanelFichas() {
         List<Ficha> historial = colaFichas.getHistorialLlamadas();
         if (historial.isEmpty()) {
@@ -130,6 +132,7 @@ public class ProyeccionController extends Controller implements Initializable {
         }
     }
 
+    // Metodo que convierte una ficha al codigo visible en la proyeccion.
     private String formatearFicha(Ficha ficha) {
         if (ficha == null) {
             return "--";
@@ -137,6 +140,7 @@ public class ProyeccionController extends Controller implements Initializable {
         return GeneradorPDFs.obtenerCodigoFicha(ficha);
     }
 
+    // Metodo que construye el texto de detalle para la ficha mostrada.
     private String construirDetalle(Ficha ficha) {
         if (ficha == null) {
             return "";
@@ -152,6 +156,7 @@ public class ProyeccionController extends Controller implements Initializable {
         return ubicacion.isBlank() ? tramite : tramite + " | " + ubicacion;
     }
 
+    // Metodo que inicia la tarea periodica para refrescar el texto de la cinta.
     private void iniciarRefrescoTextoCinta() {
         refrescoCinta = new Timeline(new KeyFrame(INTERVALO_REFRESCO_CINTA, event -> refrescarTextoCintaSiCambio()));
         refrescoCinta.setCycleCount(Timeline.INDEFINITE);
@@ -159,6 +164,7 @@ public class ProyeccionController extends Controller implements Initializable {
         refrescarTextoCintaSiCambio();
     }
 
+    // Metodo que detiene la tarea automatica de refresco de la cinta.
     private void detenerRefrescoTextoCinta() {
         if (refrescoCinta != null) {
             refrescoCinta.stop();
@@ -166,6 +172,7 @@ public class ProyeccionController extends Controller implements Initializable {
         }
     }
 
+    // Metodo que recarga el texto de la cinta cuando detecta cambios en parametros.
     private void refrescarTextoCintaSiCambio() {
         try {
             Path rutaParametros = Path.of("parametros.json");
@@ -205,12 +212,14 @@ public class ProyeccionController extends Controller implements Initializable {
         }
     }
 
+    // Metodo que prepara el contenido repetido para la animacion de la cinta.
     private String construirTextoCinta(String textoBase) {
         int separacionCaracteres = calcularSeparacionCinta();
         String separador = " ".repeat(separacionCaracteres);
         return textoBase + separador + textoBase + separador;
     }
 
+    // Metodo que calcula el espacio minimo entre repeticiones del texto.
     private int calcularSeparacionCinta() {
         double anchoViewport = tickerViewport != null ? tickerViewport.getWidth() : 0;
         double anchoEspacio = medirAnchoTexto(" ");
@@ -221,10 +230,12 @@ public class ProyeccionController extends Controller implements Initializable {
         return Math.max(SEPARACION_MINIMA_CARACTERES, separacionEstimadA);
     }
 
+    // Metodo que mantiene compatibilidad con la configuracion de la cinta.
     private void configurarTextoCinta() {
         // Se mantiene por compatibilidad con la estructura actual, la cinta se arma al refrescar.
     }
 
+    // Metodo que define el area visible donde se recorta la cinta.
     private void configurarTickerViewport() {
         Rectangle clip = new Rectangle();
         clip.widthProperty().bind(tickerViewport.widthProperty());
@@ -232,6 +243,7 @@ public class ProyeccionController extends Controller implements Initializable {
         tickerViewport.setClip(clip);
     }
 
+    // Metodo que registra eventos para reiniciar la animacion cuando cambia la vista.
     private void configurarReinicioAnimacion() {
         tickerViewport.widthProperty().addListener((obs, oldVal, newVal) -> reiniciarAnimacionCinta());
         tickerViewport.heightProperty().addListener((obs, oldVal, newVal) -> reiniciarAnimacionCinta());
@@ -239,6 +251,7 @@ public class ProyeccionController extends Controller implements Initializable {
         textoMovil.fontProperty().addListener((obs, oldVal, newVal) -> reiniciarAnimacionCinta());
     }
 
+    // Metodo que reinicia la animacion horizontal de la cinta de texto.
     private void reiniciarAnimacionCinta() {
         detenerAnimacionCinta();
 
@@ -260,6 +273,7 @@ public class ProyeccionController extends Controller implements Initializable {
         animacionCinta.play();
     }
 
+    // Metodo que detiene la animacion activa de la cinta.
     private void detenerAnimacionCinta() {
         if (animacionCinta != null) {
             animacionCinta.stop();
@@ -267,6 +281,7 @@ public class ProyeccionController extends Controller implements Initializable {
         }
     }
 
+    // Metodo que mide el ancho del texto para calcular la animacion.
     private double medirAnchoTexto(String texto) {
         if (texto == null || texto.isBlank()) {
             return 0;
@@ -276,6 +291,7 @@ public class ProyeccionController extends Controller implements Initializable {
         return medicion.getLayoutBounds().getWidth();
     }
 
+    // Metodo que limpia espacios y devuelve null cuando el texto esta vacio.
     private String normalizarTexto(String texto) {
         if (texto == null) {
             return null;

@@ -83,6 +83,7 @@ public class AdministradorIndicadoresController extends Controller implements In
         cargarGraficos(null, null, null, null);
     }
     
+    // Metodo que carga las fichas y sucursales para trabajar los indicadores.
     private void cargarDatos(){
         try {
             listaFichas = ListaFichas.cargarFichas();
@@ -94,6 +95,7 @@ public class AdministradorIndicadoresController extends Controller implements In
         }
     }
     
+    // Metodo que prepara los filtros iniciales de sucursal y estacion.
     private void inicializarFiltros(){
         // Cargar sucursales en el combobox
         cmbSucursal.getItems().add("Todas");
@@ -108,6 +110,7 @@ public class AdministradorIndicadoresController extends Controller implements In
         actualizarEstaciones();
     }
     
+    // Metodo que recarga las estaciones disponibles segun la sucursal elegida.
     private void actualizarEstaciones(){
         cmbEstacion.getItems().clear();
         cmbEstacion.getItems().add("Todas");
@@ -140,6 +143,7 @@ public class AdministradorIndicadoresController extends Controller implements In
     }
 
     @FXML
+    // Metodo que aplica filtros y actualiza los graficos de indicadores.
     private void onActionBtnFiltrar(ActionEvent event) {
         String sucursal = cmbSucursal.getValue();
         String estacion = cmbEstacion.getValue();
@@ -163,6 +167,7 @@ public class AdministradorIndicadoresController extends Controller implements In
         );
     }
     
+    // Metodo que carga todos los graficos con la lista filtrada.
     private void cargarGraficos(String sucursal, String estacion, LocalDate fechaInicio, LocalDate fechaFin){
         List<Ficha> fichasFiltradas = filtrarFichas(sucursal, estacion, fechaInicio, fechaFin);
         
@@ -171,6 +176,7 @@ public class AdministradorIndicadoresController extends Controller implements In
         cargarGraficoEstaciones(fichasFiltradas, sucursal, estacion);
     }
     
+    // Metodo que filtra las fichas por estado, ubicacion y rango de fechas.
     private List<Ficha> filtrarFichas(String sucursal, String estacion, LocalDate fechaInicio, LocalDate fechaFin){
         if(listaFichas == null || listaFichas.ListaFichas == null){
             return new ArrayList<>();
@@ -185,6 +191,7 @@ public class AdministradorIndicadoresController extends Controller implements In
             .collect(Collectors.toList());
     }
     
+    // Metodo que valida si una ficha pertenece a la sucursal filtrada.
     private boolean verificarSucursal(Ficha ficha, String nombreSucursal){
         // Si no hay filtro de sucursal, incluir todas las fichas
         if(nombreSucursal == null){
@@ -222,6 +229,7 @@ public class AdministradorIndicadoresController extends Controller implements In
         return false; // El trámite NO existe en la sucursal solicitada
     }
     
+    // Metodo que valida si una ficha corresponde a la estacion seleccionada.
     private boolean verificarEstacion(Ficha ficha, String nombreSucursal, String claveEstacion){
         // Para fichas viejas sin estacionAtencion, permitirlas siempre si no hay filtro específico
         if(claveEstacion == null){
@@ -247,6 +255,7 @@ public class AdministradorIndicadoresController extends Controller implements In
         return resolverClaveEstacionExacta(ficha, nombreSucursal, claveEstacion) != null;
     }
 
+    // Metodo que busca la clave exacta de estacion para una ficha.
     private String resolverClaveEstacionExacta(Ficha ficha, String sucursalFiltrada, String claveEstacionFiltrada){
         if(ficha == null || ficha.getTramite() == null || ficha.getTramite().getNombre() == null){
             return null;
@@ -319,10 +328,12 @@ public class AdministradorIndicadoresController extends Controller implements In
         return null;
     }
 
+    // Metodo que construye una clave de estacion con formato uniforme.
     private String formatearClaveEstacion(String nombreEstacion, String nombreSucursal){
         return nombreEstacion + " (" + nombreSucursal + ")";
     }
 
+    // Metodo que obtiene la clave de estacion guardada en una ficha.
     private String obtenerClaveEstacionDeFicha(Ficha ficha){
         if(ficha == null || ficha.getEstacionAtencion() == null || ficha.getEstacionAtencion().isBlank()){
             return null;
@@ -333,6 +344,7 @@ public class AdministradorIndicadoresController extends Controller implements In
         return ficha.getEstacionAtencion();
     }
 
+    // Metodo que separa nombre de estacion y sucursal desde una clave.
     private String[] parsearClaveEstacion(String claveEstacion){
         if(claveEstacion == null || "Todas".equals(claveEstacion)){
             return new String[]{null, null};
@@ -346,6 +358,7 @@ public class AdministradorIndicadoresController extends Controller implements In
         return new String[]{nombreEstacion, nombreSucursal};
     }
     
+    // Metodo que carga el grafico de clientes mas atendidos.
     private void cargarGraficoClientes(List<Ficha> fichas){
         barChartClientes.getData().clear();
 
@@ -386,6 +399,7 @@ public class AdministradorIndicadoresController extends Controller implements In
     
     
     
+    // Metodo que carga el grafico de tramites mas solicitados.
     private void cargarGraficoTramites(List<Ficha> fichas){
         barChartTramites.getData().clear();
         
@@ -410,6 +424,7 @@ public class AdministradorIndicadoresController extends Controller implements In
         barChartTramites.getData().add(series);
     }
     
+    // Metodo que carga el grafico de atenciones por estacion.
     private void cargarGraficoEstaciones(List<Ficha> fichas, String sucursal, String claveEstacion){
         barChartEstaciones.getData().clear();
         

@@ -83,6 +83,7 @@ public class SucursalesAgregarController extends Controller implements Initializ
         }
     }
     
+    // Metodo que carga las sucursales guardadas para agregar o editar.
     private void cargarDatos(){
         try {
             String content = Files.readString(Path.of("sucursales.json"));
@@ -96,6 +97,7 @@ public class SucursalesAgregarController extends Controller implements Initializ
         }
     }
     
+    // Metodo que valida los datos antes de guardar la sucursal.
     private boolean validarCampos(){
         String nombre = txfNombreSucursal.getText().trim();
         String ubicacion = txfUbicacion.getText().trim();
@@ -126,6 +128,7 @@ public class SucursalesAgregarController extends Controller implements Initializ
     }
 
     @FXML
+   // Metodo que guarda una sucursal nueva o actualiza la seleccionada.
    private void onActionBtnGuardar(ActionEvent event) {
        if(!validarCampos()){
            return;
@@ -192,6 +195,7 @@ public class SucursalesAgregarController extends Controller implements Initializ
 }
 
     @FXML
+    // Metodo que cierra la ventana de sucursales sin guardar cambios.
     private void onActionBtnCancelar(ActionEvent event) {
         ((Stage)btnCancelar.getScene().getWindow()).close();
 
