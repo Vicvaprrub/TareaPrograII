@@ -5,8 +5,12 @@
 package cr.ac.una.tareaprograii.controller;
 
 import com.google.gson.Gson;
+import cr.ac.una.tareaprograii.model.Estacion;
 import cr.ac.una.tareaprograii.model.Ficha;
+import cr.ac.una.tareaprograii.model.ListaSucursales;
 import cr.ac.una.tareaprograii.model.ParametrosEmpresa;
+import cr.ac.una.tareaprograii.model.Sucursal;
+import cr.ac.una.tareaprograii.model.Tramite;
 import cr.ac.una.tareaprograii.util.FlowController;
 import cr.ac.una.tareaprograii.util.GeneradorColaFichas;
 import cr.ac.una.tareaprograii.util.GeneradorPDFs;
@@ -16,6 +20,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import io.github.palexdev.materialfx.controls.MFXButton;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -74,6 +80,7 @@ public class FuncionariosFichasController extends Controller implements Initiali
         else{
             new Mensaje().showModal(Alert.AlertType.WARNING, "Sin fichas", getStage(), "No hay fichas en espera");
         }
+        
     }
 
     @FXML
@@ -145,6 +152,30 @@ public class FuncionariosFichasController extends Controller implements Initiali
                     lblNombreEstación.setText(estacionActual);
                 }
                 colaFichas.setContextoAtencion(sucursalActual, estacionActual);
+                
+                String contentSucursales = Files.readString(Path.of("sucursales.json"));
+                ListaSucursales lista = gson.fromJson(contentSucursales, ListaSucursales.class);
+                List<String> tramitesPermitidos = new ArrayList<>();
+
+                for(Sucursal s : lista.ListaSucursales){
+                    if(s.getNombre().equalsIgnoreCase(sucursalActual)){
+        
+                        for(Estacion e : s.getEstaciones()){
+                            if(e.getNombre() != null && estacionActual != null && e.getNombre().trim().equalsIgnoreCase(estacionActual.trim())){
+
+                                for(Tramite t : e.getTramites()){
+                                    if(t.isActivo()){
+                                        tramitesPermitidos.add(t.getNombre());
+                                    }
+                                }
+
+                            }
+                        }
+                    }
+                }
+
+                colaFichas.setTramitesPermitidos(tramitesPermitidos);
+                
             } else {
                 colaFichas.setContextoAtencion(null, normalizarTexto(lblNombreEstación.getText()));
             }

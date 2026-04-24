@@ -4,11 +4,15 @@
  */
 package cr.ac.una.tareaprograii.util;
 
+import com.google.gson.Gson;
 import cr.ac.una.tareaprograii.model.Ficha;
 import cr.ac.una.tareaprograii.model.ListaSucursales;
 import cr.ac.una.tareaprograii.model.Sucursal;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Optional;
 import java.util.Queue;
 import javafx.collections.FXCollections;
@@ -28,12 +32,51 @@ public class GeneradorColaFichas {
     private Ficha ultimaFichaLlamada;
     private String sucursalActual;
     private String estacionActual;
+    private List<String> tramitesPermitidos;
+    
+    private void guardarCola(){
+        try {
+            Gson gson = new Gson();
+            String json = gson.toJson(colaFichas);
+            Files.writeString(Path.of("fichas.json"), json);
+        } catch (Exception e) {
+            System.out.println("Error guardando cola: " + e.getMessage());
+        }
+    }
+    
+    private void cargarCola(){
+        try {
+            String content = Files.readString(Path.of("fichas.json"));
+            Gson gson = new Gson();
+
+            Queue<Ficha> cola = gson.fromJson(content,
+            new com.google.gson.reflect.TypeToken<LinkedList<Ficha>>(){}.getType());
+
+            if(cola != null){
+            this.colaFichas.addAll(cola);
+            this.fichasEnEsperaObservable.addAll(cola);
+            }
+
+        } catch (Exception e) {
+            System.out.println("No hay cola previa");
+        }
+    }
+    
+    public synchronized void setTramitesPermitidos(List<String> tramites){
+        if(tramites == null || tramites.isEmpty()){
+            this.tramitesPermitidos = null;
+        } else {
+            this.tramitesPermitidos = tramites;
+        }
+    }
+    
     private GeneradorColaFichas(){
         this.colaFichas = new LinkedList<>();
         this.fichasEnEsperaObservable= FXCollections.observableArrayList();
         this.fichasAtendiendo= FXCollections.observableArrayList();
         this.historialLlamadas = FXCollections.observableArrayList();
         this.ultimaFichaLlamada=null;
+        cargarCola();
     }
     
     // Metodo que retorna la unica instancia de la cola de fichas.
@@ -53,6 +96,7 @@ public class GeneradorColaFichas {
         ficha.setEstado("ESPERA");
         colaFichas.add(ficha);
         fichasEnEsperaObservable.add(ficha);
+        guardarCola();
     }
     
     // Metodo que obtiene y marca la siguiente ficha para atencion.
@@ -62,7 +106,9 @@ public class GeneradorColaFichas {
         }
         
         for(Ficha f : colaFichas){ 
-            if(!f.getEstado().equals("ATENDIENDO") && !f.isPreferencial()){
+            if(!f.getEstado().equals("ATENDIENDO") && !f.isPreferencial() && (tramitesPermitidos == null || 
+        (f.getTramite() != null && 
+         tramitesPermitidos.contains(f.getTramite().getNombre())))){
                 colaFichas.remove(f);
                 fichasEnEsperaObservable.remove(f);
                 f.setEstado("ATENDIENDO");
@@ -73,6 +119,7 @@ public class GeneradorColaFichas {
                 fichasAtendiendo.add(f);
                 ultimaFichaLlamada = f;
                 registrarLlamada(f);
+                guardarCola();
                 return f;
             }
         }
@@ -81,7 +128,9 @@ public class GeneradorColaFichas {
     
     // Metodo que prioriza y obtiene la siguiente ficha preferencial.
     public synchronized Ficha obtenerPreferencial(){
-        Optional<Ficha> preferencial = colaFichas.stream().filter(Ficha::isPreferencial).findFirst();
+        Optional<Ficha> preferencial = colaFichas.stream().filter(f -> f.isPreferencial()&& (tramitesPermitidos == null || 
+        (f.getTramite() != null && 
+         tramitesPermitidos.contains(f.getTramite().getNombre())))).findFirst();
         if(preferencial.isPresent()){
             Ficha ficha =preferencial.get();
             colaFichas.remove(ficha);
@@ -101,7 +150,10 @@ public class GeneradorColaFichas {
     
     // Metodo que busca una ficha por numero y la pasa a atencion.
     public synchronized Ficha obtenerPorNumero(int numero){
-        Optional<Ficha> ficha = colaFichas.stream().filter(f->f.getNumero() == numero).findFirst();
+        Optional<Ficha> ficha = colaFichas.stream().filter(f -> f.getNumero() == numero &&
+        (tramitesPermitidos != null &&
+         f.getTramite() != null &&
+         tramitesPermitidos.contains(f.getTramite().getNombre()))).findFirst();
         if(ficha.isPresent()){
             Ficha f = ficha.get();
             colaFichas.remove(f);
@@ -112,6 +164,7 @@ public class GeneradorColaFichas {
             fichasAtendiendo.add(f);
             ultimaFichaLlamada = f;
             registrarLlamada(f);
+            guardarCola();
             return f;
         }
         return null;
