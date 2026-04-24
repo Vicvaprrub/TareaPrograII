@@ -62,7 +62,7 @@ public class GeneradorColaFichas {
         }
         
         for(Ficha f : colaFichas){ 
-            if(!f.getEstado().equals("ATENDIENDO")){
+            if(!f.getEstado().equals("ATENDIENDO") && !f.isPreferencial()){
                 colaFichas.remove(f);
                 fichasEnEsperaObservable.remove(f);
                 f.setEstado("ATENDIENDO");
