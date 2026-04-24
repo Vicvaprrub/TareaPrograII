@@ -75,6 +75,7 @@ public class AdministradorSucursalesController extends Controller implements Ini
         private MFXButton btn = new MFXButton("Estaciones");
 
         {
+            btn.getStyleClass().add("jfx-btnPeque");
             btn.setOnAction(event -> {
 
                 Sucursal sucursal = getTableView().getItems().get(getIndex());

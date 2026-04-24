@@ -10,30 +10,30 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="568.0" prefWidth="600.0" styleClass="module-content-root" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.FuncionariosRegistroController">
+<VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="568.0" prefWidth="600.0" styleClass="jfx-fondo-imagen" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.FuncionariosRegistroController">
    <children>
       <VBox alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="402.0" prefWidth="600.0" spacing="10.0" VBox.vgrow="ALWAYS">
          <padding>
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
          </padding>
          <children>
-            <Label alignment="CENTER" prefHeight="18.0" prefWidth="110.0" text="Registro de Clientes" />
+            <Label alignment="CENTER" prefHeight="43.0" prefWidth="296.0" styleClass="jfx-titlePeque" text="Registro de Clientes" />
             <HBox alignment="CENTER_LEFT" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="250.0" prefWidth="560.0" VBox.vgrow="ALWAYS">
                <children>
                   <VBox alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="149.0" prefWidth="85.0" spacing="40.0">
                      <children>
-                        <Label text="Cédula">
+                        <Label styleClass="jfx-titlePeque" text="Cédula">
                            <VBox.margin>
                               <Insets />
                            </VBox.margin>
                         </Label>
-                        <Label text="Nombre">
+                        <Label styleClass="jfx-titlePeque" text="Nombre">
                            <VBox.margin>
                               <Insets />
                            </VBox.margin>
                         </Label>
-                        <Label text="Edad" />
-                        <Label text="Foto" />
+                        <Label styleClass="jfx-titlePeque" text="Edad" />
+                        <Label styleClass="jfx-titlePeque" text="Foto" />
                      </children>
                   </VBox>
                   <VBox alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="206.0" prefWidth="471.0" spacing="10.0" HBox.hgrow="ALWAYS">
@@ -43,8 +43,8 @@
                         <MFXTextField fx:id="txfEdad" maxWidth="1.7976931348623157E308" />
                         <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
                            <children>
-                              <MFXButton fx:id="btnSeleccionarFoto" alignment="CENTER" maxWidth="1.7976931348623157E308" onAction="#onActionBtnSeleccionarFoto" prefHeight="26.0" prefWidth="356.0" text="Seleccionar Foto" />
-                              <MFXButton fx:id="btnTomarFoto" maxWidth="1.7976931348623157E308" onAction="#onActionBtnTomarFoto" prefHeight="26.0" prefWidth="370.0" text="Tomar Foto" />
+                              <MFXButton fx:id="btnSeleccionarFoto" alignment="CENTER" maxWidth="1.7976931348623157E308" onAction="#onActionBtnSeleccionarFoto" prefHeight="26.0" prefWidth="356.0" styleClass="jfx-btnPeque" text="Seleccionar Foto" />
+                              <MFXButton fx:id="btnTomarFoto" maxWidth="1.7976931348623157E308" onAction="#onActionBtnTomarFoto" prefHeight="26.0" prefWidth="370.0" styleClass="jfx-btnPeque" text="Tomar Foto" />
                            </children>
                         </HBox>
                      </children>
@@ -53,16 +53,16 @@
             </HBox>
             <HBox alignment="CENTER" prefHeight="74.0" prefWidth="560.0" spacing="15.0">
                <children>
-                  <MFXButton fx:id="btnGuardarRegistro" onAction="#onActionBtnGuardar" prefHeight="26.0" prefWidth="137.0" text="Guardar" />
-                  <MFXButton fx:id="btnEliminarRegistro" onAction="#onActionBtnEliminar" prefHeight="26.0" prefWidth="137.0" text="Eliminar" />
-                  <MFXButton fx:id="btnEditarRegistro" layoutX="293.0" layoutY="12.0" onAction="#onActionBtnEditar" prefHeight="26.0" prefWidth="137.0" text="Editar" />
-                  <MFXButton fx:id="btnCancelarAcciones" layoutX="374.0" layoutY="12.0" onAction="#onActionBtnCancelarAcciones" prefHeight="26.0" prefWidth="137.0" text="Cancelar Acción" />
+                  <MFXButton fx:id="btnGuardarRegistro" onAction="#onActionBtnGuardar" prefHeight="26.0" prefWidth="137.0" styleClass="jfx-btnPeque" text="Guardar" />
+                  <MFXButton fx:id="btnEliminarRegistro" onAction="#onActionBtnEliminar" prefHeight="26.0" prefWidth="137.0" styleClass="jfx-btnPeque" text="Eliminar" />
+                  <MFXButton fx:id="btnEditarRegistro" layoutX="293.0" layoutY="12.0" onAction="#onActionBtnEditar" prefHeight="26.0" prefWidth="137.0" styleClass="jfx-btnPeque" text="Editar" />
+                  <MFXButton fx:id="btnCancelarAcciones" layoutX="374.0" layoutY="12.0" onAction="#onActionBtnCancelarAcciones" prefHeight="26.0" prefWidth="137.0" styleClass="jfx-btnPeque" text="Cancelar Acción" />
                </children>
             </HBox>
-            <HBox maxWidth="1.7976931348623157E308" spacing="20.0" VBox.vgrow="ALWAYS">
+            <HBox maxWidth="1.7976931348623157E308" prefWidth="560.0" spacing="20.0" VBox.vgrow="ALWAYS">
                <children>
-                  <MFXTextField fx:id="txfBusquedaCliente" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="50.0" prefWidth="149.0" promptText="Busqueda de Cliente" />
-                  <ImageView fx:id="imgFoto" fitHeight="150.0" fitWidth="287.0" pickOnBounds="true" preserveRatio="true" />
+                  <MFXTextField fx:id="txfBusquedaCliente" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="50.0" prefWidth="149.0" promptText="Busqueda de Cliente" styleClass="mfx-text-field" />
+                  <ImageView fx:id="imgFoto" fitHeight="130.0" fitWidth="287.0" pickOnBounds="true" preserveRatio="true" />
                </children>
             </HBox>
             <VBox maxHeight="1.7976931348623157E308" VBox.vgrow="ALWAYS">

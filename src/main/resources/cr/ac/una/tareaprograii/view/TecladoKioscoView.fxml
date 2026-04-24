@@ -6,82 +6,82 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 
-<BorderPane styleClass="kiosco-content-root" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.TecladoKioscoController">
+<BorderPane styleClass="jfx-fondo-imagen" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.TecladoKioscoController">
    <center>
       <AnchorPane id="AnchorPane" prefHeight="340.0" prefWidth="600.0" BorderPane.alignment="CENTER">
          <children>
             <HBox alignment="CENTER" layoutX="3.0" layoutY="-21.0" maxWidth="1.7976931348623157E308" prefHeight="75.0" prefWidth="593.0" spacing="5.0" AnchorPane.bottomAnchor="246.33333333333331" AnchorPane.leftAnchor="3.0" AnchorPane.rightAnchor="4.333333333333371" AnchorPane.topAnchor="-21.0">
                <children>
-                  <MFXButton fx:id="btnN0" layoutX="757.0" layoutY="20.0" onAction="#onActionTeclado" prefHeight="60.0" prefWidth="55.0" text="0" />
-                  <MFXButton fx:id="btnN1" layoutX="523.0" layoutY="15.0" onAction="#onActionTeclado" prefHeight="60.0" prefWidth="55.0" text="1">
+                  <MFXButton fx:id="btnN0" layoutX="757.0" layoutY="20.0" onAction="#onActionTeclado" prefHeight="60.0" prefWidth="55.0" styleClass="jfx-btnPeque" text="0" />
+                  <MFXButton fx:id="btnN1" layoutX="523.0" layoutY="15.0" onAction="#onActionTeclado" prefHeight="60.0" prefWidth="55.0" styleClass="jfx-btnPeque" text="1">
                      <HBox.margin>
                         <Insets />
                      </HBox.margin>
                   </MFXButton>
-                  <MFXButton fx:id="btnN2" layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="60.0" prefWidth="55.0" text="2" />
-                  <MFXButton fx:id="btnN3" layoutX="463.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="60.0" prefWidth="55.0" text="3" />
-                  <MFXButton fx:id="btnN4" layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="60.0" prefWidth="55.0" text="4" />
-                  <MFXButton fx:id="btnN5" layoutX="463.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="60.0" prefWidth="55.0" text="5" />
-                  <MFXButton fx:id="btnN6" layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="60.0" prefWidth="55.0" text="6" />
-                  <MFXButton fx:id="btnN7" layoutX="364.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="60.0" prefWidth="55.0" text="7" />
-                  <MFXButton fx:id="btnN8" layoutX="314.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="60.0" prefWidth="55.0" text="8" />
-                  <MFXButton fx:id="btnN9" layoutX="364.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="60.0" prefWidth="55.0" text="9" />
+                  <MFXButton fx:id="btnN2" layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="60.0" prefWidth="55.0" styleClass="jfx-btnPeque" text="2" />
+                  <MFXButton fx:id="btnN3" layoutX="463.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="60.0" prefWidth="55.0" styleClass="jfx-btnPeque" text="3" />
+                  <MFXButton fx:id="btnN4" layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="60.0" prefWidth="55.0" styleClass="jfx-btnPeque" text="4" />
+                  <MFXButton fx:id="btnN5" layoutX="463.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="60.0" prefWidth="55.0" styleClass="jfx-btnPeque" text="5" />
+                  <MFXButton fx:id="btnN6" layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="60.0" prefWidth="55.0" styleClass="jfx-btnPeque" text="6" />
+                  <MFXButton fx:id="btnN7" layoutX="364.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="60.0" prefWidth="55.0" styleClass="jfx-btnPeque" text="7" />
+                  <MFXButton fx:id="btnN8" layoutX="314.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="60.0" prefWidth="55.0" styleClass="jfx-btnPeque" text="8" />
+                  <MFXButton fx:id="btnN9" layoutX="364.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="60.0" prefWidth="55.0" styleClass="jfx-btnPeque" text="9" />
                </children>
             </HBox>
             <HBox alignment="CENTER" layoutX="4.0" layoutY="70.0" maxWidth="1.7976931348623157E308" prefHeight="70.0" prefWidth="70.0" spacing="5.0" AnchorPane.leftAnchor="4.0" AnchorPane.rightAnchor="4.0">
                <children>
-                  <MFXButton layoutX="757.0" layoutY="20.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" text="Q" />
-                  <MFXButton layoutX="523.0" layoutY="15.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" text="W">
+                  <MFXButton layoutX="757.0" layoutY="20.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" styleClass="jfx-btnPeque" text="Q" />
+                  <MFXButton layoutX="523.0" layoutY="15.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" styleClass="jfx-btnPeque" text="W">
                      <HBox.margin>
                         <Insets />
                      </HBox.margin>
                   </MFXButton>
-                  <MFXButton layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" text="E" />
-                  <MFXButton layoutX="463.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" text="R" />
-                  <MFXButton layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" text="T" />
-                  <MFXButton layoutX="463.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" text="Y" />
-                  <MFXButton layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" text="U" />
-                  <MFXButton layoutX="364.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" text="I" />
-                  <MFXButton layoutX="314.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" text="O" />
-                  <MFXButton layoutX="364.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" text="P" />
+                  <MFXButton layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" styleClass="jfx-btnPeque" text="E" />
+                  <MFXButton layoutX="463.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" styleClass="jfx-btnPeque" text="R" />
+                  <MFXButton layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" styleClass="jfx-btnPeque" text="T" />
+                  <MFXButton layoutX="463.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" styleClass="jfx-btnPeque" text="Y" />
+                  <MFXButton layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" styleClass="jfx-btnPeque" text="U" />
+                  <MFXButton layoutX="364.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" styleClass="jfx-btnPeque" text="I" />
+                  <MFXButton layoutX="314.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" styleClass="jfx-btnPeque" text="O" />
+                  <MFXButton layoutX="364.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" styleClass="jfx-btnPeque" text="P" />
                </children>
             </HBox>
             <HBox alignment="CENTER" layoutX="4.0" layoutY="135.0" maxWidth="1.7976931348623157E308" prefHeight="70.0" prefWidth="70.0" spacing="5.0" AnchorPane.leftAnchor="4.0" AnchorPane.rightAnchor="4.0">
                <children>
-                  <MFXButton layoutX="757.0" layoutY="20.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" text="A" />
-                  <MFXButton layoutX="523.0" layoutY="15.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" text="S">
+                  <MFXButton layoutX="757.0" layoutY="20.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" styleClass="jfx-btnPeque" text="A" />
+                  <MFXButton layoutX="523.0" layoutY="15.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" styleClass="jfx-btnPeque" text="S">
                      <HBox.margin>
                         <Insets />
                      </HBox.margin>
                   </MFXButton>
-                  <MFXButton layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" text="D" />
-                  <MFXButton layoutX="463.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" text="F" />
-                  <MFXButton layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" text="G" />
-                  <MFXButton layoutX="463.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" text="H" />
-                  <MFXButton layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" text="J" />
-                  <MFXButton layoutX="364.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" text="K" />
-                  <MFXButton layoutX="314.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" text="L" />
+                  <MFXButton layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" styleClass="jfx-btnPeque" text="D" />
+                  <MFXButton layoutX="463.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" styleClass="jfx-btnPeque" text="F" />
+                  <MFXButton layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" styleClass="jfx-btnPeque" text="G" />
+                  <MFXButton layoutX="463.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" styleClass="jfx-btnPeque" text="H" />
+                  <MFXButton layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" styleClass="jfx-btnPeque" text="J" />
+                  <MFXButton layoutX="364.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" styleClass="jfx-btnPeque" text="K" />
+                  <MFXButton layoutX="314.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="70.0" styleClass="jfx-btnPeque" text="L" />
                </children>
             </HBox>
             <HBox alignment="CENTER" layoutX="4.0" layoutY="198.0" maxWidth="1.7976931348623157E308" prefHeight="70.0" prefWidth="70.0" spacing="5.0" AnchorPane.leftAnchor="4.0" AnchorPane.rightAnchor="4.0">
                <children>
-                  <MFXButton layoutX="757.0" layoutY="20.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="60.0" text="Z" />
-                  <MFXButton fx:id="btnN1111" layoutX="523.0" layoutY="15.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="60.0" text="X">
+                  <MFXButton layoutX="757.0" layoutY="20.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="60.0" styleClass="jfx-btnPeque" text="Z" />
+                  <MFXButton fx:id="btnN1111" layoutX="523.0" layoutY="15.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="60.0" styleClass="jfx-btnPeque" text="X">
                      <HBox.margin>
                         <Insets />
                      </HBox.margin>
                   </MFXButton>
-                  <MFXButton fx:id="btnN2111" layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="60.0" text="C" />
-                  <MFXButton fx:id="btnN3111" layoutX="463.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="60.0" text="V" />
-                  <MFXButton fx:id="btnN4111" layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="60.0" text="B" />
-                  <MFXButton fx:id="btnN5111" layoutX="463.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="60.0" text="N" />
-                  <MFXButton fx:id="btnN6111" layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="60.0" text="M" />
+                  <MFXButton fx:id="btnN2111" layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="60.0" styleClass="jfx-btnPeque" text="C" />
+                  <MFXButton fx:id="btnN3111" layoutX="463.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="60.0" styleClass="jfx-btnPeque" text="V" />
+                  <MFXButton fx:id="btnN4111" layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="60.0" styleClass="jfx-btnPeque" text="B" />
+                  <MFXButton fx:id="btnN5111" layoutX="463.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="60.0" styleClass="jfx-btnPeque" text="N" />
+                  <MFXButton fx:id="btnN6111" layoutX="413.0" layoutY="23.0" onAction="#onActionTeclado" prefHeight="55.0" prefWidth="60.0" styleClass="jfx-btnPeque" text="M" />
                </children>
             </HBox>
             <HBox alignment="CENTER" layoutX="259.0" layoutY="251.0" spacing="50.0" AnchorPane.bottomAnchor="0.3333333333333144" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
                <children>
-                  <MFXButton onAction="#onActionTeclado" prefHeight="70.0" prefWidth="80.0" text="Borrar" />
-                  <MFXButton fx:id="btnConfirmarCedula" onAction="#onActionConfirmarCedula" prefHeight="70.0" prefWidth="80.0" text="Confirmar">
+                  <MFXButton onAction="#onActionTeclado" prefHeight="70.0" prefWidth="80.0" styleClass="jfx-btnPeque" text="Borrar" />
+                  <MFXButton fx:id="btnConfirmarCedula" onAction="#onActionConfirmarCedula" prefHeight="70.0" prefWidth="80.0" styleClass="jfx-btnPeque" text="Confirmar">
                      <HBox.margin>
                         <Insets />
                      </HBox.margin>

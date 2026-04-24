@@ -6,15 +6,15 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane styleClass="module-content-root" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.AdministradorAgregarTramiteController">
+<BorderPane styleClass="jfx-fondo-imagen" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.AdministradorAgregarTramiteController">
    <center>
       <VBox alignment="CENTER" prefHeight="400.0" prefWidth="600.0" spacing="10.0">
          <children>
-            <MFXTextField fx:id="txfNombreTramite" floatingText="Nombre del Tramite" prefHeight="62.0" prefWidth="219.0" />
+            <MFXTextField fx:id="txfNombreTramite" floatingText="Nombre del Tramite" prefHeight="62.0" prefWidth="219.0" styleClass="mfx-text-field" />
             <HBox alignment="CENTER" spacing="10.0">
                <children>
-                  <Button fx:id="btnAgregar" mnemonicParsing="false" onAction="#onActionBtnAgregar" text="Agregar" />
-                  <Button fx:id="btnCancelarCrTr" mnemonicParsing="false" onAction="#onActionBtnCancelarCrTr" text="Cancelar" />
+                  <Button fx:id="btnAgregar" mnemonicParsing="false" onAction="#onActionBtnAgregar" styleClass="jfx-btnPeque" text="Agregar" />
+                  <Button fx:id="btnCancelarCrTr" mnemonicParsing="false" onAction="#onActionBtnCancelarCrTr" styleClass="jfx-btnPeque" text="Cancelar" />
                </children>
             </HBox>
          </children>

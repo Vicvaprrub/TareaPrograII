@@ -12,40 +12,40 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" prefHeight="800.0" prefWidth="700.0" spacing="2.0" styleClass="module-content-root" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.AdministradorIndicadoresController">
+<VBox alignment="CENTER" prefHeight="800.0" prefWidth="700.0" spacing="2.0" styleClass="jfx-fondo-imagen" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.AdministradorIndicadoresController">
    <children>
       <VBox alignment="CENTER" prefHeight="50.0" prefWidth="690.0">
          <children>
-            <Label text="Filtros" />
+            <Label styleClass="jfx-titlePeque" text="Filtros" />
             <HBox alignment="CENTER" prefHeight="9.0" prefWidth="690.0" spacing="10.0">
                <children>
                   <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
                      <children>
-                        <Label text="Sucursal" />
+                        <Label styleClass="jfx-titlePeque" text="Sucursal" />
                         <ComboBox fx:id="cmbSucursal" prefWidth="150.0" />
                      </children>
                   </VBox>
                   <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
                      <children>
-                        <Label text="Estación" />
+                        <Label styleClass="jfx-titlePeque" text="Estación" />
                         <ComboBox fx:id="cmbEstacion" prefWidth="150.0" />
                      </children>
                   </VBox>
                   <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
                      <children>
-                        <Label text="Fecha Inicio" />
+                        <Label styleClass="jfx-titlePeque" text="Fecha Inicio" />
                         <MFXDatePicker fx:id="dpFechaInicio" />
                      </children>
                   </VBox>
                   <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
                      <children>
-                        <Label text="Fecha Fin" />
+                        <Label styleClass="jfx-titlePeque" text="Fecha Fin" />
                         <MFXDatePicker fx:id="dpFechaFin" />
                      </children>
                   </VBox>
                   <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
                      <children>
-                        <MFXButton fx:id="btnFiltrar" onAction="#onActionBtnFiltrar" text="Filtrar" />
+                        <MFXButton fx:id="btnFiltrar" onAction="#onActionBtnFiltrar" styleClass="jfx-btnPeque" text="Filtrar" />
                      </children>
                   </VBox>
                </children>

@@ -9,16 +9,16 @@
 
 <BorderPane prefHeight="325.0" prefWidth="350.0" styleClass="module-content-root" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.FuncionariosFichasController">
    <top>
-      <Label fx:id="lblNombreEstación" text="Estación X" BorderPane.alignment="CENTER" />
+      <Label fx:id="lblNombreEstación" styleClass="jfx-titlePeque" text="Estación X" BorderPane.alignment="CENTER" />
    </top>
    <right>
       <VBox alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" prefHeight="278.0" prefWidth="187.0" spacing="15.0" BorderPane.alignment="CENTER">
          <children>
-            <Label text="Acciones" />
-            <MFXButton fx:id="btnLlamar" onAction="#onActionBtnLlamarSiguiente" prefHeight="46.0" prefWidth="150.0" text="Llamar Siguiente" />
-            <MFXButton fx:id="btnRepetir" layoutX="33.0" layoutY="43.0" onAction="#onActionBtnRepetirLlamada" prefHeight="46.0" prefWidth="150.0" text="Repetir Llamada" />
-            <MFXButton fx:id="btnLlamarPreferencial" layoutX="33.0" layoutY="84.0" onAction="#onActionBtnLlamarPreferencial" prefHeight="42.0" prefWidth="150.0" text="Llamar Preferencial" />
-            <MFXButton fx:id="btnLlamarEspecifico" layoutX="33.0" layoutY="124.0" onAction="#onActionBtnLlamarEspecifica" prefHeight="46.0" prefWidth="150.0" text="Llamar específica" />
+            <Label styleClass="jfx-titlePeque" text="Acciones" />
+            <MFXButton fx:id="btnLlamar" onAction="#onActionBtnLlamarSiguiente" prefHeight="46.0" prefWidth="150.0" styleClass="jfx-btnPeque" text="Llamar Siguiente" />
+            <MFXButton fx:id="btnRepetir" layoutX="33.0" layoutY="43.0" onAction="#onActionBtnRepetirLlamada" prefHeight="46.0" prefWidth="150.0" styleClass="jfx-btnPeque" text="Repetir Llamada" />
+            <MFXButton fx:id="btnLlamarPreferencial" layoutX="33.0" layoutY="84.0" onAction="#onActionBtnLlamarPreferencial" prefHeight="42.0" prefWidth="150.0" styleClass="jfx-btnPeque" text="Llamar Preferencial" />
+            <MFXButton fx:id="btnLlamarEspecifico" layoutX="33.0" layoutY="124.0" onAction="#onActionBtnLlamarEspecifica" prefHeight="46.0" prefWidth="150.0" styleClass="jfx-btnPeque" text="Llamar específica" />
          </children>
          <padding>
             <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
@@ -28,8 +28,8 @@
    <bottom>
       <HBox alignment="CENTER_LEFT" prefHeight="14.0" prefWidth="864.0" spacing="5.0" BorderPane.alignment="CENTER">
          <children>
-            <Label text="Última Ficha Llamada:" />
-            <Label fx:id="lblUltimaFicha" text="X" />
+            <Label styleClass="jfx-titlePeque" text="Última Ficha Llamada:" />
+            <Label fx:id="lblUltimaFicha" styleClass="jfx-titlePeque" text="X" />
          </children>
       </HBox>
    </bottom>

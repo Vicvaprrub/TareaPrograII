@@ -82,6 +82,8 @@ public class KioscoController extends Controller implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        
+        
        txfCedula.textProperty().addListener((obs, oldVal, newVal)->{
     String cedula = newVal.trim();
 
@@ -205,9 +207,10 @@ public class KioscoController extends Controller implements Initializable {
         for(Tramite t : lTramites){
             
             MFXButton b = new MFXButton(t.getNombre());
-            b.setPrefSize(200, 100);
-            b.setMinSize(200, 100);
-            b.setMaxSize(200, 100);
+            b.setPrefSize(200, 80);
+            b.setMinSize(200, 80);
+            b.setMaxSize(200, 80);
+            b.getStyleClass().add("jfx-btn");
             b.setOnAction(e->{ tramiteSeleccionado = t.getNombre();
                 new Mensaje().showModal(Alert.AlertType.INFORMATION, "", getStage(), "Tramite seleccionado: "+ t.getNombre());
             });

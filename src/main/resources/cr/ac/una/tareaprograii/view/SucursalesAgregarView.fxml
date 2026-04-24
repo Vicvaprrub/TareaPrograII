@@ -7,18 +7,18 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" styleClass="module-content-root" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.SucursalesAgregarController">
+<VBox alignment="CENTER" styleClass="jfx-fondo-imagen" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.SucursalesAgregarController">
    <children>
       <VBox alignment="CENTER" prefHeight="400.0" prefWidth="600.0" spacing="10.0">
          <children>
-            <Label text="Añadir Sucursal" />
-            <MFXTextField fx:id="txfNombreSucursal" prefHeight="52.0" prefWidth="360.0" promptText="Nombre de la sucursal" />
-            <MFXTextField fx:id="txfUbicacion" prefHeight="52.0" prefWidth="360.0" promptText="Ubicacion" />
-            <MFXTextField fx:id="txfCantidadEstaciones" prefHeight="52.0" prefWidth="360.0" promptText="Cantidad de estaciones" />
+            <Label styleClass="jfx-titlePeque" text="Añadir Sucursal" />
+            <MFXTextField fx:id="txfNombreSucursal" prefHeight="52.0" prefWidth="360.0" promptText="Nombre de la sucursal" styleClass="mfx-text-field" />
+            <MFXTextField fx:id="txfUbicacion" prefHeight="52.0" prefWidth="360.0" promptText="Ubicacion" styleClass="mfx-text-field" />
+            <MFXTextField fx:id="txfCantidadEstaciones" prefHeight="52.0" prefWidth="360.0" promptText="Cantidad de estaciones" styleClass="mfx-text-field" />
             <HBox alignment="CENTER" prefHeight="72.0" prefWidth="579.0" spacing="10.0">
                <children>
-                  <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#onActionBtnGuardar" text="Guardar" />
-                  <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#onActionBtnCancelar" text="Cancelar" />
+                  <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#onActionBtnGuardar" styleClass="jfx-btnPeque" text="Guardar" />
+                  <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#onActionBtnCancelar" styleClass="jfx-btnPeque" text="Cancelar" />
                </children>
                <padding>
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />

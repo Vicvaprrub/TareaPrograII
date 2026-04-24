@@ -16,14 +16,14 @@
    <left>
       <VBox alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" prefHeight="440.0" prefWidth="174.0" spacing="10.0" BorderPane.alignment="CENTER">
          <children>
-            <MFXTextField fx:id="txfBusquedaTramites" prefHeight="52.0" prefWidth="176.0" promptText="Busqueda" />
+            <MFXTextField fx:id="txfBusquedaTramites" prefHeight="52.0" prefWidth="176.0" promptText="Busqueda" styleClass="mfx-text-field" />
             <VBox fx:id="vboxMiddle" alignment="CENTER" maxHeight="1.7976931348623157E308" prefHeight="306.0" prefWidth="154.0" VBox.vgrow="ALWAYS" />
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
                <padding>
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </padding>
                <children>
-                  <Button fx:id="btnAgregarTramite" mnemonicParsing="false" onAction="#onActionBtnAgregarTramite">
+                  <Button fx:id="btnAgregarTramite" mnemonicParsing="false" onAction="#onActionBtnAgregarTramite" styleClass="jfx-btnPeque">
                      <graphic>
                         <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -32,7 +32,7 @@
                         </ImageView>
                      </graphic>
                   </Button>
-                  <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#onActionBtnEliminar">
+                  <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#onActionBtnEliminar" styleClass="jfx-btnPeque">
                      <graphic>
                         <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -41,7 +41,7 @@
                         </ImageView>
                      </graphic>
                   </Button>
-                  <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#onActionBtnEditar">
+                  <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#onActionBtnEditar" styleClass="jfx-btnPeque">
                      <graphic>
                         <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -63,7 +63,7 @@
          <children>
             <TableView fx:id="tablaTramites" prefHeight="438.0" prefWidth="476.0" VBox.vgrow="ALWAYS">
               <columns>
-                <TableColumn fx:id="colDisponible" id="activo" prefWidth="75.0" text="Disponible">
+                <TableColumn id="activo" fx:id="colDisponible" prefWidth="75.0" text="Disponible">
                     <cellValueFactory>
                         <PropertyValueFactory property="activo" />
                     </cellValueFactory>
