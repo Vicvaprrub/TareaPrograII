@@ -5,6 +5,7 @@
 package cr.ac.una.tareaprograii.controller;
 
 import com.google.gson.Gson;
+import cr.ac.una.tareaprograii.App;
 import cr.ac.una.tareaprograii.model.Cliente;
 import cr.ac.una.tareaprograii.model.ListaClientes;
 import cr.ac.una.tareaprograii.model.ParametrosEmpresa;
@@ -462,16 +463,20 @@ public class FuncionariosRegistroController extends Controller implements Initia
     private void abrirCamaraEnModal(){
         Stage stageCamara = new Stage();
         stageCamara.setTitle("Capturar Foto");
-        stageCamara.setWidth(400);
-        stageCamara.setHeight(500);
+        stageCamara.setWidth(460);
+        stageCamara.setHeight(560);
         stageCamara.initModality(javafx.stage.Modality.APPLICATION_MODAL);
         javafx.scene.layout.VBox vbox = new javafx.scene.layout.VBox(10);
+        vbox.getStyleClass().add("camera-modal-root");
+        vbox.setAlignment(javafx.geometry.Pos.CENTER);
         vbox.setPadding(new javafx.geometry.Insets(10));
         ImageView imgCamara = new ImageView();
+        imgCamara.getStyleClass().add("camera-modal-preview");
         imgCamara.setFitHeight(300);
-        imgCamara.setFitWidth(400);
+        imgCamara.setFitWidth(420);
         imgCamara.setPreserveRatio(true);
         javafx.scene.control.Button btnCapturar = new javafx.scene.control.Button("Capturar Foto");
+        btnCapturar.getStyleClass().add("camera-modal-button");
         
         btnCapturar.setOnAction(e->{
             try {
@@ -492,8 +497,13 @@ public class FuncionariosRegistroController extends Controller implements Initia
                 ex.printStackTrace();   
             }
         });
-        vbox.getChildren().addAll(imgCamara, btnCapturar);
+        javafx.scene.layout.HBox actionBox = new javafx.scene.layout.HBox();
+        actionBox.setAlignment(javafx.geometry.Pos.CENTER);
+        actionBox.getChildren().add(btnCapturar);
+
+        vbox.getChildren().addAll(imgCamara, actionBox);
         javafx.scene.Scene scene = new javafx.scene.Scene(vbox);
+        scene.getStylesheets().add(App.class.getResource("view/Styles.css").toExternalForm());
         stageCamara.setScene(scene);
         stageCamara.setOnCloseRequest(event->{
             camaraActiva = false;

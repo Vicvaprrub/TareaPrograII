@@ -21,7 +21,7 @@
                   <Insets bottom="20.0" left="10.0" right="10.0" top="20.0" />
                </padding>
                <children>
-                  <MFXTextField fx:id="txfBusquedaSucursales" floatingText="Busqueda" prefHeight="55.0" prefWidth="176.0" />
+                  <MFXTextField fx:id="txfBusquedaSucursales" prefHeight="52.0" prefWidth="176.0" promptText="Busqueda" />
                </children>
             </VBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0">

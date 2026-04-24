@@ -39,6 +39,7 @@
                      </VBox.margin>
                   </MFXTextField>
                   <MFXScrollPane fitToWidth="true" prefHeight="236.0" prefWidth="560.0" VBox.vgrow="ALWAYS">
+                  <MFXScrollPane prefHeight="236.0" prefWidth="560.0" styleClass="kiosco-tramites-scroll">
                      <content>
                         <GridPane fx:id="gpKioskoTramites" prefWidth="560.0" >
                           <columnConstraints>

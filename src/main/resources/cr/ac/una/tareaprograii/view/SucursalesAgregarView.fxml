@@ -12,9 +12,9 @@
       <VBox alignment="CENTER" prefHeight="400.0" prefWidth="600.0" spacing="10.0">
          <children>
             <Label text="Añadir Sucursal" />
-            <MFXTextField fx:id="txfNombreSucursal" floatingText="Nombre de la sucursal" prefHeight="55.0" prefWidth="360.0" />
-            <MFXTextField fx:id="txfUbicacion" floatingText="Ubicacion" prefHeight="55.0" prefWidth="360.0" />
-            <MFXTextField fx:id="txfCantidadEstaciones" floatingText="Cantidad de estaciones" prefHeight="55.0" prefWidth="360.0" />
+            <MFXTextField fx:id="txfNombreSucursal" prefHeight="52.0" prefWidth="360.0" promptText="Nombre de la sucursal" />
+            <MFXTextField fx:id="txfUbicacion" prefHeight="52.0" prefWidth="360.0" promptText="Ubicacion" />
+            <MFXTextField fx:id="txfCantidadEstaciones" prefHeight="52.0" prefWidth="360.0" promptText="Cantidad de estaciones" />
             <HBox alignment="CENTER" prefHeight="72.0" prefWidth="579.0" spacing="10.0">
                <children>
                   <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#onActionBtnGuardar" text="Guardar" />

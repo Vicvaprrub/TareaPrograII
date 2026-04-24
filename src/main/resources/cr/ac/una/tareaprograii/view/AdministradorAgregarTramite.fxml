@@ -10,7 +10,7 @@
    <center>
       <VBox alignment="CENTER" prefHeight="400.0" prefWidth="600.0" spacing="10.0">
          <children>
-            <MFXTextField fx:id="txfNombreTramite" floatingText="Nombre del Tramite" prefHeight="49.0" prefWidth="219.0" />
+            <MFXTextField fx:id="txfNombreTramite" floatingText="Nombre del Tramite" prefHeight="62.0" prefWidth="219.0" />
             <HBox alignment="CENTER" spacing="10.0">
                <children>
                   <Button fx:id="btnAgregar" mnemonicParsing="false" onAction="#onActionBtnAgregar" text="Agregar" />

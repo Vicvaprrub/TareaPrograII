@@ -96,6 +96,9 @@ public class FlowController {
             
             this.mainStage.setScene(new Scene(FXMLLoader.load(App.class.getResource("view/MenuPrincipalView.fxml"), this.idioma)));
             MFXThemeManager.addOn(this.mainStage.getScene(), Themes.DEFAULT, Themes.LEGACY);
+            this.mainStage.setResizable(true);
+            this.mainStage.setMinWidth(920);
+            this.mainStage.setMinHeight(620);
             this.mainStage.show();
         } catch (IOException ex) {
             java.util.logging.Logger.getLogger(FlowController.class.getName()).log(Level.SEVERE, "Error inicializando la vista base.", ex);
