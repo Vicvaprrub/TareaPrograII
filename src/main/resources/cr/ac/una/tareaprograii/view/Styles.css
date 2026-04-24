@@ -47,15 +47,11 @@
 .mfx-date-picker .floating-text {
     -fx-text-fill: #b9d5ff;
     -fx-background-color: rgba(10, 27, 76, 0.94);
-    -fx-padding: 0 5 0 5;
     -fx-background-radius: 6;
 }
 
 .mfx-text-field,
 .mfx-password-field,
-.mfx-date-picker {
-    -fx-padding: 8 10 4 10;
-}
 
 .mfx-text-field .text-field,
 .mfx-password-field .text-field,
@@ -70,7 +66,6 @@
     -fx-border-radius: 0;
     -fx-text-fill: #eaf3ff;
     -fx-prompt-text-fill: #aac9f6;
-    -fx-padding: 1 6 1 6;
 }
 
 .mfx-text-field .floating-text,
@@ -81,9 +76,6 @@
 
 .mfx-text-field:floating,
 .mfx-password-field:floating,
-.mfx-date-picker:floating {
-    -fx-padding: 12 10 5 10;
-}
 
 .mfx-date-picker-popup,
 .mfx-date-picker .popup,
@@ -261,7 +253,6 @@
 .module-content-root .mfx-text-field,
 .module-content-root .mfx-password-field,
 .module-content-root .mfx-date-picker {
-    -fx-padding: 14 12 6 12;
 }
 
 .module-content-root .mfx-text-field .floating-text,
@@ -270,7 +261,6 @@
     -fx-text-fill: #b6d4ff;
     -fx-background-color: rgba(11, 28, 78, 0.95);
     -fx-background-radius: 6;
-    -fx-padding: 0 5 0 5;
 }
 
 .module-content-root .mfx-text-field .text-field,
