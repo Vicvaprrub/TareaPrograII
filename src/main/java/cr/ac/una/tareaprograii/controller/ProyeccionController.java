@@ -14,6 +14,7 @@ import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -63,7 +64,9 @@ public class ProyeccionController extends Controller implements Initializable {
     private Pane tickerViewport;
     @FXML
     private Label textoMovil;
-
+    @FXML
+    private Label lblReloj;
+    
     private GeneradorColaFichas colaFichas;
     private final List<Label> labelsUltimas = new ArrayList<>();
     private TranslateTransition animacionCinta;
@@ -71,12 +74,22 @@ public class ProyeccionController extends Controller implements Initializable {
     private String ultimoTextoCintaNormalizado;
     private Instant ultimaModificacionParametros;
     private final ListChangeListener<Ficha> historialListener = change -> actualizarPanelFichas();
+    
 
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        
+        Timeline reloj = new Timeline(new KeyFrame(Duration.seconds(1), e -> {
+    LocalTime ahora = LocalTime.now();
+    lblReloj.setText(String.format("%02d:%02d:%02d", 
+        ahora.getHour(), ahora.getMinute(), ahora.getSecond()));
+        }));
+        reloj.setCycleCount(Timeline.INDEFINITE);
+        reloj.play();
+        
         colaFichas = GeneradorColaFichas.getInstance();
         labelsUltimas.add(lblUltima1);
         labelsUltimas.add(lblUltima2);

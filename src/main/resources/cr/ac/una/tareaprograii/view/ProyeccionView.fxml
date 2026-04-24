@@ -13,14 +13,14 @@
    <children>
       <Button fx:id="btnRegresar" layoutX="24.0" layoutY="18.0" mnemonicParsing="false" onAction="#onActionBtnRegresar" styleClass="proyeccion-regresar" text="Regresar" />
 
-      <VBox alignment="TOP_CENTER" spacing="26.0" AnchorPane.bottomAnchor="64.0" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="24.0" AnchorPane.topAnchor="24.0">
+      <VBox alignment="TOP_CENTER" layoutX="24.0" layoutY="24.0" spacing="26.0" AnchorPane.bottomAnchor="64.0" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="24.0" AnchorPane.topAnchor="24.0">
          <children>
-            <Label styleClass="jfx-title" text="Pantalla de Proyeccion" />
+            <Label prefHeight="83.0" prefWidth="301.0" styleClass="jfx-title" text="Pantalla de Proyeccion" />
 
             <VBox alignment="CENTER" spacing="12.0" styleClass="proyeccion-actual-card">
                <children>
                   <Label styleClass="jfx-title" text="FICHA EN ATENCION" />
-                  <Label fx:id="lblFichaActualNumero" styleClass="jfx-titlePeque" text="--" />
+                  <Label fx:id="lblFichaActualNumero" prefHeight="72.0" prefWidth="81.0" styleClass="jfx-title" text="--" />
                   <Label fx:id="lblFichaActualDetalle" styleClass="jfx-title" text="Esperando llamadas..." textAlignment="CENTER" wrapText="true" />
                </children>
                <padding>
@@ -35,22 +35,22 @@
                      <children>
                         <StackPane styleClass="proyeccion-chip">
                            <children>
-                              <Label fx:id="lblUltima1" styleClass="jfx-titlePeque" text="--" />
+                              <Label fx:id="lblUltima1" styleClass="jfx-title" text="--" />
                            </children>
                         </StackPane>
                         <StackPane styleClass="proyeccion-chip">
                            <children>
-                              <Label fx:id="lblUltima2" styleClass="jfx-titlePeque" text="--" />
+                              <Label fx:id="lblUltima2" styleClass="jfx-title" text="--" />
                            </children>
                         </StackPane>
                         <StackPane styleClass="proyeccion-chip">
                            <children>
-                              <Label fx:id="lblUltima3" styleClass="jfx-titlePeque" text="--" />
+                              <Label fx:id="lblUltima3" styleClass="jfx-title" text="--" />
                            </children>
                         </StackPane>
                         <StackPane styleClass="proyeccion-chip">
                            <children>
-                              <Label fx:id="lblUltima4" styleClass="jfx-titlePeque" text="--" />
+                              <Label fx:id="lblUltima4" styleClass="jfx-title" text="--" />
                            </children>
                         </StackPane>
                      </children>
@@ -68,5 +68,11 @@
             <Label fx:id="textoMovil" layoutY="14.0" styleClass="jfx-title" text="Bienvenido. Gracias por su paciencia." />
          </children>
       </Pane>
+      <VBox layoutX="1058.0" layoutY="-3.0">
+         <children>
+            <Label styleClass="jfx-title" text="Reloj" />
+            <Label fx:id="lblReloj" layoutX="10.0" layoutY="10.0" styleClass="jfx-title" text="--" />
+         </children>
+      </VBox>
    </children>
 </AnchorPane>

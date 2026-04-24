@@ -104,7 +104,6 @@ public class SucursalesEstacionesViewController extends Controller implements In
                 
                 if(t.isActivo()){
                     Label label = new Label(t.getNombre());
-                    label.setStyle("-fx-border-color: black; -fx-padding: 5;");
 
                     hacerDraggable(label,t);
                     boxTramites.getChildren().add(label);
@@ -142,7 +141,6 @@ public class SucursalesEstacionesViewController extends Controller implements In
                 for(Estacion e : s.estaciones){
                     VBox caja = new VBox();
                     caja.setPrefSize(150,200);
-                    caja.setStyle("-fx-border-color: blue; -fx-padding: 10;");
 
                     Label titulo = new Label(e.getNombre());
                     
@@ -156,7 +154,6 @@ public class SucursalesEstacionesViewController extends Controller implements In
                     for(Tramite t : e.getTramites()){
                 
                         Label nuevo = new Label(t.getNombre());
-                        nuevo.setStyle("-fx-border-color: green; -fx-padding: 5;");
                         
                         hacerDraggableEnEstaciones(nuevo, t, e, caja);
                         
@@ -242,7 +239,7 @@ public class SucursalesEstacionesViewController extends Controller implements In
                 estacion.getTramites().add(tramiteArrastrado);
                 
                 Label nuevo = new Label(tramiteArrastrado.getNombre());
-                nuevo.setStyle("-fx-border-color: green; -fx-padding: 5;");
+                
                 
                 hacerDraggableEnEstaciones(nuevo, tramiteArrastrado, estacion, caja);
                 
