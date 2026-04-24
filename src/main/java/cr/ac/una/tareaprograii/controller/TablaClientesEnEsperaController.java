@@ -46,6 +46,7 @@ public class TablaClientesEnEsperaController extends Controller implements Initi
      * Initializes the controller class.
      */
     @Override
+    //genera una tabla con toda la cola de fichas en una sucursal para el método del botón de llamar específica
     public void initialize(URL url, ResourceBundle rb) {
         colaFichas = GeneradorColaFichas.getInstance();
         colNumero.setCellValueFactory(new PropertyValueFactory<>("numero"));

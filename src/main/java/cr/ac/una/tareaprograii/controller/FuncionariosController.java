@@ -52,6 +52,7 @@ public class FuncionariosController extends Controller implements Initializable 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
+        //lee el json y carga los parametros de la empresa
         try{ 
             String content = Files.readString(Path.of("parametros.json"));
             Gson data = new Gson();
@@ -78,6 +79,7 @@ public class FuncionariosController extends Controller implements Initializable 
     }
 
     @FXML
+    //abre la ventana de registro de clientes
     private void onActionBtnRegistroClientes(ActionEvent event) {
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
         // Limpiar el loader anterior antes de cargar el nuevo
@@ -86,6 +88,7 @@ public class FuncionariosController extends Controller implements Initializable 
     }
 
     @FXML
+    //abre la ventana de gestión de fichas
     private void onActionBtnGestionDeFichas(ActionEvent event) {
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
         // Limpiar el loader anterior antes de cargar el nuevo

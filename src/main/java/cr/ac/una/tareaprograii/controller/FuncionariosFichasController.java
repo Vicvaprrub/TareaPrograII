@@ -91,7 +91,7 @@ public class FuncionariosFichasController extends Controller implements Initiali
         }
         
     }
-    
+    //valida la cédula en la ficha y si coincide con una deljson de registro de clientes muestra su info en una modal
     public void validarClientePorCedula(Ficha ficha){
     try {
         String content = Files.readString(Path.of("clientes.json"));
@@ -157,6 +157,7 @@ public class FuncionariosFichasController extends Controller implements Initiali
             actualizarUltimaFicha();
             reproducirAudioFicha(ficha);
             new Mensaje().showModal(Alert.AlertType.INFORMATION, "Ficha preferencial llamada", getStage(), "Ficha " + GeneradorPDFs.obtenerCodigoFicha(ficha) + " - " + ficha.getCliente().getNombre());
+            validarClientePorCedula(ficha);
         }
         else{
             new Mensaje().showModal(Alert.AlertType.WARNING, "Sin fichas preferenciales", getStage(), "No hay fichas preferenciales en espera");
@@ -169,8 +170,10 @@ public class FuncionariosFichasController extends Controller implements Initiali
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
         FlowController.getInstance().goViewInWindowModal("TablaClientesEnEsperaView", stage, Boolean.FALSE);
         actualizarUltimaFicha();
+
         Ficha ficha = colaFichas.getUltimaFichaLlamada();
         if(ficha != null){
+            validarClientePorCedula(ficha);
         }
     }
     

@@ -51,6 +51,7 @@ public class FuncionariosDetalleFichaController extends Controller implements In
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
+        //recibe un cliente y ficha ligados entre sí, y los muestra en una modal al llamar una ficha
         Cliente cliente = (Cliente) AppContext.getInstance().get("clienteSeleccionado");
         Ficha ficha = (Ficha) AppContext.getInstance().get("fichaSeleccionada");
         
