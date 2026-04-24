@@ -112,8 +112,8 @@ public class FuncionariosFichasController extends Controller implements Initiali
             if(clienteEncontrado != null){
 
                 //Guardar datos para la vista
-                //AppContext.getInstance().set("clienteSeleccionado", clienteEncontrado);
-                //AppContext.getInstance().set("fichaSeleccionada", ficha);
+                AppContext.getInstance().set("clienteSeleccionado", clienteEncontrado);
+                AppContext.getInstance().set("fichaSeleccionada", ficha);
                 
 
                 //Abrir modal
@@ -122,6 +122,8 @@ public class FuncionariosFichasController extends Controller implements Initiali
                     getStage(),
                     Boolean.FALSE
                 );
+                
+                
 
             }
         }
