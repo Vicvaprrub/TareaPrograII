@@ -20,7 +20,7 @@
             <VBox alignment="CENTER" spacing="12.0" styleClass="proyeccion-actual-card">
                <children>
                   <Label styleClass="jfx-title" text="FICHA EN ATENCION" />
-                  <Label fx:id="lblFichaActualNumero" styleClass="proyeccion-actual-numero" text="--" />
+                  <Label fx:id="lblFichaActualNumero" styleClass="jfx-titlePeque" text="--" />
                   <Label fx:id="lblFichaActualDetalle" styleClass="jfx-title" text="Esperando llamadas..." textAlignment="CENTER" wrapText="true" />
                </children>
                <padding>
@@ -35,12 +35,12 @@
                      <children>
                         <StackPane styleClass="proyeccion-chip">
                            <children>
-                              <Label fx:id="lblUltima1" styleClass="proyeccion-chip-text" text="--" />
+                              <Label fx:id="lblUltima1" styleClass="jfx-titlePeque" text="--" />
                            </children>
                         </StackPane>
                         <StackPane styleClass="proyeccion-chip">
                            <children>
-                              <Label fx:id="lblUltima2" styleClass="proyeccion-chip-text" text="--" />
+                              <Label fx:id="lblUltima2" styleClass="jfx-titlePeque" text="--" />
                            </children>
                         </StackPane>
                         <StackPane styleClass="proyeccion-chip">
@@ -65,7 +65,7 @@
 
       <Pane fx:id="tickerViewport" minHeight="50.0" prefHeight="50.0" styleClass="proyeccion-ticker-viewport" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
          <children>
-            <Label fx:id="textoMovil" layoutY="14.0" styleClass="proyeccion-ticker-text" text="Bienvenido. Gracias por su paciencia." />
+            <Label fx:id="textoMovil" layoutY="14.0" styleClass="jfx-title" text="Bienvenido. Gracias por su paciencia." />
          </children>
       </Pane>
    </children>
