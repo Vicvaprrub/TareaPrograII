@@ -96,7 +96,7 @@ public class FuncionariosRegistroController extends Controller implements Initia
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        
+        //carga los datos siempre al abrir la ventana en caso de que el json no esté vacío
         tvColumnaCedula.setCellValueFactory(new PropertyValueFactory<>("cedula"));
         tvColumnaNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         tvColumnaEdad.setCellValueFactory(new PropertyValueFactory<>("edad"));
@@ -159,7 +159,7 @@ public class FuncionariosRegistroController extends Controller implements Initia
     public void initialize() {
         
     }
-    
+    //metodo que filta los clientes por cedula o nombre según si hay coincidencias
     private void filtrarClientes(String filtro) {
         tvInformacionRegistro.getItems().clear();
 
@@ -182,7 +182,7 @@ public class FuncionariosRegistroController extends Controller implements Initia
             }
         }
     }
-
+    //enciende la webcam del dispositivo
     private void iniciarCamara() {
         try{
         //lit solo inicia la camara y la abre
@@ -223,7 +223,7 @@ public class FuncionariosRegistroController extends Controller implements Initia
             camaraActiva =false;
         }
     }
-    
+    //abre el explorador de archivos y permite elegir una imagen
     @FXML
     private void onActionBtnSeleccionarFoto(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
@@ -261,7 +261,7 @@ public class FuncionariosRegistroController extends Controller implements Initia
             }
         }
     }
-
+    //guarda todos los datos en el json luego de las validaciones necesarias y funciona tanto al haber editado como agegado nuevo
     @FXML
     private void onActionBtnGuardar(ActionEvent event) {
         
@@ -352,7 +352,7 @@ public class FuncionariosRegistroController extends Controller implements Initia
             e.printStackTrace();
         }
     }
-
+    //es el boton en cargado de encender la camara llamando un método y de tomar la foto a su segundo click
     @FXML
     private void onActionBtnTomarFoto(ActionEvent event) {
         Stage stage = getStage();
@@ -399,7 +399,7 @@ public class FuncionariosRegistroController extends Controller implements Initia
             e.printStackTrace();
         }
     }
-
+    //agrega los datos de una fila seleccionada en el table view a los espacios de txf y imgView para poder ser editados
     @FXML
     private void onActionBtnEditar(ActionEvent event) {
         Cliente cliente = tvInformacionRegistro.getSelectionModel().getSelectedItem();
@@ -421,7 +421,7 @@ public class FuncionariosRegistroController extends Controller implements Initia
         clienteEditando = cliente;
         //ObjCliente.ListaClientes.remove(cliente);
     }
-
+    //elimina los datos directamente del json al presionar una fila del table view y pulsar eliminar
     @FXML
     private void onActionBtnEliminar(ActionEvent event) {
         Cliente seleccionado = tvInformacionRegistro.getSelectionModel().getSelectedItem();
@@ -452,7 +452,7 @@ public class FuncionariosRegistroController extends Controller implements Initia
             }
         }
     }
-
+    //en caso de camara encendida de manera accidental o datos ingresados sin mayor relevancia limpia toda la vista
     @FXML
     private void onActionBtnCancelarAcciones(ActionEvent event) {
         
@@ -481,7 +481,7 @@ public class FuncionariosRegistroController extends Controller implements Initia
         
         clienteEditando = null;
     }
-    
+    //abre la camara de manera modal para cuando la vista se encuentra abierta onView
     private void abrirCamaraEnModal(){
         Stage stageCamara = new Stage();
         stageCamara.setTitle("Capturar Foto");
