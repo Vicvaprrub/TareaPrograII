@@ -1,12 +1,13 @@
 package cr.ac.una.tareaprograii.util;
 
 import cr.ac.una.tareaprograii.App;
+import cr.ac.una.tareaprograii.model.Ficha;
+import cr.ac.una.tareaprograii.util.GeneradorPDFs;
 import java.net.URL;
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.Deque;
 import java.util.List;
-import java.util.Objects;
 import javafx.application.Platform;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
@@ -16,6 +17,8 @@ public final class AudioSequencePlayer {
     private static final String AUDIO_BASE = "/cr/ac/una/tareaprograii/resource/Audios/";
     private static final String NUMEROS = AUDIO_BASE + "Numeros/";
     private static final String LETRAS = AUDIO_BASE + "Letras/";
+    private static final String AUDIO_FICHA = LETRAS + "Pasar_a_la_estacion.wav";
+    private static final String AUDIO_PASAR_A_LA_ESTACION = LETRAS + "Ficha.wav";
 
     private final Deque<String> colasAudios = new ArrayDeque<>();
     private MediaPlayer reproductorActual;
@@ -27,16 +30,41 @@ public final class AudioSequencePlayer {
         reproducirSecuencia(construirSecuenciaDesdeCodigo(codigoFicha));
     }
 
+    // Metodo que reproduce el anuncio completo al llamar una ficha.
+    public void reproducirAnuncioLlamada(Ficha ficha) {
+        if (ficha == null) {
+            return;
+        }
+        List<String> secuencia = new java.util.ArrayList<>();
+        secuencia.add(AUDIO_FICHA);
+        secuencia.addAll(construirSecuenciaDesdeCodigo(GeneradorPDFs.obtenerCodigoFicha(ficha)));
+        secuencia.add(AUDIO_PASAR_A_LA_ESTACION);
+
+        String estacionAtencion = ficha.getEstacionAtencion();
+        String numeroEstacion = extraerNumeroDesdeTexto(estacionAtencion);
+        if (numeroEstacion != null) {
+            secuencia.addAll(construirSecuenciaNumeros(numeroEstacion));
+        }
+
+        reproducirSecuencia(secuencia);
+    }
+
     public void reproducirSecuencia(List<String> rutasAudio) {
         if (rutasAudio == null || rutasAudio.isEmpty()) {
             return;
         }
-        Platform.runLater(() -> {
+        Runnable iniciarReproduccion = () -> {
             detener();
             colasAudios.clear();
             colasAudios.addAll(rutasAudio);
             reproducirSiguiente();
-        });
+        };
+
+        if (Platform.isFxApplicationThread()) {
+            iniciarReproduccion.run();
+        } else {
+            Platform.runLater(iniciarReproduccion);
+        }
     }
 
     public void detener() {
@@ -151,5 +179,32 @@ public final class AudioSequencePlayer {
 
     private String rutaY() {
         return NUMEROS + "Y.wav";
+    }
+
+    // Metodo que extrae el numero final de un texto como "Estacion 2".
+    private String extraerNumeroDesdeTexto(String texto) {
+        if (texto == null || texto.isBlank()) {
+            return null;
+        }
+
+        StringBuilder ultimoBloqueNumerico = new StringBuilder();
+        StringBuilder bloqueActual = new StringBuilder();
+        for (int i = 0; i < texto.length(); i++) {
+            char caracter = texto.charAt(i);
+            if (Character.isDigit(caracter)) {
+                bloqueActual.append(caracter);
+            } else if (bloqueActual.length() > 0) {
+                ultimoBloqueNumerico.setLength(0);
+                ultimoBloqueNumerico.append(bloqueActual);
+                bloqueActual.setLength(0);
+            }
+        }
+
+        if (bloqueActual.length() > 0) {
+            ultimoBloqueNumerico.setLength(0);
+            ultimoBloqueNumerico.append(bloqueActual);
+        }
+
+        return ultimoBloqueNumerico.length() > 0 ? ultimoBloqueNumerico.toString() : null;
     }
 }

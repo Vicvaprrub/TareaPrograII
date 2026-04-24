@@ -9,7 +9,7 @@
 
 <BorderPane prefHeight="325.0" prefWidth="350.0" styleClass="module-content-root" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.FuncionariosFichasController">
    <top>
-      <Label fx:id="lblNombreEstación" text="Estación X" BorderPane.alignment="CENTER" />
+      <Label fx:id="lblNombreEstacion" text="Estación X" BorderPane.alignment="CENTER" />
    </top>
    <right>
       <VBox alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" prefHeight="278.0" prefWidth="187.0" spacing="15.0" BorderPane.alignment="CENTER">
