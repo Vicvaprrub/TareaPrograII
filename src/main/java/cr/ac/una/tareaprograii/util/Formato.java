@@ -137,11 +137,13 @@ public class Formato {
                 }
             }
             
-            c.setText(c.getText().replaceAll("[^a-zA-Z0-9-]", ""));
+            //c.setText(c.getText().replaceAll("[^a-zA-Z0-9-]*", ""));
             //no queremos guiones
-            if (!c.getText().matches("[\\p{L} ]*")) {
+            
+             if (!c.getText().matches("[\\p{L}0-9]*")) {
                 return null;
             }
+            
             if(c.getControlNewText().matches(".*-{2,}.*")){
                 return null;
             }
@@ -185,7 +187,7 @@ public class Formato {
                 return c;
             }
             
-            if (!c.getControlNewText().matches("\\d+")) {
+            if (!c.getControlNewText().matches("\\d+") && !c.getControlNewText().matches("")) {
             return null;
             }
 

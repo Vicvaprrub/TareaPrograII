@@ -126,7 +126,7 @@ public class FuncionariosRegistroController extends Controller implements Initia
             filtrarClientes(newValue);
         });
         //Formato para textfields de nombre y edad
-        txfCedula.delegateSetTextFormatter(Formato.getInstance().cedulaFormat(20));
+        txfCedula.delegateSetTextFormatter(Formato.getInstance().cedulaFormat(12));
         txfNombre.delegateSetTextFormatter(Formato.getInstance().letrasFormat(50));
         txfEdad.delegateSetTextFormatter(Formato.getInstance().integerFormatEdad(110)); 
 
