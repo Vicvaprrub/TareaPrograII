@@ -25,6 +25,10 @@
     -fx-background-repeat: no-repeat;
 }
 
+.jfx-fondo-claro {
+    -fx-background-color: #daf0fb;
+}
+
 /* =========================
    CONTENEDORES
    ========================= */
