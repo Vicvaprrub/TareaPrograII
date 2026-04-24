@@ -12,11 +12,7 @@
    <top>
       <HBox alignment="CENTER_LEFT" prefHeight="10.0" prefWidth="900.0" spacing="5.0" styleClass="admin-topbar" BorderPane.alignment="CENTER">
          <children>
-            <VBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" prefHeight="30.0" prefWidth="370.0" HBox.hgrow="ALWAYS">
-               <children>
-                  <Button fx:id="btnRegresar" mnemonicParsing="false" onAction="#onActionBtnRegresar" styleClass="admin-back-button" text="Regresar" />
-               </children>
-            </VBox>
+            <VBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" prefHeight="30.0" prefWidth="370.0" HBox.hgrow="ALWAYS" />
             <VBox maxWidth="1.7976931348623157E308" prefHeight="30.0" prefWidth="502.0" HBox.hgrow="ALWAYS">
                <children>
                   <Label prefHeight="43.0" prefWidth="286.0" styleClass="jfx-title" text="Sistema de empresas" />

@@ -56,8 +56,6 @@ public class KioscoController extends Controller implements Initializable {
     @FXML
     private MFXTextField txfCedula;
     @FXML
-    private Button btnRegresar;
-    @FXML
     private GridPane gpKioskoTramites;
     
     
@@ -232,12 +230,6 @@ public class KioscoController extends Controller implements Initializable {
     public void initialize() {
         AppContext.getInstance().set("KioscoController", this);
 
-    }
-
-    @FXML
-    private void onActionBtnRegresar(ActionEvent event) {
-        FlowController.getInstance().goMain();
-        ((Stage)btnRegresar.getScene().getWindow()).close();
     }
 
     @FXML

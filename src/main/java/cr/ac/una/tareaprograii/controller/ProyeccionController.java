@@ -47,8 +47,6 @@ public class ProyeccionController extends Controller implements Initializable {
     private static final int SEPARACION_MINIMA_CARACTERES = 80;
 
     @FXML
-    private Button btnRegresar;
-    @FXML
     private Label lblFichaActualNumero;
     @FXML
     private Label lblFichaActualDetalle;
@@ -102,7 +100,7 @@ public class ProyeccionController extends Controller implements Initializable {
         iniciarRefrescoTextoCinta();
         actualizarPanelFichas();
 
-        Platform.runLater(btnRegresar::toFront);
+        
         Platform.runLater(this::reiniciarAnimacionCinta);
     }
 
@@ -111,17 +109,6 @@ public class ProyeccionController extends Controller implements Initializable {
         
     }
 
-    @FXML
-    // Metodo que detiene recursos de proyeccion y regresa al menu principal.
-    private void onActionBtnRegresar(ActionEvent event) {
-        if (colaFichas != null) {
-            colaFichas.getHistorialLlamadas().removeListener(historialListener);
-        }
-        detenerRefrescoTextoCinta();
-        detenerAnimacionCinta();
-        FlowController.getInstance().goMain();
-        ((Stage) btnRegresar.getScene().getWindow()).close();
-    }
 
     // Metodo que actualiza la ficha actual y el historial mostrado en pantalla.
     private void actualizarPanelFichas() {

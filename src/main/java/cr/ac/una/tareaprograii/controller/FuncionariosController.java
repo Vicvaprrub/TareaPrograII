@@ -37,8 +37,6 @@ public class FuncionariosController extends Controller implements Initializable 
     @FXML
     private Label lblNombreFuncionario;
     @FXML
-    private Button btnRegresar;
-    @FXML
     private Label lbNombreEmpresa;
     @FXML
     private ImageView imgvLogo;
@@ -96,10 +94,5 @@ public class FuncionariosController extends Controller implements Initializable 
         FlowController.getInstance().goView("FuncionariosFichasView", stage);
     }
 
-    @FXML
-    private void onActionBtnRegresar(ActionEvent event) {
-        FlowController.getInstance().goMain();
-        ((Stage)btnRegresar.getScene().getWindow()).close();
-    }
     
 }

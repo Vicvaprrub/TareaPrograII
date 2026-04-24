@@ -26,8 +26,6 @@ import javafx.stage.Stage;
 public class AdministradorController extends Controller implements Initializable {
 
     @FXML
-    private Button btnRegresar;
-    @FXML
     private Button btnRClientes;
     @FXML
     private Button btnPEmpresa;
@@ -83,13 +81,6 @@ public class AdministradorController extends Controller implements Initializable
     @Override
     public void initialize() {
       
-    }
-
-    @FXML
-    // Metodo que regresa al menu principal y cierra la ventana actual.
-    private void onActionBtnRegresar(ActionEvent event) {
-        FlowController.getInstance().goMain();
-        ((Stage)btnRegresar.getScene().getWindow()).close();
     }
 
     @FXML
