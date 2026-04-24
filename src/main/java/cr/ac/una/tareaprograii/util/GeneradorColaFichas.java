@@ -181,8 +181,8 @@ public class GeneradorColaFichas {
     public synchronized void completarFicha(Ficha ficha){
         aplicarContextoAtencion(ficha);
         ficha.setEstado("COMPLETADA");
-        fichasAtendiendo.remove(ficha);
         guardarFichaEnHistorial(ficha);
+        fichasAtendiendo.remove(ficha);
     }
 
     // Metodo que define la sucursal y estacion usadas al atender fichas.

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane id="AnchorPane" prefHeight="230.0" prefWidth="769.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cr.ac.una.tareaprograii.controller.FuncionariosDetalleFichaController">
+   <children>
+      <TableView fx:id="tvInfoFichaCliente" layoutY="100.0" prefHeight="230.0" prefWidth="562.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="205.0" AnchorPane.topAnchor="0.0">
+        <columns>
+          <TableColumn fx:id="tvColumnaCedula" prefWidth="125.60003662109375" text="Cédula" />
+          <TableColumn fx:id="tvColumnaNombre" prefWidth="179.199951171875" text="Nombre" />
+            <TableColumn fx:id="tvColumnaEdad" prefWidth="133.60003662109375" text="Edad" />
+            <TableColumn fx:id="tvColumnaFoto" prefWidth="119.20001220703125" text="Foto" />
+        </columns>
+      </TableView>
+      <TableView fx:id="tvInfoFicha" layoutX="562.0" prefHeight="230.0" prefWidth="355.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="562.0" AnchorPane.rightAnchor="-4.0" AnchorPane.topAnchor="0.0">
+        <columns>
+          <TableColumn fx:id="tvColumnaTramite" prefWidth="115.20001065731049" text="Trámite" />
+          <TableColumn fx:id="tvColumnaPreferencial" prefWidth="94.39998931884767" text="Preferencial" />
+        </columns>
+      </TableView>
+   </children>
+</AnchorPane>

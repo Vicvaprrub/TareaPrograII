@@ -47,7 +47,7 @@ public class ListaFichas {
                     .registerTypeAdapter(LocalDate.class, new LocalDateTypeAdapter())
                     .create();
             String json = data.toJson(this);
-            Files.writeString(Paths.get("fichas.json"), json);
+            Files.writeString(Paths.get("listaFichas.json"), json);
             return true;
         } catch (IOException e) {
             e.printStackTrace();

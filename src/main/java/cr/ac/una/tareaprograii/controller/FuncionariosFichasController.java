@@ -5,12 +5,15 @@
 package cr.ac.una.tareaprograii.controller;
 
 import com.google.gson.Gson;
+import cr.ac.una.tareaprograii.model.Cliente;
 import cr.ac.una.tareaprograii.model.Estacion;
 import cr.ac.una.tareaprograii.model.Ficha;
+import cr.ac.una.tareaprograii.model.ListaClientes;
 import cr.ac.una.tareaprograii.model.ListaSucursales;
 import cr.ac.una.tareaprograii.model.ParametrosEmpresa;
 import cr.ac.una.tareaprograii.model.Sucursal;
 import cr.ac.una.tareaprograii.model.Tramite;
+import cr.ac.una.tareaprograii.util.AppContext;
 import cr.ac.una.tareaprograii.util.FlowController;
 import cr.ac.una.tareaprograii.util.GeneradorColaFichas;
 import cr.ac.una.tareaprograii.util.GeneradorPDFs;
@@ -53,6 +56,9 @@ public class FuncionariosFichasController extends Controller implements Initiali
     
     private GeneradorColaFichas colaFichas;
     private final AudioSequencePlayer audioSequencePlayer = new AudioSequencePlayer();
+    private Cliente clienteActual= null;
+    private String nombreClienteActual = null;
+    private Ficha ficha;
 
     /**
      * Initializes the controller class.
@@ -76,13 +82,55 @@ public class FuncionariosFichasController extends Controller implements Initiali
         if(ficha != null){
             actualizarUltimaFicha();
             reproducirAudioFicha(ficha);
+            
             new Mensaje().showModal(Alert.AlertType.INFORMATION, "Ficha llamada", getStage(), "Ficha " + GeneradorPDFs.obtenerCodigoFicha(ficha) + " - " + ficha.getCliente().getNombre());
+            validarClientePorCedula(ficha);
         }
         else{
             new Mensaje().showModal(Alert.AlertType.WARNING, "Sin fichas", getStage(), "No hay fichas en espera");
         }
         
     }
+    
+    public void validarClientePorCedula(Ficha ficha){
+    try {
+        String content = Files.readString(Path.of("clientes.json"));
+        Gson gson = new Gson();
+        ListaClientes listaClientes = gson.fromJson(content, ListaClientes.class);
+
+        if(listaClientes != null && listaClientes.ListaClientes != null){
+
+            Cliente clienteEncontrado = listaClientes.ListaClientes.stream()
+    .filter(c -> c.getCedula() != null &&
+                 ficha.getCliente() != null &&
+                 ficha.getCliente().getCedula() != null &&
+                 c.getCedula().trim().equalsIgnoreCase(
+                     ficha.getCliente().getCedula().trim()))
+    .findFirst()
+    .orElse(null);
+
+            if(clienteEncontrado != null){
+
+                //Guardar datos para la vista
+                //AppContext.getInstance().set("clienteSeleccionado", clienteEncontrado);
+                //AppContext.getInstance().set("fichaSeleccionada", ficha);
+                
+
+                //Abrir modal
+                FlowController.getInstance().goViewInWindowModal(
+                    "FuncionariosDetalleFichaView",
+                    getStage(),
+                    Boolean.FALSE
+                );
+
+            }
+        }
+
+    } catch (Exception e) {
+        System.out.println("Error al validar cliente: " + e.getMessage());
+    }
+}
+    
 
     @FXML
     // Metodo que repite la ultima ficha llamada por el sistema.
@@ -103,6 +151,7 @@ public class FuncionariosFichasController extends Controller implements Initiali
     private void onActionBtnLlamarPreferencial(ActionEvent event) {
         Ficha ficha =colaFichas.obtenerPreferencial();
         if(ficha != null){
+            validarClientePorCedula(ficha);
             actualizarUltimaFicha();
             reproducirAudioFicha(ficha);
             new Mensaje().showModal(Alert.AlertType.INFORMATION, "Ficha preferencial llamada", getStage(), "Ficha " + GeneradorPDFs.obtenerCodigoFicha(ficha) + " - " + ficha.getCliente().getNombre());
