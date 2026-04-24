@@ -195,14 +195,13 @@ public class FlowController {
         stage.centerOnScreen();
         stage.show();
     }
-
+//Para mostrar la vista de esa Sucursal
     public void goViewInWindowParaSucursal(String viewName, int id) {
         FXMLLoader loader = getLoader(viewName);
         SucursalesEstacionesViewController controller = loader.getController();
         controller.initialize();
         controller.LoadData(id);
         Stage stage = new Stage();
-        //stage.getIcons().add(new Image("cr/ac/una/unaplanilla/resource/LogoUNArojo.png"));/
         stage.setTitle(controller.getNombreVista());
         stage.setOnHidden((WindowEvent event) -> {
             controller.getStage().getScene().setRoot(new Pane());
@@ -240,7 +239,7 @@ public class FlowController {
         stage.showAndWait();
 
     }
-//Metodo para Abrir la ventana exactamente abajo de un texfield
+//Esto es para abrir el teclado justo debajo de los textfields
     public void goViewInWindowModalAtPosition(String viewName, Stage parentStage, Boolean resizable, double x, double y) {
     FXMLLoader loader = getLoader(viewName);
     Controller controller = loader.getController();

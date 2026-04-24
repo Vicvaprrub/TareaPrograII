@@ -84,8 +84,8 @@ public class SucursalesEstacionesViewController extends Controller implements In
         pintarEstaciones();
     }
     
-    //PRUEBA DRAG AND DROP!!!!
-    
+   
+   //Para ver los tramites disponibles 
     private void pintarTramites(){
         boxTramites.getChildren().clear();
         ListaTramites ObjTramite = null;
@@ -112,7 +112,7 @@ public class SucursalesEstacionesViewController extends Controller implements In
         }
         hacerDroppableEnTramites(boxTramites);
     }
-    
+    //Para mostrar las estaciones
     private void pintarEstaciones() {
         
         gpEstaciones.getChildren().clear();
@@ -239,7 +239,6 @@ public class SucursalesEstacionesViewController extends Controller implements In
                 estacion.getTramites().add(tramiteArrastrado);
                 
                 Label nuevo = new Label(tramiteArrastrado.getNombre());
-                
                 
                 hacerDraggableEnEstaciones(nuevo, tramiteArrastrado, estacion, caja);
                 

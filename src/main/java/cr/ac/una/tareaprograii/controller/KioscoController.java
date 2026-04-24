@@ -112,7 +112,7 @@ public class KioscoController extends Controller implements Initializable {
             e.printStackTrace();
         }
 
-        
+    //Aca se llama al teclado para agregar la cedula
         txfCedula.addEventFilter(MouseEvent.MOUSE_PRESSED, e -> {
     try {
         
@@ -138,7 +138,7 @@ public class KioscoController extends Controller implements Initializable {
     }
 });
     }    
-    
+    //Se busca la cedula en el sistema
     public void validarClientePorCedula(String cedula){
         try {
             String content = Files.readString(Path.of("clientes.json"));
@@ -168,18 +168,17 @@ public class KioscoController extends Controller implements Initializable {
             nombreClienteActual = null;
         }
     }
-    
+    //Lo hace preferencial
     @FXML
     public void onActionBtnPreferencial(ActionEvent event){
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
         FlowController.getInstance().goViewInWindowModal("KioscoPinPreferencialView",stage,false);
         esPreferencial = true;
     }
-    
+    //Carga los tramites activos generando los botones dinamicamente
     private void cargarTramites(){
         objSucursales = ListaSucursales.leerJason();
         
-        // Cargar trámites activos desde tramites.json para tener el estado actual
         ListaTramites tramitesActivos = null;
         try {
             String content = Files.readString(Path.of("tramites.json"));

@@ -20,7 +20,7 @@ import javafx.stage.Stage;
 /**
  * FXML Controller class
  *
- * @author USUARIO UNA P
+ * @author USUARIO UNA PZ
  */
 public class TecladoKioscoController extends Controller implements Initializable {
 
@@ -28,9 +28,8 @@ public class TecladoKioscoController extends Controller implements Initializable
     private TextInputControl campoDestino;
     
     private int limitePin = 13;
-    private boolean mostrarConfirmar = true;
-    
-    @FXML
+    private boolean mostrarConfirmar = true; //Estos son variables para llamar el teclado
+    @FXML                                    //que sea agil y evitar errores.
     private MFXButton btnConfirmarCedula;
     
     /**
@@ -61,7 +60,8 @@ public class TecladoKioscoController extends Controller implements Initializable
     this.campoDestino = campo;
 }
     
-    
+    //Todos los botones tienen el mismo onAction para escribir lo que tengan en texto
+    //Tambien antes se setean los parametros para cerrar automaticamente y mostrar o no el boton confirmar
    @FXML
 private void onActionTeclado(ActionEvent event) {
 
@@ -70,7 +70,7 @@ private void onActionTeclado(ActionEvent event) {
 
     if (campoDestino == null) return;
 
-  
+  //Aca borra
     if (valor.equals("Borrar")) {
         String t = campoDestino.getText();
         if (!t.isEmpty()) {
@@ -91,7 +91,7 @@ private void onActionTeclado(ActionEvent event) {
         }
     }
 }
-
+//Y para validar la cedula con Confirmar
     @FXML
 private void onActionConfirmarCedula(ActionEvent event) {
     if (campoDestino == null) return;

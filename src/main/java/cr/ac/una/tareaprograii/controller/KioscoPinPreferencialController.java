@@ -45,6 +45,7 @@ public class KioscoPinPreferencialController extends Controller implements Initi
         
         pswClaveFuncionario.delegateSetTextFormatter(Formato.getInstance().maxLengthFormat(6));
         
+        //Ahora llama el teclado para ingresar el pin numerico, sin el boton de confirmar para evitar errores
         pswClaveFuncionario.addEventFilter(MouseEvent.MOUSE_PRESSED, e -> {
     try {
         Stage stage = (Stage) pswClaveFuncionario.getScene().getWindow();
@@ -70,7 +71,7 @@ public class KioscoPinPreferencialController extends Controller implements Initi
     public void initialize() {
       
     }
-
+//Confirma que sea el pin
     @FXML
     private void onActionBtnConfirmar (ActionEvent event) {
         String pinIngresado = pswClaveFuncionario.getText().trim();
