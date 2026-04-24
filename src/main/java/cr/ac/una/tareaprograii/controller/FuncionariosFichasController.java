@@ -39,7 +39,7 @@ import javafx.stage.Stage;
 public class FuncionariosFichasController extends Controller implements Initializable {
 
     @FXML
-    private Label lblNombreEstación;
+    private Label lblNombreEstacion;
     @FXML
     private Label lblUltimaFicha;
     @FXML
@@ -70,6 +70,7 @@ public class FuncionariosFichasController extends Controller implements Initiali
     }
 
     @FXML
+    // Metodo que llama la siguiente ficha disponible para atencion.
     private void onActionBtnLlamarSiguiente(ActionEvent event) {
         Ficha ficha = colaFichas.obtenerSiguiente();
         if(ficha != null){
@@ -84,6 +85,7 @@ public class FuncionariosFichasController extends Controller implements Initiali
     }
 
     @FXML
+    // Metodo que repite la ultima ficha llamada por el sistema.
     private void onActionBtnRepetirLlamada(ActionEvent event) {
         colaFichas.repetirUltimaFicha();
         Ficha ficha = colaFichas.getUltimaFichaLlamada();
@@ -97,6 +99,7 @@ public class FuncionariosFichasController extends Controller implements Initiali
     }
 
     @FXML
+    // Metodo que prioriza la llamada de una ficha preferencial.
     private void onActionBtnLlamarPreferencial(ActionEvent event) {
         Ficha ficha =colaFichas.obtenerPreferencial();
         if(ficha != null){
@@ -110,6 +113,7 @@ public class FuncionariosFichasController extends Controller implements Initiali
     }
 
     @FXML
+    // Metodo que abre la lista de clientes en espera para elegir una ficha especifica.
     private void onActionBtnLlamarEspecifica(ActionEvent event) {
         Stage stage = (Stage)((Node) event.getSource()).getScene().getWindow();
         FlowController.getInstance().goViewInWindowModal("TablaClientesEnEsperaView", stage, Boolean.FALSE);
@@ -119,6 +123,7 @@ public class FuncionariosFichasController extends Controller implements Initiali
         }
     }
     
+    // Metodo que actualiza la ficha mostrada como ultima llamada.
     private void actualizarUltimaFicha(){
         Ficha ultima = colaFichas.getUltimaFichaLlamada();
         if(ultima!= null){
@@ -129,14 +134,17 @@ public class FuncionariosFichasController extends Controller implements Initiali
         }
     }
     
+    // Metodo auxiliar que imprime un mensaje de audio en consola.
     private void reproducirAudio(String texto){
         System.out.println("Audio: " + texto);
     }
 
+    // Metodo que reproduce el anuncio completo asociado a una ficha llamada.
     private void reproducirAudioFicha(Ficha ficha){
-        audioSequencePlayer.reproducirCodigoFicha(GeneradorPDFs.obtenerCodigoFicha(ficha));
+        audioSequencePlayer.reproducirAnuncioLlamada(ficha);
     }
 
+    // Metodo que carga sucursal y estacion actuales para atender fichas.
     private void configurarContextoAtencion(){
         try {
             String content = Files.readString(Path.of("parametros.json"));
@@ -147,9 +155,9 @@ public class FuncionariosFichasController extends Controller implements Initiali
 
             if(sucursalActual != null || estacionActual != null){
                 if(sucursalActual != null && estacionActual != null){
-                    lblNombreEstación.setText(sucursalActual + " - " + estacionActual);
+                    lblNombreEstacion.setText(sucursalActual + " - " + estacionActual);
                 } else if(estacionActual != null){
-                    lblNombreEstación.setText(estacionActual);
+                    lblNombreEstacion.setText(estacionActual);
                 }
                 colaFichas.setContextoAtencion(sucursalActual, estacionActual);
                 
@@ -177,13 +185,14 @@ public class FuncionariosFichasController extends Controller implements Initiali
                 colaFichas.setTramitesPermitidos(tramitesPermitidos);
                 
             } else {
-                colaFichas.setContextoAtencion(null, normalizarTexto(lblNombreEstación.getText()));
+                colaFichas.setContextoAtencion(null, normalizarTexto(lblNombreEstacion.getText()));
             }
         } catch (Exception e) {
-            colaFichas.setContextoAtencion(null, normalizarTexto(lblNombreEstación.getText()));
+            colaFichas.setContextoAtencion(null, normalizarTexto(lblNombreEstacion.getText()));
         }
     }
 
+    // Metodo que limpia espacios y devuelve null cuando el texto no aporta valor.
     private String normalizarTexto(String texto){
         if(texto == null){
             return null;
