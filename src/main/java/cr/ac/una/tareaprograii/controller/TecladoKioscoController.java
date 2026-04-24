@@ -99,7 +99,7 @@ private void onActionConfirmarCedula(ActionEvent event) {
     String cedula = campoDestino.getText().trim();
     
     if (cedula.length() < 9 || cedula.length() == 11 || cedula.length() > 12) {
-        new Mensaje().showModal(Alert.AlertType.INFORMATION, "Error", getStage(), "La identificación debe tener entre 9 0 12 dígitos.");
+        new Mensaje().showModal(Alert.AlertType.INFORMATION, "Error", getStage(), "La identificación debe tener entre 9 o 12 dígitos.");
         return;
     }
     
