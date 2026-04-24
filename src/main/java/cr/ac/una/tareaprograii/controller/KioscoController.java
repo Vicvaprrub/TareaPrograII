@@ -150,6 +150,11 @@ public class KioscoController extends Controller implements Initializable {
                     clienteActual = clienteEncontrado;
                     nombreClienteActual = clienteEncontrado.getNombre();
                     new Mensaje().showModal(Alert.AlertType.INFORMATION, "Bienvenido", getStage(), "Bienvenido de vuelta, " + clienteEncontrado.getNombre() + "!");
+                    // Si la edad del cliente es mayor a 65, se asigna ficha preferencial automáticamente
+                    if(!clienteEncontrado.getEdad().isBlank() && Integer.parseInt(clienteEncontrado.getEdad().trim()) >= 65){
+                        esPreferencial = true;
+                        new Mensaje().showModal(Alert.AlertType.INFORMATION, "Ficha Preferencial", getStage(), "Usted tendrá una ficha preferencial");
+                    }
                 }
                 else{
                     clienteActual = null;
